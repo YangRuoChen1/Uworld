@@ -2061,7 +2061,16 @@
             } catch (e) {}
           }));
           if (fetchedModules.length > 0) {
-            setSkillsModules(prev => mergeSkillModulesList(prev, fetchedModules));
+            const starterTopicIds = new Set(["ecg_stemi_inferior_rv", "ecg_hyperkalemia", "abg_hagma_winters", "pv_loop_afterload", "pft_obs_vs_rest"]);
+            const fetchedTopicIds = new Set();
+            fetchedModules.forEach(m => (m.topics || []).forEach(t => { if (t && t.topic_id) fetchedTopicIds.add(t.topic_id); }));
+            setSkillsModules(prev => {
+              const cleanedPrev = (prev || []).map(m => ({
+                ...m,
+                topics: (m.topics || []).filter(t => !(starterTopicIds.has(t.topic_id) && !fetchedTopicIds.has(t.topic_id)))
+              })).filter(m => m.topics.length > 0);
+              return mergeSkillModulesList(cleanedPrev, fetchedModules);
+            });
           }
           const topicCnt = fetchedModules.reduce((acc, m) => acc + (m.topics?.length || 0), 0);
           setStaticSkillsStatus({ files: allFiles.length, topics: topicCnt, loading: false });

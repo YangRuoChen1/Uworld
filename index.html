@@ -1349,6 +1349,7 @@
       useEffect(() => safeSetStorage(getUserKey(currentUser, "retention"), targetRetention), [targetRetention, currentUser]);
       useEffect(() => { safeSetStorage(getUserKey(currentUser, "dailyLogs"), dailyLogs); MedSpireIDB.set(getUserKey(currentUser, "dailyLogs"), dailyLogs); }, [dailyLogs, currentUser]);
       useEffect(() => safeSetStorage(getUserKey(currentUser, "vocabBook"), vocabBook), [vocabBook, currentUser]);
+      useEffect(() => safeSetStorage(getUserKey(currentUser, "dictHistory"), dictHistory), [dictHistory, currentUser]);
       useEffect(() => safeSetStorage(getUserKey(currentUser, "examGoal"), examGoal), [examGoal, currentUser]);
       useEffect(() => {
         if (isHydratingRef.current) return;
@@ -1561,6 +1562,10 @@
       const [showVocabModal, setShowVocabModal] = useState(false);
       const [vocabSearch, setVocabSearch] = useState("");
       const [dictPopup, setDictPopup] = useState(null); // { word, contextSentence, sourceQuestionId, sourceStep, sourceSystem, loading, ukPhonetic, usPhonetic, ukAudio, usAudio, zhMeaning, enDef, dictExample, localRoots }
+      const [showDictModal, setShowDictModal] = useState(false);
+      const [dictSearchInput, setDictSearchInput] = useState("");
+      const [dictModalResult, setDictModalResult] = useState(null);
+      const [dictHistory, setDictHistory] = useState(() => safeGetStorage(getUserKey(currentUser, "dictHistory"), []));
       const [linkedQModal, setLinkedQModal] = useState(null); // { question, ankiCard }
       const [linkAnkiModal, setLinkAnkiModal] = useState(null); // { ankiCard, search }
       const [showExamGoalEdit, setShowExamGoalEdit] = useState(false);
@@ -2139,6 +2144,7 @@
           if (e.key === "Escape") {
             if (zoomImage) { setZoomImage(null); return; }
             if (dictPopup) { setDictPopup(null); return; }
+            if (showDictModal) { setShowDictModal(false); return; }
             if (linkedQModal) { setLinkedQModal(null); return; }
             if (linkAnkiModal) { setLinkAnkiModal(null); return; }
             if (showShortcutsModal) { setShowShortcutsModal(false); return; }
@@ -2149,7 +2155,7 @@
           }
           const tag = (e.target?.tagName || "").toUpperCase();
           if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) return;
-          if (showQManager || showAnkiMgrModal || showMedEngManager || showAuthModal || showPerfModal || showNotebookModal || previewAnkiCard || editingAnkiCard || editingMedEngCard || showLabModal || showVocabModal || dictPopup || linkedQModal || linkAnkiModal || zoomImage || showShortcutsModal || showBackfillModal) return;
+          if (showQManager || showAnkiMgrModal || showMedEngManager || showAuthModal || showPerfModal || showNotebookModal || previewAnkiCard || editingAnkiCard || editingMedEngCard || showLabModal || showVocabModal || dictPopup || showDictModal || linkedQModal || linkAnkiModal || zoomImage || showShortcutsModal || showBackfillModal) return;
 
           const low = e.key.toLowerCase();
           if (e.key === "?") {
@@ -2229,7 +2235,7 @@
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-      }, [view, activeBlock, currentQuestion, ankiRevealed, currentAnkiStudyCard, medEngRevealed, currentMedEngCard, medEngIdx, showQManager, showAnkiMgrModal, showMedEngManager, showAuthModal, showPerfModal, showNotebookModal, previewAnkiCard, editingAnkiCard, editingMedEngCard, showLabModal, showVocabModal, dictPopup, linkedQModal, linkAnkiModal, zoomImage, showShortcutsModal, showNotesModal]);
+      }, [view, activeBlock, currentQuestion, ankiRevealed, currentAnkiStudyCard, medEngRevealed, currentMedEngCard, medEngIdx, showQManager, showAnkiMgrModal, showMedEngManager, showAuthModal, showPerfModal, showNotebookModal, previewAnkiCard, editingAnkiCard, editingMedEngCard, showLabModal, showVocabModal, dictPopup, showDictModal, linkedQModal, linkAnkiModal, zoomImage, showShortcutsModal, showNotesModal]);
 
       const startOverviewFromQuestion = (sysQuestions, startIdx, titleLabel) => {
         if (!sysQuestions || sysQuestions.length === 0) return;
@@ -2498,6 +2504,118 @@
           }
         }
         return null;
+      };
+
+      const openFreeDict = async (rawWord = "", qObj = null) => {
+        const cleaned = String(rawWord || "").trim().replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9-]+$/g, "");
+        setShowDictModal(true);
+        if (!cleaned) {
+          return;
+        }
+        setDictSearchInput(cleaned);
+        const lowSel = cleaned.toLowerCase();
+        const localRoots = medEngCards.filter(c => {
+          if (c.direction !== "正→反") return false;
+          const stem = c.front.replace(/\//g, "").replace(/-/g, "").toLowerCase();
+          return stem.length >= 3 && (lowSel.includes(stem) || stem === lowSel);
+        }).slice(0, 6);
+
+        setDictModalResult({
+          word: cleaned,
+          loading: true,
+          ukPhonetic: "",
+          usPhonetic: "",
+          ukAudio: "",
+          usAudio: "",
+          zhMeaning: "",
+          enDef: "",
+          dictExample: "",
+          dictSource: "",
+          dictTags: "",
+          matchedWord: "",
+          suggestions: [],
+          localRoots,
+          sourceQuestionId: qObj?.id || "",
+          sourceStep: qObj?.step || "",
+          sourceSystem: qObj?.system || ""
+        });
+
+        setDictHistory(prev => [cleaned, ...prev.filter(w => w.toLowerCase() !== lowSel)].slice(0, 15));
+
+        let ukPhonetic = "", usPhonetic = "", ukAudio = "", usAudio = "", enDef = "", dictExample = "", zhMeaning = "";
+        let dictSource = "", dictTags = "", matchedWord = "", suggestions = [];
+
+        try {
+          const shard = await loadEcdictShard(lowSel);
+          if (shard && typeof shard === "object") {
+            suggestions = Object.keys(shard)
+              .filter(k => k !== lowSel && k.startsWith(lowSel))
+              .slice(0, 8);
+          }
+        } catch (e) {}
+
+        const ec = await queryEcdictWord(cleaned);
+        if (ec && !ec.unavailable) {
+          dictSource = "ECDICT";
+          if (ec.p) {
+            const ph = `[${ec.p}]`;
+            ukPhonetic = ph;
+            usPhonetic = ph;
+          }
+          if (ec.t) zhMeaning = ec.t;
+          if (ec.d) enDef = ec.d;
+          if (ec.g) dictTags = ec.g;
+          if (ec.matchedWord && ec.matchedWord !== lowSel) matchedWord = ec.matchedWord;
+        } else {
+          dictSource = ec?.unavailable ? "ONLINE_FALLBACK" : "ONLINE";
+          const singleWord = cleaned.split(/\s+/)[0].toLowerCase();
+          try {
+            if (!cleaned.includes(" ")) {
+              const r = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(singleWord)}`);
+              if (r.ok) {
+                const data = await r.json();
+                const entry = data?.[0];
+                if (entry) {
+                  (entry.phonetics || []).forEach(p => {
+                    if (p.audio && p.audio.includes("-uk")) { ukAudio = p.audio; if (p.text) ukPhonetic = p.text; }
+                    else if (p.audio && p.audio.includes("-us")) { usAudio = p.audio; if (p.text) usPhonetic = p.text; }
+                    if (!ukPhonetic && p.text) ukPhonetic = p.text;
+                    if (!usPhonetic && p.text) usPhonetic = p.text;
+                  });
+                  const m0 = entry.meanings?.[0];
+                  if (m0) {
+                    const d0 = m0.definitions?.[0];
+                    enDef = `(${m0.partOfSpeech || ""}) ${d0?.definition || ""}`;
+                    dictExample = d0?.example || "";
+                  }
+                }
+              }
+            }
+          } catch (e) {}
+          try {
+            const tr = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(cleaned)}&langpair=en|zh-CN`);
+            if (tr.ok) {
+              const td = await tr.json();
+              zhMeaning = td?.responseData?.translatedText || "";
+            }
+          } catch (e) {}
+        }
+
+        setDictModalResult(prev => prev && prev.word === cleaned ? {
+          ...prev,
+          loading: false,
+          ukPhonetic,
+          usPhonetic,
+          ukAudio,
+          usAudio,
+          zhMeaning: zhMeaning || (localRoots[0]?.back || ""),
+          enDef,
+          dictExample,
+          dictSource,
+          dictTags,
+          matchedWord,
+          suggestions
+        } : prev);
       };
 
       const lookupSelectionInDict = async (rawSelection, sourceText, qObj) => {
@@ -3406,7 +3524,21 @@
                         </div>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
-
+                        <form
+                          onSubmit={(e) => { e.preventDefault(); openFreeDict(dictSearchInput); }}
+                          className="flex items-center bg-blue-950/60 border border-blue-500/70 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-sky-300"
+                        >
+                          <input
+                            type="text"
+                            value={dictSearchInput}
+                            onChange={(e) => setDictSearchInput(e.target.value)}
+                            placeholder="🔍 自由查词..."
+                            className="bg-transparent text-white placeholder-blue-300/80 text-xs px-3 py-1.5 w-28 sm:w-44 focus:outline-none"
+                          />
+                          <button type="submit" className="px-2.5 py-1.5 bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold transition shrink-0">
+                            词典
+                          </button>
+                        </form>
                         <button onClick={() => { if (!hasUnsynced) { showToast("✅ 当前已与云端同步，无未保存改动", "success"); return; } syncToSupabase("push"); }} disabled={cloudBusy} className={`px-3 py-1.5 rounded-lg text-xs font-bold border flex items-center gap-1.5 ${hasUnsynced ? "bg-amber-400 text-slate-950 border-amber-300 animate-pulse" : "bg-emerald-700/80 text-white border-emerald-500"}`}>
                           <Icon name="cloud" className="w-3.5 h-3.5" />
                           <span>{hasUnsynced ? "有未同步进度 (点此上传)" : "已同步"}</span>
@@ -4326,11 +4458,28 @@
                         <button disabled={activeBlock.currentIndex >= activeBlock.qIds.length - 1} onClick={() => { setActiveBlock(p => ({ ...p, currentIndex: p.currentIndex + 1 })); setExpandedExpOpt(null); }} className="px-2.5 py-1 rounded bg-blue-800 disabled:opacity-40 text-xs font-semibold">Next</button>
                       </div>
                       <div className="flex items-center gap-1 text-xs">
+                        <form
+                          onSubmit={(e) => { e.preventDefault(); openFreeDict(dictSearchInput, currentQuestion); }}
+                          className="hidden xl:flex items-center bg-blue-950/60 border border-blue-400/70 rounded-lg overflow-hidden mr-0.5 focus-within:ring-1 focus-within:ring-sky-300"
+                        >
+                          <input
+                            type="text"
+                            value={dictSearchInput}
+                            onChange={(e) => setDictSearchInput(e.target.value)}
+                            placeholder="🔍 查词..."
+                            className="bg-transparent text-white placeholder-blue-200/70 text-xs px-2 py-1 w-28 focus:outline-none"
+                          />
+                          <button type="submit" className="px-2 py-1 bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold">搜</button>
+                        </form>
+                        <button onClick={() => {
+                          const sel = window.getSelection()?.toString().trim();
+                          openFreeDict(sel || dictSearchInput, currentQuestion);
+                        }} className="px-2 py-1 rounded bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold" title="打开词典自由搜索">🔍 词典</button>
                         <button onClick={() => {
                           const sel = window.getSelection()?.toString().trim();
                           if (sel) lookupSelectionInDict(sel, currentQuestion.stem + " " + Object.values(currentQuestion.options || {}).join(" "), currentQuestion);
                           else setShowVocabModal(true);
-                        }} className="px-2 py-1 rounded bg-sky-500/80 hover:bg-sky-400 font-bold">📖 查词/生词本</button>
+                        }} className="px-2 py-1 rounded bg-sky-500/80 hover:bg-sky-400 font-bold">📖 划词/生词本</button>
                         <button onClick={() => setHighlightMode(!highlightMode)} className={`px-2 py-1 rounded ${highlightMode ? "bg-yellow-400 text-slate-950 font-bold" : "hover:bg-blue-800"}`}>荧光笔</button>
                         <button onClick={() => setShowLabModal(true)} className="px-2 py-1 rounded hover:bg-blue-800">Lab</button>
                         <button onClick={() => setShowNotesModal(v => !v)} className={`px-2 py-1 rounded font-semibold ${showNotesModal ? "bg-amber-400 text-slate-950" : "hover:bg-blue-800"}`}>📒 Notes</button>
@@ -5893,6 +6042,158 @@
                         setShowBackfillModal(false);
                         showToast(`已补录 ${bfForm.date} 的学习打卡记录！`, "success");
                       }} className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold shadow">保存补录</button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* FREE DICTIONARY SEARCH MODAL */}
+              {showDictModal && (
+                <div onClick={() => setShowDictModal(false)} className="fixed inset-0 z-[76] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+                  <div onClick={(e) => e.stopPropagation()} className="w-full max-w-xl bg-white text-slate-900 rounded-2xl shadow-2xl flex flex-col max-h-[88vh] overflow-hidden text-xs">
+                    <div className="px-5 py-3.5 bg-blue-900 text-white flex items-center justify-between gap-2">
+                      <div className="font-extrabold text-sm flex items-center gap-2">
+                        <span>📚 医学 &amp; 通用英汉词典</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button onClick={() => { setShowDictModal(false); setShowVocabModal(true); }} className="px-2.5 py-1 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold">
+                          📖 生词本 ({vocabBook.length})
+                        </button>
+                        <button onClick={() => setShowDictModal(false)}><Icon name="x" className="w-5 h-5" /></button>
+                      </div>
+                    </div>
+
+                    <div className="p-4 border-b bg-slate-50 space-y-2.5">
+                      <form onSubmit={(e) => { e.preventDefault(); openFreeDict(dictSearchInput, view === "TEST" ? currentQuestion : null); }} className="flex gap-2">
+                        <div className="relative flex-1">
+                          <input
+                            type="text"
+                            autoFocus
+                            value={dictSearchInput}
+                            onChange={(e) => setDictSearchInput(e.target.value)}
+                            placeholder="输入任意英文单词、医学术语或词根（如 pericarditis, dyspnoea）..."
+                            className="w-full border-2 border-slate-300 focus:border-blue-600 rounded-xl px-3.5 py-2.5 pr-8 text-sm bg-white focus:outline-none"
+                          />
+                          {dictSearchInput && (
+                            <button type="button" onClick={() => setDictSearchInput("")} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 font-bold">✕</button>
+                          )}
+                        </div>
+                        <button type="submit" className="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-extrabold text-sm shadow shrink-0">
+                          查询
+                        </button>
+                      </form>
+
+                      {dictHistory.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-slate-400 font-semibold">最近查询:</span>
+                          {dictHistory.slice(0, 10).map(hw => (
+                            <button
+                              key={hw}
+                              onClick={() => openFreeDict(hw, view === "TEST" ? currentQuestion : null)}
+                              className="px-2 py-0.5 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 text-slate-600 font-semibold"
+                            >
+                              {hw}
+                            </button>
+                          ))}
+                          <button onClick={() => setDictHistory([])} className="text-[11px] text-slate-400 hover:text-rose-600 ml-1">清空</button>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="p-5 overflow-y-auto flex-1 space-y-3.5">
+                      {!dictModalResult ? (
+                        <div className="text-center py-10 space-y-2 text-slate-500">
+                          <div className="text-3xl">📖</div>
+                          <div className="font-bold text-slate-700 text-sm">自由搜索任意不会的英文单词或医学术语</div>
+                          <p className="text-xs text-slate-400">优先检索 ECDICT 词库与本地医学词根词缀库，支持词形还原、英美音标朗读及一键收藏至生词本</p>
+                        </div>
+                      ) : (
+                        <>
+                          <div className="flex justify-between items-start border-b pb-2.5">
+                            <div>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="text-xl font-black text-slate-900">{dictModalResult.word}</span>
+                                {dictModalResult.matchedWord && <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-semibold">词元: {dictModalResult.matchedWord}</span>}
+                                {dictModalResult.dictSource === "ECDICT" && <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">ECDICT 权威词库</span>}
+                                {dictModalResult.dictSource === "ONLINE_FALLBACK" && <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-bold">在线词典</span>}
+                                {dictModalResult.dictTags && <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-mono uppercase">{dictModalResult.dictTags}</span>}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-2 mt-2">
+                                <button onClick={() => speakEnglish(dictModalResult.word, "en-GB", dictModalResult.ukAudio)} className="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 font-bold">🇬🇧 英音 🔊 {dictModalResult.ukPhonetic}</button>
+                                <button onClick={() => speakEnglish(dictModalResult.word, "en-US", dictModalResult.usAudio)} className="px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 font-bold">🇺🇸 美音 🔊 {dictModalResult.usPhonetic}</button>
+                              </div>
+                            </div>
+                            <button
+                              onClick={() => {
+                                const entry = {
+                                  id: `vb-${Date.now()}`,
+                                  word: dictModalResult.word,
+                                  ukPhonetic: dictModalResult.ukPhonetic,
+                                  usPhonetic: dictModalResult.usPhonetic,
+                                  ukAudio: dictModalResult.ukAudio,
+                                  usAudio: dictModalResult.usAudio,
+                                  zhMeaning: dictModalResult.zhMeaning,
+                                  enDef: dictModalResult.enDef,
+                                  dictExample: dictModalResult.dictExample,
+                                  contextSentence: "",
+                                  sourceQuestionId: dictModalResult.sourceQuestionId || "",
+                                  sourceStep: dictModalResult.sourceStep || "",
+                                  sourceSystem: dictModalResult.sourceSystem || "",
+                                  addedAt: new Date().toLocaleDateString()
+                                };
+                                setVocabBook(prev => [entry, ...prev.filter(v => v.word.toLowerCase() !== dictModalResult.word.toLowerCase())]);
+                                showToast(`已将「${entry.word}」加入生词本！`, "success");
+                              }}
+                              className="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold shadow shrink-0"
+                            >
+                              {vocabBook.some(v => v.word.toLowerCase() === dictModalResult.word.toLowerCase()) ? "✅ 更新生词本" : "⭐ 加入生词本"}
+                            </button>
+                          </div>
+
+                          {dictModalResult.loading && <div className="text-blue-600 font-semibold animate-pulse">正在查询英汉词典与音标...</div>}
+
+                          <div className="space-y-1.5">
+                            <label className="block font-bold text-slate-700">中文释义（可编辑后收藏）：</label>
+                            <textarea rows={3} value={dictModalResult.zhMeaning} onChange={(e) => setDictModalResult(p => ({ ...p, zhMeaning: e.target.value }))} placeholder="暂无中文释义，可手动补充..." className="w-full border rounded-xl px-3 py-2 text-sm font-semibold leading-relaxed resize-y" />
+                          </div>
+
+                          {dictModalResult.enDef && (
+                            <div className="p-3 rounded-xl bg-slate-50 border">
+                              <div className="font-bold text-slate-500">英文释义：</div>
+                              <div className="text-slate-800 mt-0.5 leading-relaxed">{dictModalResult.enDef}</div>
+                            </div>
+                          )}
+
+                          {dictModalResult.dictExample && (
+                            <div className="p-3 rounded-xl bg-slate-50 border">
+                              <div className="font-bold text-slate-500">词典例句：</div>
+                              <div className="text-slate-700 italic mt-0.5">"{dictModalResult.dictExample}"</div>
+                            </div>
+                          )}
+
+                          {dictModalResult.localRoots?.length > 0 && (
+                            <div className="p-3 rounded-xl bg-teal-50 border border-teal-200 space-y-1">
+                              <div className="font-bold text-teal-800">🩺 本地医学词根词缀命中：</div>
+                              {dictModalResult.localRoots.map(r => (
+                                <div key={r.id} className="text-teal-900">• <strong>{r.front}</strong> = {r.back}</div>
+                              ))}
+                            </div>
+                          )}
+
+                          {dictModalResult.suggestions?.length > 0 && (
+                            <div className="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-1.5">
+                              <div className="font-bold text-indigo-800">相关前缀词条：</div>
+                              <div className="flex flex-wrap gap-1.5">
+                                {dictModalResult.suggestions.map(sg => (
+                                  <button key={sg} onClick={() => openFreeDict(sg, view === "TEST" ? currentQuestion : null)} className="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 hover:border-indigo-500 text-indigo-800 font-semibold">
+                                    {sg}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>

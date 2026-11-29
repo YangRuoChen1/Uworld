@@ -379,6 +379,454 @@
     // Clean empty question bank as requested
     const INITIAL_QUESTIONS = [];
 
+    const normalizeAssetUrl = (raw) => {
+      const s = String(raw || "").trim();
+      const md = s.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      return md ? md[2].trim() : s;
+    };
+
+    const parseSkillJsonOrJsonl = (rawText) => {
+      const txt = String(rawText || "").trim();
+      if (!txt) return [];
+      try {
+        const parsed = JSON.parse(txt);
+        return Array.isArray(parsed) ? parsed : [parsed];
+      } catch (e) {
+        // Fallback: parse as JSONL (one JSON object per non-empty line)
+        const out = [];
+        const lines = txt.split(/\r?\n/);
+        for (const line of lines) {
+          const clean = line.trim();
+          if (!clean) continue;
+          try {
+            const obj = JSON.parse(clean);
+            if (Array.isArray(obj)) out.push(...obj);
+            else if (obj && typeof obj === "object") out.push(obj);
+          } catch (lineErr) {}
+        }
+        return out;
+      }
+    };
+
+    const mergeSkillModulesList = (baseList, incomingList) => {
+      const map = new Map((baseList || []).map(m => [m.skill_module_id, { ...m, topics: [...(m.topics || [])] }]));
+      (incomingList || []).forEach(nm => {
+        if (!nm || !nm.skill_module_id || !Array.isArray(nm.topics)) return;
+        if (map.has(nm.skill_module_id)) {
+          const oldMod = map.get(nm.skill_module_id);
+          const tMap = new Map((oldMod.topics || []).map(t => [t.topic_id, t]));
+          nm.topics.forEach(nt => { if (nt && nt.topic_id) tMap.set(nt.topic_id, nt); });
+          map.set(nm.skill_module_id, { ...oldMod, ...nm, topics: Array.from(tMap.values()) });
+        } else {
+          map.set(nm.skill_module_id, { ...nm, topics: [...nm.topics] });
+        }
+      });
+      return Array.from(map.values());
+    };
+
+    const makeInlineSvgUri = (svgBody) => "data:image/svg+xml;utf8," + encodeURIComponent(svgBody.trim());
+
+    const SVG_ECG_INFERIOR = makeInlineSvgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" width="800" height="260">
+        <rect width="800" height="260" fill="#0f172a"/>
+        <g stroke="#1e293b" stroke-width="1">
+          <path d="M0 40 H800 M0 80 H800 M0 120 H800 M0 160 H800 M0 200 H800 M0 240 H800"/>
+          <path d="M80 0 V260 M160 0 V260 M240 0 V260 M320 0 V260 M400 0 V260 M480 0 V260 M560 0 V260 M640 0 V260 M720 0 V260"/>
+        </g>
+        <text x="20" y="28" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold">Leads II, III, aVF (Inferior) — Marked ST Elevation (&gt;2 mm) + Tombstone T</text>
+        <path d="M20 95 L70 95 L80 86 L90 95 L110 95 L116 108 L124 40 L132 100 L144 65 L178 65 L195 55 L212 95 L260 95 L270 86 L280 95 L300 95 L306 108 L314 40 L322 100 L334 65 L368 65 L385 55 L402 95 L450 95 L460 86 L470 95 L490 95 L496 108 L504 40 L512 100 L524 65 L558 65 L575 55 L592 95 L640 95 L650 86 L660 95 L680 95 L686 108 L694 40 L702 100 L714 65 L748 65 L765 55 L782 95" fill="none" stroke="#10b981" stroke-width="3" stroke-linejoin="round"/>
+        <text x="20" y="155" fill="#fb7185" font-family="monospace" font-size="14" font-weight="bold">Leads I, aVL (High Lateral) — Reciprocal ST Depression</text>
+        <path d="M20 205 L70 205 L80 198 L90 205 L110 205 L116 212 L124 165 L132 225 L144 225 L178 225 L195 205 L260 205 L270 198 L280 205 L300 205 L306 212 L314 165 L322 225 L334 225 L368 225 L385 205 L450 205 L460 198 L470 205 L490 205 L496 212 L504 165 L512 225 L524 225 L558 225 L575 205 L640 205 L650 198 L660 205 L680 205 L686 212 L694 165 L702 225 L714 225 L748 225 L765 205 L782 205" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+    `);
+
+    const SVG_ECG_HYPERK = makeInlineSvgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240">
+        <rect width="800" height="240" fill="#0f172a"/>
+        <text x="20" y="28" fill="#fbbf24" font-family="monospace" font-size="14" font-weight="bold">Hyperkalemia ECG Progression: Peaked T → Flattened P / Prolonged PR → Sine Wave</text>
+        <text x="35" y="65" fill="#94a3b8" font-family="monospace" font-size="12">K+ 5.5-6.5: Peaked T</text>
+        <path d="M30 140 L60 140 L68 132 L76 140 L95 140 L100 150 L108 85 L116 145 L130 140 L146 65 L162 140 L195 140" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        <text x="275" y="65" fill="#94a3b8" font-family="monospace" font-size="12">K+ 6.5-8.0: Wide QRS, No P</text>
+        <path d="M270 140 L325 140 L335 160 L355 80 L375 165 L395 140 L415 80 L435 140 L465 140" fill="none" stroke="#fbbf24" stroke-width="3"/>
+        <text x="545" y="65" fill="#fb7185" font-family="monospace" font-size="12">K+ &gt;8.0: Sine Wave (VF Risk)</text>
+        <path d="M540 140 C565 70, 595 70, 620 140 C645 210, 675 210, 700 140 C725 70, 755 70, 780 140" fill="none" stroke="#f43f5e" stroke-width="3.5"/>
+      </svg>
+    `);
+
+    const SVG_PV_LOOP = makeInlineSvgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" width="800" height="260">
+        <rect width="800" height="260" fill="#0f172a"/>
+        <text x="20" y="28" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold">Left Ventricular Pressure-Volume (PV) Loop — Baseline vs. ↑ Afterload</text>
+        <line x1="120" y1="220" x2="520" y2="220" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="120" y1="220" x2="120" y2="45" stroke="#94a3b8" stroke-width="2"/>
+        <text x="530" y="224" fill="#cbd5e1" font-family="monospace" font-size="12">LV Volume (mL)</text>
+        <text x="25" y="55" fill="#cbd5e1" font-family="monospace" font-size="12">LV Pressure</text>
+        <line x1="120" y1="215" x2="290" y2="55" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,5"/>
+        <text x="295" y="60" fill="#fbbf24" font-family="monospace" font-size="12">ESPVR (Contractility)</text>
+        <path d="M210 200 L380 190 L380 100 Q295 85 210 105 Z" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="3"/>
+        <text x="250" y="150" fill="#10b981" font-family="monospace" font-size="12" font-weight="bold">Normal Loop (SV)</text>
+        <path d="M255 200 L400 190 L400 75 Q325 62 255 82 Z" fill="rgba(244,63,94,0.14)" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="6,3"/>
+        <text x="415" y="88" fill="#fb7185" font-family="monospace" font-size="12">↑ Afterload: ↑ESP, ↑ESV, ↓SV</text>
+      </svg>
+    `);
+
+    const SVG_ABG_WINTER = makeInlineSvgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220">
+        <rect width="800" height="220" fill="#0f172a"/>
+        <text x="25" y="34" fill="#38bdf8" font-family="monospace" font-size="15" font-weight="bold">HAGMA &amp; Mixed Acid-Base Decision Tree</text>
+        <rect x="25" y="55" width="210" height="58" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="40" y="80" fill="#fff" font-family="monospace" font-size="12" font-weight="bold">1. pH &lt; 7.35, ↓HCO3-</text>
+        <text x="40" y="100" fill="#94a3b8" font-family="monospace" font-size="11">Metabolic Acidosis</text>
+        <line x1="235" y1="84" x2="275" y2="84" stroke="#38bdf8" stroke-width="2"/>
+        <rect x="275" y="55" width="230" height="58" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+        <text x="290" y="80" fill="#fbbf24" font-family="monospace" font-size="12" font-weight="bold">2. AG = Na - (Cl + HCO3)</text>
+        <text x="290" y="100" fill="#cbd5e1" font-family="monospace" font-size="11">&gt;12 = HAGMA (MUDPILES)</text>
+        <line x1="505" y1="84" x2="545" y2="84" stroke="#38bdf8" stroke-width="2"/>
+        <rect x="545" y="55" width="230" height="58" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+        <text x="560" y="80" fill="#10b981" font-family="monospace" font-size="12" font-weight="bold">3. Winter: 1.5(HCO3)+8±2</text>
+        <text x="560" y="100" fill="#cbd5e1" font-family="monospace" font-size="11">Compare vs Measured PaCO2</text>
+        <text x="25" y="160" fill="#fb7185" font-family="monospace" font-size="13" font-weight="bold">• Measured PaCO2 &gt; Expected → Concomitant Respiratory Acidosis</text>
+        <text x="25" y="186" fill="#34d399" font-family="monospace" font-size="13" font-weight="bold">• Measured PaCO2 &lt; Expected → Concomitant Respiratory Alkalosis (e.g., Salicylate)</text>
+      </svg>
+    `);
+
+    const SVG_PFT_FLOW = makeInlineSvgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240">
+        <rect width="800" height="240" fill="#0f172a"/>
+        <text x="20" y="28" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold">Flow-Volume Loops: Normal vs. Obstructive (Scooped) vs. Restrictive (Narrow/Tall)</text>
+        <line x1="80" y1="190" x2="740" y2="190" stroke="#647485" stroke-width="1.5"/>
+        <path d="M100 190 L130 65 Q190 120 260 190" fill="none" stroke="#10b981" stroke-width="3"/>
+        <text x="115" y="52" fill="#10b981" font-family="monospace" font-size="12" font-weight="bold">Normal (FEV1/FVC ~0.8)</text>
+        <path d="M320 190 L345 100 Q390 175 510 190" fill="none" stroke="#fbbf24" stroke-width="3"/>
+        <text x="325" y="85" fill="#fbbf24" font-family="monospace" font-size="12" font-weight="bold">Obstructive (Scooping, ↑TLC)</text>
+        <path d="M580 190 L600 85 Q625 135 655 190" fill="none" stroke="#f43f5e" stroke-width="3"/>
+        <text x="575" y="68" fill="#fb7185" font-family="monospace" font-size="12" font-weight="bold">Restrictive (↓TLC, Normal/↑Ratio)</text>
+      </svg>
+    `);
+
+    const INITIAL_SKILL_MODULES = [
+      {
+        skill_module_id: "ecg_mastery",
+        module_title: "Clinical Electrocardiography",
+        description: "Master electrophysiology, lead vectors, and clinical ECG interpretation.",
+        topics: [
+          {
+            topic_id: "ecg_stemi_inferior_rv",
+            topic_title: "Inferior Wall & Right Ventricular Infarction",
+            category: "Cardiovascular",
+            difficulty: "High-Yield",
+            content: {
+              mechanism_summary: "RCA occlusion impairs diaphragmatic and RV contractility. RV failure leads to severe preload dependence.",
+              key_takeaways: [
+                "Leads: II, III, aVF (Reciprocal in I, aVL).",
+                "Culprit vessel: RCA (most common) or LCx.",
+                "Critical Trap: Nitrates and diuretics severely drop preload, precipitating profound shock."
+              ],
+              visual_assets: [
+                {
+                  type: "ecg_strip",
+                  url: SVG_ECG_INFERIOR,
+                  caption: "ST elevations in II, III, aVF with reciprocal depression in I, aVL",
+                  annotations: ["II, III, aVF: ST elevation", "I, aVL: reciprocal ST depression", "Obtain right-sided V4R"]
+                }
+              ],
+              clinical_sop: [
+                "Step 1: Identify >=1mm ST elevation in 2+ contiguous inferior leads (II, III, aVF).",
+                "Step 2: Check high lateral leads (I, aVL) for reciprocal depression.",
+                "Step 3: If inferior STEMI is confirmed or patient is hypotensive, obtain right-sided lead V4R."
+              ]
+            },
+            drills: [
+              {
+                drill_id: "d_01",
+                prompt: "Which class of anti-ischemic drugs is strictly contraindicated in RV infarction?",
+                options: ["Beta-blockers", "Nitrates", "Aspirin", "Statins"],
+                correct_index: 1,
+                rapid_explanation: "Nitrates reduce venous return (preload). RV-infarcted hearts are extremely preload-dependent."
+              },
+              {
+                drill_id: "d_02",
+                prompt: "Which physical exam triad is classic for Right Ventricular Infarction?",
+                options: [
+                  "Hypotension + Pulmonary crackles + S3 gallop",
+                  "Hypotension + Elevated JVP + Clear lung fields",
+                  "Hypertension + Bounding pulses + Holosystolic murmur",
+                  "Pulsus paradoxus + Friction rub + Diffuse ST elevation"
+                ],
+                correct_index: 1,
+                rapid_explanation: "RV failure backs up blood into the systemic veins (↑JVP) while starving the LV of preload (hypotension, clear lungs)."
+              }
+            ],
+            clinical_vignette: {
+              question_id: "q_stemi_001",
+              stem: "A 64-year-old man presents to the emergency department with 2 hours of acute substernal chest pressure radiating to the epigastrium. His initial BP is 138/86 mmHg, and HR is 54/min. While awaiting cardiology consult, he receives sublingual nitroglycerin. Five minutes later, his BP drops to 78/44 mmHg, and he becomes lightheaded and diaphoresis increases. Physical exam reveals clear lung fields bilaterally and elevated jugular venous pressure. What is the primary pathophysiologic mechanism responsible for his sudden clinical deterioration?",
+              options: [
+                { id: "A", text: "Excessive vagal tone induced by acute pain reduction" },
+                { id: "B", text: "Severe drop in left ventricular preload due to right ventricular dysfunction", is_correct: true },
+                { id: "C", text: "Acute ventricular septal rupture leading to left-to-right shunt" },
+                { id: "D", text: "Coronary artery vasospasm refractory to nitrate therapy" }
+              ],
+              explanation: {
+                rationale_main: "The patient has an inferior wall STEMI with right ventricular (RV) involvement (manifested by clear lungs and elevated JVP). The dysfunctional RV cannot generate enough forward output, making LV filling critically dependent on high right-sided filling pressures (preload). Administration of nitroglycerin causes systemic venodilation, abruptly dropping preload and triggering severe cardiogenic hypotension.",
+                options_breakdown: {
+                  A: "Vagal response would typically cause bradycardia, but would not account for clear lungs with elevated JVP and catastrophic preload collapse.",
+                  C: "VSR presents with a harsh holosystolic murmur with thrill and acute pulmonary edema, not clear lung fields.",
+                  D: "Vasospasm presents with recurrent ST changes and chest pain, not an acute precipitous BP collapse right after nitroglycerin."
+                },
+                educational_objective: "Right ventricular myocardial infarction is preload-dependent. Venodilators (e.g., nitroglycerin) and diuretics are contraindicated as they cause profound hypotension."
+              }
+            }
+          },
+          {
+            topic_id: "ecg_hyperkalemia",
+            topic_title: "Hyperkalemia ECG Progression & Stabilization",
+            category: "Cardiovascular",
+            difficulty: "High-Yield",
+            content: {
+              mechanism_summary: "Elevated extracellular K+ decreases resting membrane potential magnitude, inactivating fast Na+ channels and slowing Phase 0 depolarization.",
+              key_takeaways: [
+                "Sequence: Tall peaked T waves → Prolonged PR & flattened P waves → Widened QRS → Sine wave → VF/Asystole.",
+                "Critical Trap: Calcium gluconate stabilizes the cardiac membrane immediately (does NOT lower serum K+).",
+                "Shift K+ intracellularly with Insulin + Dextrose, Beta-2 agonists, or NaHCO3 (if acidotic)."
+              ],
+              visual_assets: [
+                {
+                  type: "ecg_strip",
+                  url: SVG_ECG_HYPERK,
+                  caption: "Progressive hyperkalemic conduction delay culminating in a sine-wave pattern",
+                  annotations: ["Peaked symmetric T waves", "Loss of P waves + Widened QRS", "Sine wave = impending arrest"]
+                }
+              ],
+              clinical_sop: [
+                "Step 1: Assess QRS width and T-wave morphology in any patient with AKI/CKD or crush injury.",
+                "Step 2: If ANY ECG changes (or K+ >= 6.5 mEq/L) are present, give IV Calcium Gluconate first.",
+                "Step 3: Shift K+ (Insulin + D50W) and eliminate K+ from the body (Loop diuretics, Patiromer, or Dialysis)."
+              ]
+            },
+            drills: [
+              {
+                drill_id: "d_hk_01",
+                prompt: "What is the FIRST-LINE immediate medication for a patient with serum K+ 7.2 mEq/L and widened QRS complexes?",
+                options: ["IV Regular Insulin + Dextrose", "IV Calcium Gluconate", "Oral Sodium Zirconium Cyclosilicate", "IV Furosemide"],
+                correct_index: 1,
+                rapid_explanation: "IV Calcium Gluconate restores the threshold-to-resting potential gradient within 1-3 minutes to prevent ventricular fibrillation."
+              }
+            ],
+            clinical_vignette: {
+              question_id: "q_hk_001",
+              stem: "A 58-year-old man with stage 4 chronic kidney disease is brought to the emergency department for generalized weakness after missing two hemodialysis sessions. BP is 110/70 mmHg and HR is 48/min. ECG demonstrates absent P waves, a QRS duration of 160 ms, and tall, peaked T waves. Serum potassium is 7.6 mEq/L. Which of the following is the primary mechanism of action of the most appropriate initial therapy?",
+              options: [
+                { id: "A", text: "Stimulation of Na+/K+-ATPase pumps in skeletal muscle" },
+                { id: "B", text: "Increasing the cardiac action potential threshold potential to restore membrane excitability", is_correct: true },
+                { id: "C", text: "Binding potassium ions in the gastrointestinal tract for fecal excretion" },
+                { id: "D", text: "Alkalinization of extracellular fluid to exchange H+ for K+" }
+              ],
+              explanation: {
+                rationale_main: "With severe hyperkalemia and ECG conduction abnormalities (absent P waves, widened QRS), immediate membrane stabilization with IV calcium gluconate is mandatory. Calcium shifts the threshold potential to a less negative value, re-establishing the voltage gradient between resting membrane potential and threshold potential so fast Na+ channels can reactivate.",
+                options_breakdown: {
+                  A: "Insulin + glucose stimulates Na+/K+-ATPase to shift K+ intracellularly, which is the second step (takes 15-30 min) after calcium.",
+                  C: "GI binders act too slowly (hours) for emergent hyperkalemia with QRS widening.",
+                  D: "Sodium bicarbonate shifts K+ in metabolic acidosis, not as immediate membrane stabilization."
+                },
+                educational_objective: "In hyperkalemia with ECG changes, IV calcium gluconate is given first to stabilize the myocardial membrane by raising the threshold potential."
+              }
+            }
+          }
+        ]
+      },
+      {
+        skill_module_id: "abg_mastery",
+        module_title: "Acid-Base & ABG Interpretation",
+        description: "Systematic 3-step ABG decoding, Anion Gap, Delta-Delta, and Winter's Formula.",
+        topics: [
+          {
+            topic_id: "abg_hagma_winters",
+            topic_title: "HAGMA & Winter's Formula Compensation",
+            category: "Renal & Electrolytes",
+            difficulty: "High-Yield",
+            content: {
+              mechanism_summary: "Unmeasured organic anions accumulate (↑AG), consuming HCO3-. Chemoreceptors trigger hyperventilation to blow off CO2.",
+              key_takeaways: [
+                "Anion Gap = Na+ - (Cl- + HCO3-) [Normal: 8–12 mEq/L].",
+                "Winter's Formula: Expected PaCO2 = 1.5 × [HCO3-] + 8 ± 2 mmHg.",
+                "Critical Trap: If Measured PaCO2 differs from Winter's range, a SECOND primary respiratory disorder is present!"
+              ],
+              visual_assets: [
+                {
+                  type: "abg_diagram",
+                  url: SVG_ABG_WINTER,
+                  caption: "3-Step HAGMA & Winter's Formula Mixed Disorder Flowchart",
+                  annotations: ["AG > 12 → HAGMA", "Winter: 1.5(HCO3)+8±2", "PaCO2 > Expected = Resp Acidosis"]
+                }
+              ],
+              clinical_sop: [
+                "Step 1: Identify primary disorder via pH (<7.35 acidemia) and HCO3- / PaCO2 direction.",
+                "Step 2: Calculate Anion Gap = Na - (Cl + HCO3). Check Albumin correction if hypoalbuminemic.",
+                "Step 3: Apply Winter's Formula (1.5 × HCO3 + 8 ± 2) to detect concomitant respiratory disorders."
+              ]
+            },
+            drills: [
+              {
+                drill_id: "d_abg_01",
+                prompt: "A patient has DKA with HCO3- = 10 mEq/L. What is the expected compensated PaCO2 by Winter's formula?",
+                options: ["15 ± 2 mmHg", "23 ± 2 mmHg", "30 ± 2 mmHg", "38 ± 2 mmHg"],
+                correct_index: 1,
+                rapid_explanation: "1.5 × 10 + 8 ± 2 = 23 ± 2 mmHg (range 21–25 mmHg)."
+              }
+            ],
+            clinical_vignette: {
+              question_id: "q_abg_001",
+              stem: "A 24-year-old woman is brought to the emergency department 3 hours after an intentional overdose. She is tachypneic and diaphoretic with tinnitus. Labs show Na+ 140 mEq/L, K+ 3.9 mEq/L, Cl- 104 mEq/L, HCO3- 14 mEq/L. ABG reveals pH 7.46 and PaCO2 20 mmHg. Which acid-base disturbance is present?",
+              options: [
+                { id: "A", text: "Pure high anion gap metabolic acidosis with appropriate compensation" },
+                { id: "B", text: "Mixed high anion gap metabolic acidosis and primary respiratory alkalosis", is_correct: true },
+                { id: "C", text: "Mixed high anion gap metabolic acidosis and primary respiratory acidosis" },
+                { id: "D", text: "Pure primary respiratory alkalosis with renal compensation" }
+              ],
+              explanation: {
+                rationale_main: "AG = 140 - (104 + 14) = 22 mEq/L (HAGMA). By Winter's formula, expected PaCO2 = 1.5(14) + 8 ± 2 = 29 ± 2 mmHg (27–31). Her measured PaCO2 is 20 mmHg (significantly lower than expected) and pH is alkalemic (7.46). Classic salicylate toxicity directly stimulates the medullary respiratory center (respiratory alkalosis) while uncoupling oxidative phosphorylation (HAGMA).",
+                options_breakdown: {
+                  A: "Compensation never over-corrects pH to >7.40, and PaCO2 20 is far below Winter's prediction of 27-31.",
+                  C: "Respiratory acidosis would present with PaCO2 > 31 mmHg.",
+                  D: "The elevated Anion Gap of 22 proves a concomitant HAGMA is present."
+                },
+                educational_objective: "Salicylate toxicity classically causes a mixed high anion gap metabolic acidosis and primary respiratory alkalosis. Always verify PaCO2 using Winter's formula."
+              }
+            }
+          }
+        ]
+      },
+      {
+        skill_module_id: "hemodynamics_mastery",
+        module_title: "Hemodynamics & PV Loops",
+        description: "Decode Left Ventricular Pressure-Volume loops, Frank-Starling curves, and valvular lesions.",
+        topics: [
+          {
+            topic_id: "pv_loop_afterload",
+            topic_title: "Preload, Afterload & Contractility Shifts",
+            category: "Cardiovascular",
+            difficulty: "High-Yield",
+            content: {
+              mechanism_summary: "The PV loop width equals Stroke Volume (EDV - ESV). Contractility determines the slope of the ESPVR line.",
+              key_takeaways: [
+                "↑ Preload: ↑EDV (loop shifts right), ↑SV, minimal change in ESV.",
+                "↑ Afterload: ↑ESP, ↑ESV (loop becomes taller and narrower), ↓SV.",
+                "Critical Trap: ↑ Contractility steepens ESPVR and DECREASES ESV, increasing SV without changing EDV."
+              ],
+              visual_assets: [
+                {
+                  type: "pv_loop",
+                  url: SVG_PV_LOOP,
+                  caption: "Normal PV Loop vs. Increased Afterload (↑ESP, ↑ESV, ↓SV)",
+                  annotations: ["Width = Stroke Volume (EDV - ESV)", "ESPVR Slope = Contractility", "↑ Afterload narrows loop"]
+                }
+              ],
+              clinical_sop: [
+                "Step 1: Check the top-left corner (End-Systolic Point) relative to the ESPVR line.",
+                "Step 2: Check bottom-right corner (EDV) to assess Preload changes.",
+                "Step 3: Measure loop width (EDV - ESV) to determine Stroke Volume change."
+              ]
+            },
+            drills: [
+              {
+                drill_id: "d_pv_01",
+                prompt: "Administration of phenylephrine (pure alpha-1 agonist) causes which acute change on the LV PV loop?",
+                options: [
+                  "Wider loop with decreased end-systolic pressure",
+                  "Taller, narrower loop with increased end-systolic volume",
+                  "Steeper ESPVR slope with decreased end-systolic volume",
+                  "Shift of the entire loop leftward along the EDPVR curve"
+                ],
+                correct_index: 1,
+                rapid_explanation: "Phenylephrine increases systemic vascular resistance (afterload), raising ESP and ESV while decreasing Stroke Volume."
+              }
+            ],
+            clinical_vignette: {
+              question_id: "q_pv_001",
+              stem: "A 69-year-old man with severe septic shock is started on a continuous infusion of norepinephrine, resulting in improved mean arterial pressure and cardiac output. Compared with his pre-infusion baseline, how does beta-1 adrenergic stimulation alter his left ventricular pressure-volume loop?",
+              options: [
+                { id: "A", text: "Decreased ESPVR slope with increased end-systolic volume" },
+                { id: "B", text: "Steeper ESPVR slope with decreased end-systolic volume and wider stroke volume", is_correct: true },
+                { id: "C", text: "Increased end-diastolic volume with unchanged ESPVR slope" },
+                { id: "D", text: "Loss of isovolumetric contraction and relaxation phases" }
+              ],
+              explanation: {
+                rationale_main: "Beta-1 agonism increases myocardial contractility (inotropy). On the PV loop, increased contractility increases the slope of the End-Systolic Pressure-Volume Relationship (ESPVR), allowing the ventricle to eject more blood and reach a lower End-Systolic Volume (ESV), thereby widening Stroke Volume.",
+                options_breakdown: {
+                  A: "Decreased ESPVR slope reflects negative inotropy (e.g., heart failure, beta-blockers).",
+                  C: "Unchanged ESPVR with ↑EDV describes increased preload (e.g., IV fluid bolus).",
+                  D: "Loss of isovolumetric phases occurs in severe acute mitral or aortic regurgitation, not inotropic therapy."
+                },
+                educational_objective: "Positive inotropes steepen the ESPVR slope, lowering ESV and increasing stroke volume."
+              }
+            }
+          }
+        ]
+      },
+      {
+        skill_module_id: "pft_mastery",
+        module_title: "Pulmonary Function Tests (PFTs)",
+        description: "Differentiate obstructive, restrictive, and pulmonary vascular disorders via spirometry and DLCO.",
+        topics: [
+          {
+            topic_id: "pft_obs_vs_rest",
+            topic_title: "Obstructive vs. Restrictive Spirometry & DLCO",
+            category: "Pulmonary",
+            difficulty: "High-Yield",
+            content: {
+              mechanism_summary: "FEV1/FVC < 0.70 defines airflow obstruction. Total Lung Capacity (TLC) < 80% predicted confirms restriction.",
+              key_takeaways: [
+                "Obstructive (COPD/Asthma): ↓FEV1/FVC (<0.70), ↑TLC/↑RV (air trapping), scooped expiratory loop.",
+                "Restrictive (IPF/Neuromuscular): Normal/↑FEV1/FVC (>0.70), ↓TLC (<80%).",
+                "Critical Trap: DLCO differentiates parenchymal restriction (↓DLCO, e.g., IPF) from extraparenchymal restriction (Normal DLCO, e.g., Obesity/Kyphoscoliosis)."
+              ],
+              visual_assets: [
+                {
+                  type: "pft_loop",
+                  url: SVG_PFT_FLOW,
+                  caption: "Classic Flow-Volume Loop morphologies across pulmonary pathologies",
+                  annotations: ["Obstructive: Concave scooping", "Restrictive: Narrow tall loop", "Normal: FEV1/FVC ~0.8"]
+                }
+              ],
+              clinical_sop: [
+                "Step 1: Check FEV1/FVC ratio (<0.70 = Obstructive; >=0.70 = Normal or Restrictive).",
+                "Step 2: Check TLC (<80% = True Restrictive; >120% = Hyperinflation/Air trapping).",
+                "Step 3: Check DLCO to separate Emphysema/IPF (↓DLCO) from Asthma/Chest wall restriction (Normal DLCO)."
+              ]
+            },
+            drills: [
+              {
+                drill_id: "d_pft_01",
+                prompt: "A patient has FEV1/FVC = 0.84, TLC = 62% predicted, and Normal DLCO. Which diagnosis fits best?",
+                options: ["Idiopathic Pulmonary Fibrosis", "Emphysema", "Myasthenia Gravis / Obesity", "Chronic Bronchitis"],
+                correct_index: 2,
+                rapid_explanation: "↓TLC with normal/high FEV1/FVC indicates restriction; a normal DLCO points to extraparenchymal restriction (chest wall/neuromuscular)."
+              }
+            ],
+            clinical_vignette: {
+              question_id: "q_pft_001",
+              stem: "A 66-year-old man with a 45-pack-year smoking history presents with progressive exertional dyspnea and a chronic nonproductive cough. Exam reveals bibasilar end-expiratory Velcro-like crackles and digital clubbing. Spirometry shows FEV1 65% predicted, FVC 60% predicted, FEV1/FVC 0.85, TLC 64% predicted, and DLCO 42% predicted. Which pathophysiologic process explains these findings?",
+              options: [
+                { id: "A", text: "Loss of alveolar elastic recoil with air trapping" },
+                { id: "B", text: "Diffuse interstitial fibrosis thickening the alveolar-capillary membrane", is_correct: true },
+                { id: "C", text: "Diaphragmatic weakness from phrenic nerve demyelination" },
+                { id: "D", text: "Reversible bronchospasm responsive to albuterol" }
+              ],
+              explanation: {
+                rationale_main: "FEV1/FVC is 0.85 (>0.70) and TLC is reduced (64%), confirming restrictive lung disease. The markedly reduced DLCO (42%) localizes the defect to the alveolar-capillary membrane (parenchymal restriction), consistent with Idiopathic Pulmonary Fibrosis (bibasilar crackles + clubbing).",
+                options_breakdown: {
+                  A: "Emphysema causes obstructive physiology (FEV1/FVC <0.70 and ↑TLC).",
+                  C: "Neuromuscular weakness causes extraparenchymal restriction with a NORMAL DLCO.",
+                  D: "Asthma causes obstructive spirometry with a normal or slightly elevated DLCO."
+                },
+                educational_objective: "Parenchymal restrictive lung diseases (e.g., IPF) show ↓TLC, normal/↑ FEV1/FVC, and ↓DLCO due to alveolar-capillary membrane thickening."
+              }
+            }
+          }
+        ]
+      }
+    ];
+
     // =========================================================================
     // 3. STUDY DAY BOUNDARY (03:00 AM - 03:00 AM) & CHECK-IN CALENDAR HELPERS
     // =========================================================================
@@ -1350,6 +1798,8 @@
       useEffect(() => { safeSetStorage(getUserKey(currentUser, "dailyLogs"), dailyLogs); MedSpireIDB.set(getUserKey(currentUser, "dailyLogs"), dailyLogs); }, [dailyLogs, currentUser]);
       useEffect(() => safeSetStorage(getUserKey(currentUser, "vocabBook"), vocabBook), [vocabBook, currentUser]);
       useEffect(() => safeSetStorage(getUserKey(currentUser, "dictHistory"), dictHistory), [dictHistory, currentUser]);
+      useEffect(() => safeSetBigStorage(getUserKey(currentUser, "skillsModules"), skillsModules), [skillsModules, currentUser]);
+      useEffect(() => safeSetStorage(getUserKey(currentUser, "skillsProgress"), skillsProgress), [skillsProgress, currentUser]);
       useEffect(() => safeSetStorage(getUserKey(currentUser, "examGoal"), examGoal), [examGoal, currentUser]);
       useEffect(() => {
         if (isHydratingRef.current) return;
@@ -1566,6 +2016,65 @@
       const [dictSearchInput, setDictSearchInput] = useState("");
       const [dictModalResult, setDictModalResult] = useState(null);
       const [dictHistory, setDictHistory] = useState(() => safeGetStorage(getUserKey(currentUser, "dictHistory"), []));
+      // Cross-Cutting Clinical Skills (Bridge Competencies) States
+      const [skillsModules, setSkillsModules] = useState(() => {
+        const saved = safeGetStorage(getUserKey(currentUser, "skillsModules"), null);
+        return (Array.isArray(saved) && saved.length > 0) ? saved : INITIAL_SKILL_MODULES;
+      });
+      const [skillsProgress, setSkillsProgress] = useState(() => safeGetStorage(getUserKey(currentUser, "skillsProgress"), {}));
+      const [selectedSkillModuleId, setSelectedSkillModuleId] = useState(() => INITIAL_SKILL_MODULES[0].skill_module_id);
+      const [selectedSkillTopicId, setSelectedSkillTopicId] = useState(() => INITIAL_SKILL_MODULES[0].topics[0].topic_id);
+      const [skillSearchQuery, setSkillSearchQuery] = useState("");
+      const [skillStatusFilter, setSkillStatusFilter] = useState("ALL"); // ALL | unlearned | learning | mastered
+      const [skillCatFilter, setSkillCatFilter] = useState("ALL");
+      const [collapsedSkillModules, setCollapsedSkillModules] = useState({});
+      const [skillHighlightMode, setSkillHighlightMode] = useState(false);
+      const [showSkillImportModal, setShowSkillImportModal] = useState(false);
+      const [skillJsonText, setSkillJsonText] = useState("");
+      const [skillsManifest, setSkillsManifest] = useState(null);
+      const [staticSkillsStatus, setStaticSkillsStatus] = useState({ files: 0, topics: 0, loading: false });
+
+      const loadStaticSkillsFromManifest = useCallback(async (manifestObj = null) => {
+        setStaticSkillsStatus(s => ({ ...s, loading: true }));
+        try {
+          let mf = manifestObj;
+          if (!mf) {
+            const resp = await fetch("./skills/manifest.json", { cache: "no-store" });
+            if (!resp.ok) { setStaticSkillsStatus(s => ({ ...s, loading: false })); return 0; }
+            mf = await resp.json();
+          }
+          if (!mf || !mf.modules) { setStaticSkillsStatus(s => ({ ...s, loading: false })); return 0; }
+          setSkillsManifest(mf);
+          const allFiles = [];
+          Object.values(mf.modules || {}).forEach(mod => {
+            (mod.files || []).forEach(fp => allFiles.push(String(fp).replace(/^\.?\//, "")));
+          });
+          if (allFiles.length === 0) { setStaticSkillsStatus({ files: 0, topics: 0, loading: false }); return 0; }
+          const fetchedModules = [];
+          await Promise.all(allFiles.map(async (cleanPath) => {
+            try {
+              const r = await fetch(`./${cleanPath}`, { cache: "no-store" });
+              if (!r.ok) return;
+              const txt = await r.text();
+              const parsed = parseSkillJsonOrJsonl(txt);
+              fetchedModules.push(...parsed);
+            } catch (e) {}
+          }));
+          if (fetchedModules.length > 0) {
+            setSkillsModules(prev => mergeSkillModulesList(prev, fetchedModules));
+          }
+          const topicCnt = fetchedModules.reduce((acc, m) => acc + (m.topics?.length || 0), 0);
+          setStaticSkillsStatus({ files: allFiles.length, topics: topicCnt, loading: false });
+          return topicCnt;
+        } catch (e) {
+          setStaticSkillsStatus(s => ({ ...s, loading: false }));
+          return 0;
+        }
+      }, []);
+
+      useEffect(() => {
+        loadStaticSkillsFromManifest();
+      }, [loadStaticSkillsFromManifest]);
       const [linkedQModal, setLinkedQModal] = useState(null); // { question, ankiCard }
       const [linkAnkiModal, setLinkAnkiModal] = useState(null); // { ankiCard, search }
       const [showExamGoalEdit, setShowExamGoalEdit] = useState(false);
@@ -2941,6 +3450,10 @@
         setHighlightsMap(safeGetStorage(getUserKey(uname, "highlights"), {}));
         setDailyLogs(safeGetStorage(getUserKey(uname, "dailyLogs"), {}));
         setVocabBook(safeGetStorage(getUserKey(uname, "vocabBook"), []));
+        const savedSk = safeGetStorage(getUserKey(uname, "skillsModules"), null);
+        setSkillsModules((Array.isArray(savedSk) && savedSk.length > 0) ? savedSk : INITIAL_SKILL_MODULES);
+        setSkillsProgress(safeGetStorage(getUserKey(uname, "skillsProgress"), {}));
+        setDictHistory(safeGetStorage(getUserKey(uname, "dictHistory"), []));
         setExamGoal(safeGetStorage(getUserKey(uname, "examGoal"), { name: "USMLE Step 1", date: "2027-06-01" }));
         setSavedBlock(safeGetStorage(getUserKey(uname, "activeBlock"), null));
         setView("DASHBOARD");
@@ -3831,8 +4344,8 @@
                       );
                     })()}
 
-                    {/* EQUAL-PROMINENCE THREE-WAY MODE SWITCHER: QBank vs Anki vs MedEng */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {/* EQUAL-PROMINENCE FOUR-WAY MODE SWITCHER: QBank vs Anki vs MedEng vs Bridge Skills */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                       <button onClick={() => setDashMainMode("qbank")} className={`p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${dashMainMode === "qbank" ? "bg-blue-700 text-white border-blue-700 shadow-lg" : "bg-white text-slate-700 border-slate-200 hover:border-blue-300"}`}>
                         <div>
                           <div className="font-extrabold text-base">📚 UWorld 刷题模式 (QBank)</div>
@@ -3860,6 +4373,20 @@
                           <span className="px-2 py-1 rounded-full bg-amber-300 text-slate-950 text-[11px] font-bold shrink-0">{medEngDueStats.newCards.length + medEngDueStats.revCards.length} 待学</span>
                         )}
                       </button>
+
+                      {(() => {
+                        const allTopics = skillsModules.flatMap(m => m.topics || []);
+                        const masteredCnt = allTopics.filter(t => skillsProgress[t.topic_id]?.status === "mastered").length;
+                        return (
+                          <button onClick={() => setDashMainMode("skills")} className={`p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${dashMainMode === "skills" ? "bg-amber-600 text-white border-amber-600 shadow-lg" : "bg-white text-slate-700 border-slate-200 hover:border-amber-400"}`}>
+                            <div>
+                              <div className="font-extrabold text-base">⚡ 跨系统临床技能 (Bridge)</div>
+                              <div className={`text-xs mt-0.5 ${dashMainMode === "skills" ? "text-amber-100" : "text-slate-500"}`}>ECG · ABG · PV环 · PFT ({allTopics.length} 专题)</div>
+                            </div>
+                            <span className={`px-2 py-1 rounded-full text-[11px] font-bold shrink-0 ${dashMainMode === "skills" ? "bg-white text-amber-800" : "bg-amber-100 text-amber-800"}`}>{masteredCnt}/{allTopics.length} 掌握</span>
+                          </button>
+                        );
+                      })()}
                     </div>
 
                     {/* MODE A: UWORLD QBANK PANEL */}
@@ -4421,6 +4948,514 @@
                         </div>
                       </div>
                     )}
+
+                    {/* MODE D: CROSS-CUTTING CLINICAL SKILLS (BRIDGE COMPETENCIES) */}
+                    {dashMainMode === "skills" && (() => {
+                      const allCategories = Array.from(new Set(skillsModules.flatMap(m => (m.topics || []).map(t => t.category)).filter(Boolean)));
+                      const flatTopics = skillsModules.flatMap(m => (m.topics || []).map(t => ({ moduleId: m.skill_module_id, moduleTitle: m.module_title, topic: t })));
+                      const activeEntry = flatTopics.find(x => x.topic.topic_id === selectedSkillTopicId) || flatTopics[0] || null;
+                      const activeMod = activeEntry ? skillsModules.find(m => m.skill_module_id === activeEntry.moduleId) : null;
+                      const activeTopic = activeEntry ? activeEntry.topic : null;
+                      const activeIdx = activeEntry ? flatTopics.findIndex(x => x.topic.topic_id === activeEntry.topic.topic_id) : -1;
+                      const nextEntry = activeIdx >= 0 && activeIdx + 1 < flatTopics.length ? flatTopics[activeIdx + 1] : null;
+
+                      const getTopicStats = (t) => {
+                        const p = skillsProgress[t.topic_id] || {};
+                        const status = p.status || "unlearned";
+                        const drills = t.drills || [];
+                        const drillAnswers = p.drillAnswers || {};
+                        let totalAns = 0, correctAns = 0;
+                        drills.forEach(d => {
+                          if (drillAnswers[d.drill_id] !== undefined) {
+                            totalAns++;
+                            if (drillAnswers[d.drill_id] === d.correct_index) correctAns++;
+                          }
+                        });
+                        if (p.vignetteSubmitted && t.clinical_vignette) {
+                          totalAns++;
+                          const corrOpt = (t.clinical_vignette.options || []).find(o => o.is_correct);
+                          if (corrOpt && p.vignetteChoice === corrOpt.id) correctAns++;
+                        }
+                        const acc = totalAns > 0 ? Math.round((correctAns / totalAns) * 100) : null;
+                        return { status, acc, totalAns, correctAns, p };
+                      };
+
+                      const updateTopicProgress = (topicId, updater) => {
+                        setSkillsProgress(prev => {
+                          const cur = prev[topicId] || { status: "unlearned", drillAnswers: {}, vignetteChoice: "", vignetteSubmitted: false, flagged: false, struck: [], highlights: [] };
+                          const updated = typeof updater === "function" ? updater(cur) : { ...cur, ...updater };
+                          return { ...prev, [topicId]: updated };
+                        });
+                      };
+
+                      const skw = skillSearchQuery.trim().toLowerCase();
+
+                      return (
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                          {/* LEFT SIDEBAR: SKILL MODULE & TOPIC TREE */}
+                          <aside className="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3.5 lg:sticky lg:top-4">
+                            <div className="flex items-center justify-between border-b pb-2.5">
+                              <div>
+                                <h2 className="font-extrabold text-sm text-slate-900">⚡ 桥梁临床技能树</h2>
+                                <p className="text-[11px] text-slate-400">机制 ➔ SOP ➔ 微测 ➔ UWorld</p>
+                              </div>
+                              <button onClick={() => setShowSkillImportModal(true)} className="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold">
+                                📥 导入 JSON
+                              </button>
+                            </div>
+
+                            <div className="space-y-2 text-xs">
+                              <input
+                                type="text"
+                                value={skillSearchQuery}
+                                onChange={(e) => setSkillSearchQuery(e.target.value)}
+                                placeholder="🔍 搜索技能专题 / 关键词..."
+                                className="w-full border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:border-amber-500"
+                              />
+                              <div className="grid grid-cols-2 gap-1.5">
+                                <select value={skillCatFilter} onChange={(e) => setSkillCatFilter(e.target.value)} className="border rounded-lg px-2 py-1.5 bg-slate-50 font-semibold text-[11px]">
+                                  <option value="ALL">全部系统</option>
+                                  {allCategories.map(c => <option key={c} value={c}>{c}</option>)}
+                                </select>
+                                <select value={skillStatusFilter} onChange={(e) => setSkillStatusFilter(e.target.value)} className="border rounded-lg px-2 py-1.5 bg-slate-50 font-semibold text-[11px]">
+                                  <option value="ALL">全部状态</option>
+                                  <option value="unlearned">未学习</option>
+                                  <option value="learning">学习中</option>
+                                  <option value="mastered">已掌握</option>
+                                </select>
+                              </div>
+                            </div>
+
+                            <div className="space-y-2 max-h-[65vh] overflow-y-auto pr-1">
+                              {skillsModules.map(mod => {
+                                const visibleTopics = (mod.topics || []).filter(t => {
+                                  const st = getTopicStats(t).status;
+                                  if (skillStatusFilter !== "ALL" && st !== skillStatusFilter) return false;
+                                  if (skillCatFilter !== "ALL" && t.category !== skillCatFilter) return false;
+                                  if (skw && !t.topic_title.toLowerCase().includes(skw) && !mod.module_title.toLowerCase().includes(skw) && !(t.category || "").toLowerCase().includes(skw)) return false;
+                                  return true;
+                                });
+                                if (visibleTopics.length === 0) return null;
+                                const isCollapsed = Boolean(collapsedSkillModules[mod.skill_module_id]);
+                                return (
+                                  <div key={mod.skill_module_id} className="rounded-xl border border-slate-200 overflow-hidden">
+                                    <button
+                                      onClick={() => setCollapsedSkillModules(p => ({ ...p, [mod.skill_module_id]: !isCollapsed }))}
+                                      className="w-full px-3 py-2.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left"
+                                    >
+                                      <div className="min-w-0">
+                                        <div className="font-bold text-xs text-slate-800 truncate">{mod.module_title}</div>
+                                        <div className="text-[10px] text-slate-400">{visibleTopics.length} 个专题</div>
+                                      </div>
+                                      <span className="text-xs text-slate-400 ml-1">{isCollapsed ? "▸" : "▾"}</span>
+                                    </button>
+                                    {!isCollapsed && (
+                                      <div className="divide-y divide-slate-100">
+                                        {visibleTopics.map(t => {
+                                          const { status, acc } = getTopicStats(t);
+                                          const isActive = activeTopic?.topic_id === t.topic_id;
+                                          const statusBadge = status === "mastered"
+                                            ? { txt: "已掌握", cls: "bg-emerald-100 text-emerald-800 border-emerald-300" }
+                                            : status === "learning"
+                                              ? { txt: "学习中", cls: "bg-amber-100 text-amber-800 border-amber-300" }
+                                              : { txt: "未学习", cls: "bg-slate-100 text-slate-500 border-slate-200" };
+                                          return (
+                                            <button
+                                              key={t.topic_id}
+                                              onClick={() => { setSelectedSkillModuleId(mod.skill_module_id); setSelectedSkillTopicId(t.topic_id); }}
+                                              className={`w-full p-2.5 text-left transition space-y-1.5 ${isActive ? "bg-amber-50 border-l-4 border-l-amber-500" : "bg-white hover:bg-slate-50"}`}
+                                            >
+                                              <div className={`text-xs font-bold leading-snug ${isActive ? "text-amber-950" : "text-slate-800"}`}>{t.topic_title}</div>
+                                              <div className="flex flex-wrap items-center justify-between gap-1 text-[10px]">
+                                                <span className="text-slate-400">{t.category}</span>
+                                                <div className="flex items-center gap-1">
+                                                  {acc !== null && (
+                                                    <span className={`px-1.5 py-0.5 rounded font-mono font-bold ${acc >= 75 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"}`}>{acc}%</span>
+                                                  )}
+                                                  <span className={`px-1.5 py-0.5 rounded border font-bold ${statusBadge.cls}`}>{statusBadge.txt}</span>
+                                                </div>
+                                              </div>
+                                            </button>
+                                          );
+                                        })}
+                                      </div>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </aside>
+
+                          {/* RIGHT MAIN WORKSPACE: 4-STAGE PROGRESSIVE LEARNING HUB */}
+                          <section id="skills-hub-top" className="lg:col-span-8 xl:col-span-9 space-y-5">
+                            {!activeTopic ? (
+                              <div className="bg-white rounded-2xl border p-10 text-center text-sm text-slate-400">暂无匹配的技能专题，请调整筛选条件或导入技能 JSON。</div>
+                            ) : (() => {
+                              const { status, acc, p } = getTopicStats(activeTopic);
+                              const vig = activeTopic.clinical_vignette;
+                              const vigSubmitted = Boolean(p.vignetteSubmitted);
+                              const vigChoice = p.vignetteChoice || "";
+                              const vigCorrectOpt = (vig?.options || []).find(o => o.is_correct);
+                              const vigIsCorrect = vigCorrectOpt && vigChoice === vigCorrectOpt.id;
+                              const struckList = p.struck || [];
+                              const hlList = p.highlights || [];
+
+                              return (
+                                <>
+                                  {/* TOPIC HEADER */}
+                                  <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+                                    <div className="flex flex-wrap items-start justify-between gap-3">
+                                      <div>
+                                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                                          <span className="font-bold text-amber-700">{activeMod?.module_title}</span>
+                                          <span className="text-slate-300">/</span>
+                                          <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">{activeTopic.category}</span>
+                                          {activeTopic.difficulty && <span className="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold">{activeTopic.difficulty}</span>}
+                                        </div>
+                                        <h2 className="text-lg sm:text-xl font-black text-slate-900 mt-1">{activeTopic.topic_title}</h2>
+                                      </div>
+                                      <div className="flex items-center gap-2 text-xs">
+                                        {acc !== null && <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200 font-bold">当前正确率: {acc}%</span>}
+                                        <span className={`px-3 py-1 rounded-full font-bold border ${status === "mastered" ? "bg-emerald-100 text-emerald-800 border-emerald-300" : status === "learning" ? "bg-amber-100 text-amber-800 border-amber-300" : "bg-slate-100 text-slate-600 border-slate-200"}`}>
+                                          {status === "mastered" ? "✅ 已掌握" : status === "learning" ? "📖 学习中" : "○ 未学习"}
+                                        </span>
+                                      </div>
+                                    </div>
+                                    <div className="flex flex-wrap gap-2 pt-2 border-t text-[11px] font-bold">
+                                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Stage 1: 机制与视觉解码</span>
+                                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Stage 2: 极速模式识别 ({(activeTopic.drills || []).length}题)</span>
+                                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Stage 3: UWorld 病历推导</span>
+                                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Stage 4: 通关流转</span>
+                                    </div>
+                                  </div>
+
+                                  {/* STAGE 1: MECHANISM & VISUAL ANCHOR + SOP */}
+                                  <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+                                    <div className="flex items-center justify-between border-b pb-2.5">
+                                      <h3 className="font-extrabold text-base text-slate-900">🔬 Stage 1 · 机制与视觉解码 (Mechanism &amp; Visual Anchor)</h3>
+                                      <span className="text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">Programmed Instruction</span>
+                                    </div>
+
+                                    {activeTopic.content?.mechanism_summary && (
+                                      <div className="p-4 rounded-xl bg-slate-900 text-slate-100 text-sm leading-relaxed border-l-4 border-sky-400">
+                                        <div className="text-[11px] uppercase tracking-wider font-bold text-sky-300 mb-1">Core Pathophysiology</div>
+                                        {activeTopic.content.mechanism_summary}
+                                      </div>
+                                    )}
+
+                                    {Array.isArray(activeTopic.content?.key_takeaways) && activeTopic.content.key_takeaways.length > 0 && (
+                                      <div className="space-y-2">
+                                        <div className="text-xs font-extrabold text-slate-700">核心要点与高危禁忌 (Key Takeaways)：</div>
+                                        <div className="space-y-2">
+                                          {activeTopic.content.key_takeaways.map((kt, idx) => {
+                                            const isTrap = /trap|contraindicated|shock|arrest|fatal|avoid/i.test(kt);
+                                            return (
+                                              <div key={idx} className={`p-3 rounded-xl border text-xs sm:text-sm font-semibold flex items-start gap-2.5 ${isTrap ? "bg-rose-50 border-rose-300 text-rose-950" : "bg-blue-50/60 border-blue-200 text-slate-800"}`}>
+                                                <span className="shrink-0 mt-0.5">{isTrap ? "⚠️" : "🔹"}</span>
+                                                <span>{kt}</span>
+                                              </div>
+                                            );
+                                          })}
+                                        </div>
+                                      </div>
+                                    )}
+
+                                    {Array.isArray(activeTopic.content?.visual_assets) && activeTopic.content.visual_assets.length > 0 && (
+                                      <div className="space-y-3">
+                                        <div className="text-xs font-extrabold text-slate-700">图像 / 波形展示窗 (点击图片可放大并使用 ECG/影像卡尺测量)：</div>
+                                        {activeTopic.content.visual_assets.map((asset, idx) => {
+                                          const cleanUrl = normalizeAssetUrl(asset.url);
+                                          return (
+                                            <div key={idx} className="rounded-2xl border border-slate-200 bg-slate-950 overflow-hidden shadow-inner">
+                                              <div className="p-3 flex justify-center">
+                                                <img
+                                                  src={cleanUrl}
+                                                  alt={asset.caption || "Visual Anchor"}
+                                                  onClick={() => setZoomImage(cleanUrl)}
+                                                  className="max-h-72 w-auto rounded-lg cursor-zoom-in hover:opacity-95 transition"
+                                                />
+                                              </div>
+                                              <div className="px-4 py-3 bg-slate-900 border-t border-slate-800 space-y-2">
+                                                {asset.caption && <div className="text-xs text-slate-200 font-semibold">{asset.caption}</div>}
+                                                {Array.isArray(asset.annotations) && asset.annotations.length > 0 && (
+                                                  <div className="flex flex-wrap gap-1.5">
+                                                    {asset.annotations.map((ann, ai) => (
+                                                      <span key={ai} className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-mono font-bold">
+                                                        📍 {ann}
+                                                      </span>
+                                                    ))}
+                                                  </div>
+                                                )}
+                                              </div>
+                                            </div>
+                                          );
+                                        })}
+                                      </div>
+                                    )}
+
+                                    {Array.isArray(activeTopic.content?.clinical_sop) && activeTopic.content.clinical_sop.length > 0 && (
+                                      <div className="space-y-2.5">
+                                        <div className="text-xs font-extrabold text-slate-700">临床判读标准流 (Diagnostic SOP)：</div>
+                                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                          {activeTopic.content.clinical_sop.map((stepTxt, idx) => (
+                                            <div key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                                              <div className="text-[11px] font-black text-blue-700 uppercase">Step {idx + 1}</div>
+                                              <p className="text-xs text-slate-800 leading-relaxed font-medium">{stepTxt.replace(/^Step\s*\d+:\s*/i, "")}</p>
+                                            </div>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    )}
+                                  </div>
+
+                                  {/* STAGE 2: RAPID DRILLS */}
+                                  {Array.isArray(activeTopic.drills) && activeTopic.drills.length > 0 && (
+                                    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+                                      <div className="flex items-center justify-between border-b pb-2.5">
+                                        <h3 className="font-extrabold text-base text-slate-900">⚡ Stage 2 · 极速模式识别微测 (Rapid Drills)</h3>
+                                        <span className="text-xs text-slate-400">点击选项立即反馈</span>
+                                      </div>
+                                      <div className="space-y-4">
+                                        {activeTopic.drills.map((dr, dIdx) => {
+                                          const chosen = p.drillAnswers?.[dr.drill_id];
+                                          const answered = chosen !== undefined;
+                                          const isRight = chosen === dr.correct_index;
+                                          return (
+                                            <div key={dr.drill_id} className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                                              <div className="flex justify-between items-start gap-2">
+                                                <div className="text-sm font-bold text-slate-900">Drill {dIdx + 1}: {dr.prompt}</div>
+                                                {answered && (
+                                                  <button
+                                                    onClick={() => updateTopicProgress(activeTopic.topic_id, cur => {
+                                                      const nd = { ...(cur.drillAnswers || {}) };
+                                                      delete nd[dr.drill_id];
+                                                      return { ...cur, drillAnswers: nd };
+                                                    })}
+                                                    className="text-[11px] text-slate-400 hover:text-blue-600 shrink-0"
+                                                  >
+                                                    重做
+                                                  </button>
+                                                )}
+                                              </div>
+                                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                                {(dr.options || []).map((optTxt, oIdx) => {
+                                                  let cls = "bg-white border-slate-300 hover:border-blue-500 text-slate-800";
+                                                  if (answered) {
+                                                    if (oIdx === dr.correct_index) cls = "bg-emerald-50 border-emerald-500 text-emerald-950 font-bold";
+                                                    else if (oIdx === chosen) cls = "bg-rose-50 border-rose-500 text-rose-950";
+                                                    else cls = "bg-white border-slate-200 text-slate-400";
+                                                  }
+                                                  return (
+                                                    <button
+                                                      key={oIdx}
+                                                      disabled={answered}
+                                                      onClick={() => updateTopicProgress(activeTopic.topic_id, cur => ({
+                                                        ...cur,
+                                                        status: cur.status === "mastered" ? "mastered" : "learning",
+                                                        drillAnswers: { ...(cur.drillAnswers || {}), [dr.drill_id]: oIdx }
+                                                      }))}
+                                                      className={`px-3.5 py-2.5 rounded-xl border text-left text-xs transition ${cls}`}
+                                                    >
+                                                      <span className="font-bold mr-1.5">{String.fromCharCode(65 + oIdx)}.</span>{optTxt}
+                                                    </button>
+                                                  );
+                                                })}
+                                              </div>
+                                              {answered && (
+                                                <div className={`p-3 rounded-xl border text-xs ${isRight ? "bg-emerald-50/80 border-emerald-300 text-emerald-900" : "bg-rose-50/80 border-rose-300 text-rose-900"}`}>
+                                                  <strong>{isRight ? "✓ 识别正确：" : "✗ 识别偏差："}</strong>{dr.rapid_explanation}
+                                                </div>
+                                              )}
+                                            </div>
+                                          );
+                                        })}
+                                      </div>
+                                    </div>
+                                  )}
+
+                                  {/* STAGE 3: UWORLD CLINICAL VIGNETTE CHALLENGE */}
+                                  {vig && (
+                                    <div className="bg-white rounded-2xl border-2 border-blue-200 shadow-sm overflow-hidden">
+                                      <div className="bg-[#1b4b91] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                        <div className="font-bold flex items-center gap-2">
+                                          <span>🏥 Stage 3 · UWorld 级两阶推导病历题</span>
+                                          <button
+                                            onClick={() => updateTopicProgress(activeTopic.topic_id, cur => ({ ...cur, flagged: !cur.flagged }))}
+                                            className={`px-2.5 py-0.5 rounded border font-semibold flex items-center gap-1 ${p.flagged ? "bg-rose-600 border-rose-400" : "bg-blue-800/70 border-blue-500"}`}
+                                          >
+                                            <Icon name="flag" className="w-3 h-3" /> <span>{p.flagged ? "Marked" : "Mark"}</span>
+                                          </button>
+                                        </div>
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                          <button
+                                            onClick={() => {
+                                              const sel = window.getSelection()?.toString().trim();
+                                              openFreeDict(sel || dictSearchInput, { id: vig.question_id, step: activeMod?.module_title, system: activeTopic.category, stem: vig.stem });
+                                            }}
+                                            className="px-2 py-0.5 rounded bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold"
+                                          >
+                                            📖 划词/查词典
+                                          </button>
+                                          <button
+                                            onClick={() => setSkillHighlightMode(v => !v)}
+                                            className={`px-2 py-0.5 rounded font-bold ${skillHighlightMode ? "bg-yellow-400 text-slate-950" : "bg-blue-800 hover:bg-blue-700"}`}
+                                          >
+                                            荧光笔 {skillHighlightMode ? "ON" : "OFF"}
+                                          </button>
+                                          <button
+                                            onClick={() => {
+                                              const sel = window.getSelection()?.toString().trim();
+                                              if (sel && sel.length >= 2) updateTopicProgress(activeTopic.topic_id, cur => ({ ...cur, highlights: [...(cur.highlights || []), sel] }));
+                                            }}
+                                            className="px-2 py-0.5 rounded bg-yellow-100 text-yellow-900 font-bold"
+                                          >
+                                            高亮选中
+                                          </button>
+                                          {vigSubmitted && (
+                                            <button
+                                              onClick={() => updateTopicProgress(activeTopic.topic_id, cur => ({ ...cur, vignetteChoice: "", vignetteSubmitted: false, struck: [] }))}
+                                              className="px-2 py-0.5 rounded bg-blue-800 hover:bg-blue-700 font-semibold"
+                                            >
+                                              🔄 重做
+                                            </button>
+                                          )}
+                                        </div>
+                                      </div>
+
+                                      <div className="p-5 sm:p-6 space-y-5">
+                                        <p
+                                          onMouseUp={() => {
+                                            if (!skillHighlightMode) return;
+                                            const sel = window.getSelection()?.toString().trim();
+                                            if (sel && sel.length >= 2) updateTopicProgress(activeTopic.topic_id, cur => ({ ...cur, highlights: [...(cur.highlights || []), sel] }));
+                                          }}
+                                          className="font-serif-clinical text-sm sm:text-base leading-relaxed text-slate-900 whitespace-pre-line"
+                                        >
+                                          {renderHighlightedStem(vig.stem, hlList, [], false)}
+                                        </p>
+
+                                        <div className="rounded-xl border-2 border-sky-200 bg-slate-50/70 p-3 sm:p-4 space-y-2">
+                                          {(vig.options || []).map(opt => {
+                                            const isSel = vigChoice === opt.id;
+                                            const isAns = Boolean(opt.is_correct);
+                                            const isStruck = struckList.includes(opt.id);
+                                            let cls = "border-transparent hover:bg-blue-50";
+                                            if (!vigSubmitted && isSel) cls = "bg-blue-100/80 border-blue-500";
+                                            if (vigSubmitted) cls = isAns ? "bg-emerald-50 border-emerald-500 text-slate-900" : isSel ? "bg-rose-50 border-rose-500 text-slate-900" : "border-transparent";
+                                            return (
+                                              <div key={opt.id} className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg border ${cls}`}>
+                                                <button
+                                                  disabled={vigSubmitted}
+                                                  onClick={() => updateTopicProgress(activeTopic.topic_id, cur => ({ ...cur, vignetteChoice: opt.id }))}
+                                                  className="flex-1 text-left flex items-start gap-3"
+                                                >
+                                                  <span className={`w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 ${isSel ? "bg-blue-700 text-white border-blue-700" : "bg-white"}`}>{opt.id}</span>
+                                                  <span className={`text-sm ${isStruck ? "line-through opacity-45" : ""}`}>{opt.text}</span>
+                                                </button>
+                                                {!vigSubmitted && (
+                                                  <button
+                                                    onClick={() => updateTopicProgress(activeTopic.topic_id, cur => ({
+                                                      ...cur,
+                                                      struck: isStruck ? (cur.struck || []).filter(k => k !== opt.id) : [...(cur.struck || []), opt.id]
+                                                    }))}
+                                                    className="text-[11px] px-2 py-0.5 rounded border text-slate-400 hover:text-slate-700"
+                                                  >
+                                                    {isStruck ? "恢复" : "划掉"}
+                                                  </button>
+                                                )}
+                                              </div>
+                                            );
+                                          })}
+                                        </div>
+
+                                        {!vigSubmitted && (
+                                          <button
+                                            onClick={() => {
+                                              if (!vigChoice) { showToast("请先选择一个选项", "error"); return; }
+                                              updateTopicProgress(activeTopic.topic_id, cur => ({
+                                                ...cur,
+                                                status: cur.status === "mastered" ? "mastered" : "learning",
+                                                vignetteSubmitted: true
+                                              }));
+                                              const dk = getStudyDateKey();
+                                              setDailyLogs(prev => {
+                                                const cur = prev[dk] || { studySec: 0, qCount: 0, ankiCount: 0 };
+                                                return { ...prev, [dk]: { ...cur, qCount: (cur.qCount || 0) + 1 } };
+                                              });
+                                            }}
+                                            className="px-7 py-2.5 rounded-lg bg-[#2563eb] hover:bg-blue-600 text-white font-bold text-sm shadow"
+                                          >
+                                            Submit
+                                          </button>
+                                        )}
+
+                                        {vigSubmitted && vig.explanation && (
+                                          <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-4">
+                                            <div className={`font-extrabold text-sm pb-2 border-b ${vigIsCorrect ? "text-emerald-600" : "text-rose-600"}`}>
+                                              {vigIsCorrect ? "✓ Correct" : `✗ Incorrect · Correct Answer: ${vigCorrectOpt?.id || ""}`}
+                                            </div>
+                                            {vig.explanation.rationale_main && (
+                                              <div className="p-4 rounded-xl border bg-white text-slate-800 space-y-1">
+                                                <div className="text-xs font-extrabold text-blue-700">核心机制深度推导 (Main Rationale)</div>
+                                                <p className="text-xs sm:text-sm leading-relaxed">{vig.explanation.rationale_main}</p>
+                                              </div>
+                                            )}
+                                            {vig.explanation.options_breakdown && (
+                                              <div className="space-y-2">
+                                                <div className="text-xs font-extrabold text-slate-600">干扰项逐一排除 (Rule-out Rationale)：</div>
+                                                {Object.entries(vig.explanation.options_breakdown).map(([k, txt]) => (
+                                                  <div key={k} className="p-3 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm text-slate-800">
+                                                    <strong className="text-rose-700">Choice {k}: </strong>{txt}
+                                                  </div>
+                                                ))}
+                                              </div>
+                                            )}
+                                            {vig.explanation.educational_objective && (
+                                              <div className="p-4 rounded-xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950">
+                                                <div className="text-xs font-extrabold text-emerald-800 mb-1">Educational Objective</div>
+                                                <p className="text-xs sm:text-sm font-bold leading-relaxed">{vig.explanation.educational_objective}</p>
+                                              </div>
+                                            )}
+                                          </div>
+                                        )}
+                                      </div>
+                                    </div>
+                                  )}
+
+                                  {/* STAGE 4: ACTION BAR */}
+                                  <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
+                                    <button
+                                      onClick={() => {
+                                        const nextSt = status === "mastered" ? "learning" : "mastered";
+                                        updateTopicProgress(activeTopic.topic_id, { status: nextSt });
+                                        showToast(nextSt === "mastered" ? `🎉 已将「${activeTopic.topic_title}」标记为已掌握！` : "已恢复为学习中状态", nextSt === "mastered" ? "success" : "info");
+                                      }}
+                                      className={`px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm border transition ${status === "mastered" ? "bg-emerald-600 text-white border-emerald-700 shadow" : "bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300"}`}
+                                    >
+                                      {status === "mastered" ? "✅ 已掌握 (点击取消)" : "✓ Mark as Mastered (标记为掌握)"}
+                                    </button>
+                                    {nextEntry ? (
+                                      <button
+                                        onClick={() => {
+                                          setSelectedSkillModuleId(nextEntry.moduleId);
+                                          setSelectedSkillTopicId(nextEntry.topic.topic_id);
+                                          document.getElementById("skills-hub-top")?.scrollIntoView({ behavior: "smooth" });
+                                        }}
+                                        className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow"
+                                      >
+                                        Next Topic: {nextEntry.topic.topic_title} →
+                                      </button>
+                                    ) : (
+                                      <span className="text-xs font-bold text-emerald-700">🎉 已到达当前最后一个专题！</span>
+                                    )}
+                                  </div>
+                                </>
+                              );
+                            })()}
+                          </section>
+                        </div>
+                      );
+                    })()}
                   </main>
                 </>
               )}
@@ -7245,6 +8280,119 @@
                         setEditingMedEngCard(null);
                         showToast("医学英语卡片修改已保存！", "success");
                       }} className="px-5 py-2 rounded-lg bg-teal-700 hover:bg-teal-600 text-white font-bold">保存修改</button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {showSkillImportModal && (
+                <div onClick={() => setShowSkillImportModal(false)} className="fixed inset-0 z-[75] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+                  <div onClick={(e) => e.stopPropagation()} className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl p-5 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
+                    <div className="flex justify-between items-center border-b pb-2.5">
+                      <h3 className="font-bold text-base text-slate-900">📥 跨系统临床技能库管理 (JSON / JSONL &amp; GitHub 静态库)</h3>
+                      <button onClick={() => setShowSkillImportModal(false)}><Icon name="x" className="w-5 h-5 text-slate-400" /></button>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="font-bold text-amber-900">
+                          📦 GitHub 静态技能库 (<code>./skills/manifest.json</code>)：
+                          <span className="ml-1 font-normal text-amber-800">
+                            {staticSkillsStatus.loading ? "正在加载..." : staticSkillsStatus.files > 0 ? `已加载 ${staticSkillsStatus.files} 个文件 (${staticSkillsStatus.topics} 专题)` : "暂未检测到 ./skills/manifest.json"}
+                          </span>
+                        </div>
+                        <button onClick={async () => {
+                          const cnt = await loadStaticSkillsFromManifest();
+                          showToast(cnt > 0 ? `已从 ./skills/ 重新加载 ${cnt} 个专题！` : "未检测到 ./skills/manifest.json 或内容为空", cnt > 0 ? "success" : "info");
+                        }} className="px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900 font-bold hover:bg-amber-100">
+                          🔄 重新从 GitHub 拉取
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-amber-200/70">
+                        <label className="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-bold cursor-pointer">
+                          📁 扫描本地 skills 文件夹生成 manifest.json
+                          <input type="file" webkitdirectory="" directory="" multiple className="hidden" onChange={async (e) => {
+                            const files = Array.from(e.target.files || []).filter(f => (f.name.endsWith(".jsonl") || f.name.endsWith(".json")) && f.name.toLowerCase() !== "manifest.json");
+                            if (files.length === 0) { showToast("未在所选文件夹中找到 .jsonl 或 .json 文件", "error"); return; }
+                            const modules = {};
+                            let totalTopics = 0;
+                            for (const f of files) {
+                              const rel = (f.webkitRelativePath || f.name).replace(/\\/g, "/");
+                              const parts = rel.split("/").filter(Boolean);
+                              const sIdx = parts.findIndex(x => x.toLowerCase() === "skills");
+                              const sub = sIdx >= 0 ? parts.slice(sIdx + 1) : parts.slice(1);
+                              const relPath = "skills/" + (sub.length > 0 ? sub.join("/") : f.name);
+                              try {
+                                const txt = await f.text();
+                                const parsed = parseSkillJsonOrJsonl(txt);
+                                parsed.forEach(m => {
+                                  if (!m || !m.skill_module_id) return;
+                                  if (!modules[m.skill_module_id]) {
+                                    modules[m.skill_module_id] = { module_title: m.module_title || m.skill_module_id, files: [], topicCount: 0 };
+                                  }
+                                  if (!modules[m.skill_module_id].files.includes(relPath)) {
+                                    modules[m.skill_module_id].files.push(relPath);
+                                  }
+                                  const tCnt = Array.isArray(m.topics) ? m.topics.length : 0;
+                                  modules[m.skill_module_id].topicCount += tCnt;
+                                  totalTopics += tCnt;
+                                });
+                              } catch (err) {}
+                            }
+                            if (Object.keys(modules).length === 0) {
+                              showToast("未能从文件中解析出有效的 skill_module_id 结构", "error");
+                              e.target.value = "";
+                              return;
+                            }
+                            Object.values(modules).forEach(v => v.files.sort());
+                            const mfBlob = new Blob([JSON.stringify({ generatedAt: new Date().toISOString(), modules }, null, 2)], { type: "application/json" });
+                            const a = document.createElement("a");
+                            a.href = URL.createObjectURL(mfBlob);
+                            a.download = "manifest.json";
+                            a.click();
+                            showToast(`已扫描 ${Object.keys(modules).length} 个模块共 ${totalTopics} 个专题，请将 manifest.json 放入 skills/ 并推送到 GitHub！`, "success");
+                            e.target.value = "";
+                          }} />
+                        </label>
+                        <span className="text-[11px] text-amber-800">把书籍生成的 <code>.jsonl</code> 放入本地 <code>skills/</code> 文件夹，扫描生成 <code>manifest.json</code> 后推送即可全端自动加载。</span>
+                      </div>
+                    </div>
+
+                    <p className="text-slate-500">也可直接粘贴或上传 <code>.jsonl</code>（每行一个模块/专题 JSON）或 <code>.json</code> 文件，同名模块将自动合并专题：</p>
+                    <textarea
+                      rows={8}
+                      value={skillJsonText}
+                      onChange={(e) => setSkillJsonText(e.target.value)}
+                      placeholder='支持 JSON 或 JSONL（每行一个 JSON）：{"skill_module_id":"ecg_mastery","module_title":"Clinical Electrocardiography","topics":[...]}'
+                      className="w-full border rounded-xl p-3 font-mono text-xs bg-slate-50"
+                    />
+                    <div className="flex flex-wrap justify-between items-center gap-2">
+                      <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">
+                        选择 .jsonl / .json 文件
+                        <input type="file" accept=".jsonl,.json" className="hidden" onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          if (!f) return;
+                          const r = new FileReader();
+                          r.onload = (ev) => setSkillJsonText(String(ev.target?.result || ""));
+                          r.readAsText(f);
+                          e.target.value = "";
+                        }} />
+                      </label>
+                      <div className="flex gap-2">
+                        <button onClick={() => setShowSkillImportModal(false)} className="px-4 py-2 rounded-xl bg-slate-100 font-bold">取消</button>
+                        <button onClick={() => {
+                          const incoming = parseSkillJsonOrJsonl(skillJsonText);
+                          const valid = incoming.filter(m => m && m.skill_module_id && Array.isArray(m.topics));
+                          if (valid.length === 0) { showToast("未解析出有效数据（需包含 skill_module_id 与 topics 数组）", "error"); return; }
+                          setSkillsModules(prev => mergeSkillModulesList(prev, valid));
+                          setSelectedSkillModuleId(valid[0].skill_module_id);
+                          if (valid[0].topics[0]) setSelectedSkillTopicId(valid[0].topics[0].topic_id);
+                          setSkillJsonText("");
+                          setShowSkillImportModal(false);
+                          const tCnt = valid.reduce((a, m) => a + m.topics.length, 0);
+                          showToast(`已成功导入 ${tCnt} 个技能专题！`, "success");
+                        }} className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">确认导入</button>
+                      </div>
                     </div>
                   </div>
                 </div>

@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-11-29T06:55:34.169Z",
+  "modules": {
+    "pft_mastery": {
+      "module_title": "Pulmonary Function Testing",
+      "files": [
+        "skills/pft_mastery/pft_b1_spirometry_volumes_dlco.jsonl",
+        "skills/pft_mastery/pft_b2_patterns_preop_cases.jsonl"
+      ],
+      "topicCount": 10
+    },
+    "ecg_mastery": {
+      "module_title": "Clinical Electrocardiography",
+      "files": [
+        "skills/ecg_mastery/ekg_b1_ch5_ch6.jsonl",
+        "skills/ecg_mastery/ekg_b2_ch3_arrhythmias.jsonl",
+        "skills/ecg_mastery/ekg_b3_ch4_ch7.jsonl",
+        "skills/ecg_mastery/ekg_b4_ch1_ch2_ch8.jsonl"
+      ],
+      "topicCount": 35
+    },
+    "cxr_mastery": {
+      "module_title": "Chest X-Ray & Thoracic Imaging",
+      "files": [
+        "skills/cxr_mastery/cxr_b1_basics_white_lung.jsonl",
+        "skills/cxr_mastery/cxr_b2_black_lung_mediastinum_icu.jsonl"
+      ],
+      "topicCount": 19
+    },
+    "cv_phys_mastery": {
+      "module_title": "Cardiovascular Physiology",
+      "files": [
+        "skills/cv_phys_mastery/cv_b1_electrophys_myocyte_cardiac.jsonl",
+        "skills/cv_phys_mastery/cv_b2_vascular_neurohumoral_pathophys.jsonl"
+      ],
+      "topicCount": 0
+    },
+    "biostats_mastery": {
+      "module_title": "Biostatistics, Epidemiology & EBM",
+      "files": [
+        "skills/biostats_mastery/biostats_b1_stats_methods.jsonl",
+        "skills/biostats_mastery/biostats_b2_ebm_epi.jsonl"
+      ],
+      "topicCount": 14
+    },
+    "abg_fluids_mastery": {
+      "module_title": "Acid-Base, Fluids & Electrolytes",
+      "files": [
+        "skills/abg_fluids_mastery/abg_b1_fluids_sodium_potassium.jsonl",
+        "skills/abg_fluids_mastery/abg_b2_acid_base_cases.jsonl"
+      ],
+      "topicCount": 10
+    }
+  }
+}

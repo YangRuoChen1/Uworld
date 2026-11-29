@@ -426,6 +426,142 @@
 
     const makeInlineSvgUri = (svgBody) => "data:image/svg+xml;utf8," + encodeURIComponent(svgBody.trim());
 
+    const SVG_ANAT_DEMO = makeInlineSvgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+        <rect width="640" height="420" fill="#fefce8"/>
+        <rect x="24" y="24" width="592" height="372" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="44" y="60" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Pterygopalatine Fossa (Starter Preview)</text>
+        <circle cx="220" cy="210" r="85" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+        <path d="M90 180 L220 180 L360 140" stroke="#eab308" stroke-width="5" fill="none"/>
+        <path d="M220 210 L220 330" stroke="#eab308" stroke-width="4" fill="none"/>
+        <path d="M220 230 L420 230" stroke="#dc2626" stroke-width="5" fill="none"/>
+        <text x="100" y="168" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#854d0e">FR (CN V2)</text>
+        <text x="365" y="135" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#854d0e">IOF</text>
+        <text x="428" y="235" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#b91c1c">SPF (SPA)</text>
+        <text x="232" y="328" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#854d0e">GPC</text>
+      </svg>
+    `);
+
+    const SVG_HISTO_DEMO = makeInlineSvgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+        <rect width="640" height="420" fill="#fdf2f8"/>
+        <rect x="24" y="24" width="592" height="372" rx="16" fill="#fff" stroke="#f9a8d4" stroke-width="2"/>
+        <text x="44" y="60" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#831843">Gastric Mucosa Histology (Starter Preview)</text>
+        <path d="M60 130 Q140 90 220 130 T380 130 T540 130" stroke="#db2777" stroke-width="6" fill="none"/>
+        <rect x="60" y="140" width="480" height="90" rx="8" fill="#fbcfe8" opacity="0.7"/>
+        <rect x="60" y="240" width="480" height="24" rx="4" fill="#be185d" opacity="0.85"/>
+        <rect x="60" y="274" width="480" height="75" rx="8" fill="#fce7f3" stroke="#f472b6" stroke-width="2"/>
+        <text x="290" y="110" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#9d174d">GP</text>
+        <text x="295" y="192" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#831843">M</text>
+        <text x="290" y="257" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#ffffff">MM</text>
+        <text x="290" y="318" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#9d174d">SM</text>
+      </svg>
+    `);
+
+    const INITIAL_MORPH_MODULES = [
+      {
+        morph_module_id: "anat_head_neck_demo",
+        discipline: "anatomy",
+        module_title: "Head & Neck Anatomy (示例)",
+        system_region: "Head & Neck",
+        source_book: "Starter Preview",
+        plates: [
+          {
+            plate_id: "morph_demo_ppf",
+            plate_title: "Pterygopalatine Fossa: Nerves & Foramina",
+            modality: "illustration",
+            scale_view: "regional",
+            source_page: "Demo Plate",
+            image_url: SVG_ANAT_DEMO,
+            caption: "Starter illustration showing key communications of the pterygopalatine fossa.",
+            letter_legend: [
+              { label: "FR", structure: "Foramen Rotundum", detail: "Transmits maxillary nerve (CN V2) from middle cranial fossa." },
+              { label: "SPF", structure: "Sphenopalatine Foramen", detail: "Transmits sphenopalatine artery (SPA) and nasopalatine nerve into nasal cavity." },
+              { label: "GPC", structure: "Greater Palatine Canal", detail: "Descends to oral cavity (hard/soft palate)." },
+              { label: "IOF", structure: "Inferior Orbital Fissure", detail: "Anterior communication into the orbit (infraorbital nerve/artery)." }
+            ],
+            knowledge_points: [
+              { tag: "穿行结构 / Traversing", title: "7 Communications of Pterygopalatine Fossa", text: "Foramen rotundum (CN V2), pterygoid canal (Vidian nerve: CN VII parasympathetic + deep petrosal sympathetic), sphenopalatine foramen (SPA), inferior orbital fissure, greater palatine canal." },
+              { tag: "临床考点 / Clinical", title: "Posterior Epistaxis", text: "Sphenopalatine artery (terminal branch of maxillary artery) is the most common source of severe posterior epistaxis." }
+            ],
+            cross_links: [
+              { target_plate_id: "morph_demo_gastric_mucosa", label: "示例切换: 胃黏膜组织学切片", relation: "示例跳转" }
+            ],
+            keywords: ["pterygopalatine", "CN V2", "sphenopalatine", "foramen rotundum"]
+          }
+        ]
+      },
+      {
+        morph_module_id: "histo_gi_demo",
+        discipline: "histopathology",
+        module_title: "GI Histopathology (示例)",
+        system_region: "GI & Hepatobiliary",
+        source_book: "Starter Preview",
+        plates: [
+          {
+            plate_id: "morph_demo_gastric_mucosa",
+            plate_title: "Normal Gastric Mucosa & Layers",
+            modality: "microscopic",
+            scale_view: "microscopic",
+            source_page: "Demo Slide",
+            image_url: SVG_HISTO_DEMO,
+            caption: "The mucosa M is thrown into prominent folds or rugae and consists of gastric glands that extend from the muscularis mucosae MM to open via gastric pits GP.",
+            letter_legend: [
+              { label: "GP", structure: "Gastric Pits (Foveolae)", detail: "Surface invaginations lined by mucus-secreting foveolar cells." },
+              { label: "M", structure: "Mucosa", detail: "Contains gastric glands (parietal, chief, G cells) thrown into rugae." },
+              { label: "MM", structure: "Muscularis Mucosae", detail: "Thin smooth muscle boundary; invasion beyond MM defines submucosal invasive carcinoma." },
+              { label: "SM", structure: "Submucosa", detail: "Dense irregular connective tissue with Meissner submucosal plexus and larger vessels." }
+            ],
+            knowledge_points: [
+              { tag: "结构特点 / Key Feature", title: "Mucosa vs. Submucosa Boundary", text: "Muscularis mucosae (MM) separates lamina propria from submucosa (SM) and is the critical landmark for T1a vs. T1b staging." },
+              { tag: "易错辨析 / Pitfall", title: "Gastric Pit Depth by Region", text: "Body/fundus has shallow pits and deep glands; pyloric antrum has deep pits and coiled mucus glands." }
+            ],
+            cross_links: [
+              { target_plate_id: "morph_demo_ppf", label: "示例切换: 翼腭窝解剖图", relation: "示例跳转" }
+            ],
+            keywords: ["gastric", "mucosa", "muscularis mucosae", "gastric pits", "M", "MM", "GP"]
+          }
+        ]
+      }
+    ];
+
+    const parseMorphJsonOrJsonl = (rawText) => {
+      const txt = String(rawText || "").trim();
+      if (!txt) return [];
+      try {
+        const parsed = JSON.parse(txt);
+        return Array.isArray(parsed) ? parsed : [parsed];
+      } catch (e) {
+        const out = [];
+        for (const line of txt.split(/\r?\n/)) {
+          const clean = line.trim();
+          if (!clean) continue;
+          try {
+            const obj = JSON.parse(clean);
+            if (Array.isArray(obj)) out.push(...obj);
+            else if (obj && typeof obj === "object") out.push(obj);
+          } catch (lineErr) {}
+        }
+        return out;
+      }
+    };
+
+    const mergeMorphModulesList = (baseList, incomingList) => {
+      const map = new Map((baseList || []).map(m => [m.morph_module_id, { ...m, plates: [...(m.plates || [])] }]));
+      (incomingList || []).forEach(nm => {
+        if (!nm || !nm.morph_module_id || !Array.isArray(nm.plates)) return;
+        if (map.has(nm.morph_module_id)) {
+          const oldMod = map.get(nm.morph_module_id);
+          const pMap = new Map((oldMod.plates || []).map(p => [p.plate_id, p]));
+          nm.plates.forEach(np => { if (np && np.plate_id) pMap.set(np.plate_id, np); });
+          map.set(nm.morph_module_id, { ...oldMod, ...nm, plates: Array.from(pMap.values()) });
+        } else {
+          map.set(nm.morph_module_id, { ...nm, plates: [...nm.plates] });
+        }
+      });
+      return Array.from(map.values());
+    };
+
     const SVG_ECG_INFERIOR = makeInlineSvgUri(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" width="800" height="260">
         <rect width="800" height="260" fill="#0f172a"/>
@@ -1800,6 +1936,8 @@
       useEffect(() => safeSetStorage(getUserKey(currentUser, "dictHistory"), dictHistory), [dictHistory, currentUser]);
       useEffect(() => safeSetBigStorage(getUserKey(currentUser, "skillsModules"), skillsModules), [skillsModules, currentUser]);
       useEffect(() => safeSetStorage(getUserKey(currentUser, "skillsProgress"), skillsProgress), [skillsProgress, currentUser]);
+      useEffect(() => safeSetBigStorage(getUserKey(currentUser, "morphModules"), morphModules), [morphModules, currentUser]);
+      useEffect(() => safeSetStorage(getUserKey(currentUser, "morphNotes"), morphNotesMap), [morphNotesMap, currentUser]);
       useEffect(() => safeSetStorage(getUserKey(currentUser, "examGoal"), examGoal), [examGoal, currentUser]);
       useEffect(() => {
         if (isHydratingRef.current) return;
@@ -2084,6 +2222,81 @@
       useEffect(() => {
         loadStaticSkillsFromManifest();
       }, [loadStaticSkillsFromManifest]);
+
+      // Morphology Module (Anatomy & Histopathology) States
+      const [morphModules, setMorphModules] = useState(() => {
+        const saved = safeGetStorage(getUserKey(currentUser, "morphModules"), null);
+        return (Array.isArray(saved) && saved.length > 0) ? saved : INITIAL_MORPH_MODULES;
+      });
+      const [morphDisciplineFilter, setMorphDisciplineFilter] = useState("ALL");
+      const [morphRegionFilter, setMorphRegionFilter] = useState("ALL");
+      const [morphModalityFilter, setMorphModalityFilter] = useState("ALL");
+      const [morphSearchQuery, setMorphSearchQuery] = useState("");
+      const [morphViewMode, setMorphViewMode] = useState("reader"); // "reader" | "grid"
+      const [selectedMorphPlateId, setSelectedMorphPlateId] = useState(() => INITIAL_MORPH_MODULES[0].plates[0].plate_id);
+      const [morphCompareMode, setMorphCompareMode] = useState(false);
+      const [morphComparePlateId, setMorphComparePlateId] = useState(() => INITIAL_MORPH_MODULES[1].plates[0].plate_id);
+      const [morphZoomL, setMorphZoomL] = useState(1);
+      const [morphPanL, setMorphPanL] = useState({ x: 0, y: 0 });
+      const [morphZoomR, setMorphZoomR] = useState(1);
+      const [morphPanR, setMorphPanR] = useState({ x: 0, y: 0 });
+      const [morphDragging, setMorphDragging] = useState(null); // { side: "L"|"R", startX, startY, origX, origY }
+      const [showMorphImportModal, setShowMorphImportModal] = useState(false);
+      const [morphJsonText, setMorphJsonText] = useState("");
+      const [morphManifest, setMorphManifest] = useState(null);
+      const [staticMorphStatus, setStaticMorphStatus] = useState({ files: 0, plates: 0, loading: false });
+      const [morphNotesMap, setMorphNotesMap] = useState(() => safeGetStorage(getUserKey(currentUser, "morphNotes"), {}));
+
+      const loadStaticMorphFromManifest = useCallback(async (manifestObj = null) => {
+        setStaticMorphStatus(s => ({ ...s, loading: true }));
+        try {
+          let mf = manifestObj;
+          if (!mf) {
+            const resp = await fetch("./morphology/manifest.json", { cache: "no-store" });
+            if (!resp.ok) { setStaticMorphStatus(s => ({ ...s, loading: false })); return 0; }
+            mf = await resp.json();
+          }
+          if (!mf || !mf.modules) { setStaticMorphStatus(s => ({ ...s, loading: false })); return 0; }
+          setMorphManifest(mf);
+          const allFiles = [];
+          Object.values(mf.modules || {}).forEach(mod => {
+            (mod.files || []).forEach(fp => allFiles.push(String(fp).replace(/^\.?\//, "")));
+          });
+          if (allFiles.length === 0) { setStaticMorphStatus({ files: 0, plates: 0, loading: false }); return 0; }
+          const fetchedMods = [];
+          await Promise.all(allFiles.map(async (cleanPath) => {
+            try {
+              const r = await fetch(`./${cleanPath}`, { cache: "no-store" });
+              if (!r.ok) return;
+              const txt = await r.text();
+              const parsed = parseMorphJsonOrJsonl(txt);
+              fetchedMods.push(...parsed);
+            } catch (e) {}
+          }));
+          if (fetchedMods.length > 0) {
+            const demoPlateIds = new Set(["morph_demo_ppf", "morph_demo_gastric_mucosa"]);
+            const fetchedIds = new Set();
+            fetchedMods.forEach(m => (m.plates || []).forEach(p => { if (p && p.plate_id) fetchedIds.add(p.plate_id); }));
+            setMorphModules(prev => {
+              const cleaned = (prev || []).map(m => ({
+                ...m,
+                plates: (m.plates || []).filter(p => !(demoPlateIds.has(p.plate_id) && !fetchedIds.has(p.plate_id)))
+              })).filter(m => m.plates.length > 0);
+              return mergeMorphModulesList(cleaned, fetchedMods);
+            });
+          }
+          const plateCnt = fetchedMods.reduce((acc, m) => acc + (m.plates?.length || 0), 0);
+          setStaticMorphStatus({ files: allFiles.length, plates: plateCnt, loading: false });
+          return plateCnt;
+        } catch (e) {
+          setStaticMorphStatus(s => ({ ...s, loading: false }));
+          return 0;
+        }
+      }, []);
+
+      useEffect(() => {
+        loadStaticMorphFromManifest();
+      }, [loadStaticMorphFromManifest]);
       const [linkedQModal, setLinkedQModal] = useState(null); // { question, ankiCard }
       const [linkAnkiModal, setLinkAnkiModal] = useState(null); // { ankiCard, search }
       const [showExamGoalEdit, setShowExamGoalEdit] = useState(false);
@@ -3462,6 +3675,9 @@
         const savedSk = safeGetStorage(getUserKey(uname, "skillsModules"), null);
         setSkillsModules((Array.isArray(savedSk) && savedSk.length > 0) ? savedSk : INITIAL_SKILL_MODULES);
         setSkillsProgress(safeGetStorage(getUserKey(uname, "skillsProgress"), {}));
+        const savedMp = safeGetStorage(getUserKey(uname, "morphModules"), null);
+        setMorphModules((Array.isArray(savedMp) && savedMp.length > 0) ? savedMp : INITIAL_MORPH_MODULES);
+        setMorphNotesMap(safeGetStorage(getUserKey(uname, "morphNotes"), {}));
         setDictHistory(safeGetStorage(getUserKey(uname, "dictHistory"), []));
         setExamGoal(safeGetStorage(getUserKey(uname, "examGoal"), { name: "USMLE Step 1", date: "2027-06-01" }));
         setSavedBlock(safeGetStorage(getUserKey(uname, "activeBlock"), null));
@@ -4353,8 +4569,8 @@
                       );
                     })()}
 
-                    {/* EQUAL-PROMINENCE FOUR-WAY MODE SWITCHER: QBank vs Anki vs MedEng vs Bridge Skills */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    {/* FIVE-WAY MODE SWITCHER: QBank vs Anki vs MedEng vs Bridge Skills vs Morphology */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                       <button onClick={() => setDashMainMode("qbank")} className={`p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${dashMainMode === "qbank" ? "bg-blue-700 text-white border-blue-700 shadow-lg" : "bg-white text-slate-700 border-slate-200 hover:border-blue-300"}`}>
                         <div>
                           <div className="font-extrabold text-base">📚 UWorld 刷题模式 (QBank)</div>
@@ -4391,8 +4607,21 @@
                             <div>
                               <div className="font-extrabold text-base">⚡ 跨系统临床技能 (Bridge)</div>
                               <div className={`text-xs mt-0.5 ${dashMainMode === "skills" ? "text-amber-100" : "text-slate-500"}`}>ECG · ABG · PV环 · PFT ({allTopics.length} 专题)</div>
-                            </div>
+        
                             <span className={`px-2 py-1 rounded-full text-[11px] font-bold shrink-0 ${dashMainMode === "skills" ? "bg-white text-amber-800" : "bg-amber-100 text-amber-800"}`}>{masteredCnt}/{allTopics.length} 掌握</span>
+                          </button>
+                        );
+                      })()}
+
+                      {(() => {
+                        const allPlates = morphModules.flatMap(m => m.plates || []);
+                        return (
+                          <button onClick={() => setDashMainMode("morphology")} className={`p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${dashMainMode === "morphology" ? "bg-emerald-700 text-white border-emerald-700 shadow-lg" : "bg-white text-slate-700 border-slate-200 hover:border-emerald-400"}`}>
+                            <div>
+                              <div className="font-extrabold text-base">🧬 形态学图谱 (Morphology)</div>
+                              <div className={`text-xs mt-0.5 ${dashMainMode === "morphology" ? "text-emerald-100" : "text-slate-500"}`}>解剖彩绘/CT/大体 · 组病切片 ({allPlates.length} 图)</div>
+                            </div>
+                            <span className={`px-2 py-1 rounded-full text-[11px] font-bold shrink-0 ${dashMainMode === "morphology" ? "bg-white text-emerald-800" : "bg-emerald-100 text-emerald-800"}`}>{morphModules.length} 模块</span>
                           </button>
                         );
                       })()}
@@ -5462,6 +5691,378 @@
                               );
                             })()}
                           </section>
+                        </div>
+                      );
+                    })()}
+
+                    {/* MODE E: MORPHOLOGY (ANATOMY & HISTOPATHOLOGY) PANEL */}
+                    {dashMainMode === "morphology" && (() => {
+                      const MODALITY_LABELS = {
+                        illustration: "🎨 彩绘图",
+                        radiology: "🩻 CT / MRI",
+                        gross_cadaver: "🫀 实物大体图",
+                        gross: "🔬 大体宏观",
+                        microscopic: "🧫 微观切片",
+                        progression: "⚖️ 病理演进对比"
+                      };
+                      const discFilteredMods = morphModules.filter(m => morphDisciplineFilter === "ALL" || m.discipline === morphDisciplineFilter);
+                      const allRegions = Array.from(new Set(discFilteredMods.map(m => m.system_region || m.module_title).filter(Boolean)));
+                      const allFlatPlates = morphModules.flatMap(m => (m.plates || []).map(p => ({ ...p, morph_module_id: m.morph_module_id, module_title: m.module_title, discipline: m.discipline, system_region: m.system_region || m.module_title, source_book: m.source_book })));
+                      const mkw = morphSearchQuery.trim().toLowerCase();
+                      const filteredPlates = allFlatPlates.filter(p => {
+                        if (morphDisciplineFilter !== "ALL" && p.discipline !== morphDisciplineFilter) return false;
+                        if (morphRegionFilter !== "ALL" && p.system_region !== morphRegionFilter) return false;
+                        if (morphModalityFilter !== "ALL" && p.modality !== morphModalityFilter) return false;
+                        if (!mkw) return true;
+                        const hay = [
+                          p.plate_title, p.caption, p.module_title, p.system_region,
+                          ...(p.keywords || []),
+                          ...(p.letter_legend || []).map(l => `${l.label} ${l.structure} ${l.detail}`),
+                          ...(p.knowledge_points || []).map(k => `${k.tag} ${k.title} ${k.text}`)
+                        ].join(" ").toLowerCase();
+                        return hay.includes(mkw);
+                      });
+                      const activePlate = allFlatPlates.find(p => p.plate_id === selectedMorphPlateId) || filteredPlates[0] || allFlatPlates[0] || null;
+                      const comparePlate = allFlatPlates.find(p => p.plate_id === morphComparePlateId) || filteredPlates.find(p => p.plate_id !== activePlate?.plate_id) || activePlate;
+
+                      const renderPlateCanvas = (plate, side, zoom, setZoom, pan, setPan) => {
+                        if (!plate) return null;
+                        return (
+                          <div className="bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden flex flex-col">
+                            <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200">
+                              <div className="min-w-0">
+                                <span className="px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 font-bold mr-2">{MODALITY_LABELS[plate.modality] || plate.modality}</span>
+                                <span className="font-bold text-white truncate">{plate.plate_title}</span>
+                              </div>
+                              <div className="flex items-center gap-1 shrink-0">
+                                <button onClick={() => setZoom(z => Math.max(0.5, Number((z - 0.25).toFixed(2))))} className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 font-bold">－</button>
+                                <span className="px-2 font-mono text-[11px]">{Math.round(zoom * 100)}%</span>
+                                <button onClick={() => setZoom(z => Math.min(4, Number((z + 0.25).toFixed(2))))} className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 font-bold">＋</button>
+                                <button onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); }} className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px]">重置</button>
+                              </div>
+                            </div>
+                            <div
+                              className="relative h-[420px] sm:h-[500px] overflow-hidden cursor-grab active:cursor-grabbing select-none flex items-center justify-center bg-slate-950"
+                              onWheel={(e) => {
+                                e.preventDefault();
+                                const delta = e.deltaY < 0 ? 0.2 : -0.2;
+                                setZoom(z => Math.min(4, Math.max(0.5, Number((z + delta).toFixed(2)))));
+                              }}
+                              onMouseDown={(e) => setMorphDragging({ side, startX: e.clientX, startY: e.clientY, origX: pan.x, origY: pan.y })}
+                              onMouseMove={(e) => {
+                                if (!morphDragging || morphDragging.side !== side) return;
+                                setPan({ x: morphDragging.origX + (e.clientX - morphDragging.startX), y: morphDragging.origY + (e.clientY - morphDragging.startY) });
+                              }}
+                              onMouseUp={() => setMorphDragging(null)}
+                              onMouseLeave={() => setMorphDragging(null)}
+                            >
+                              {plate.image_url ? (
+                                <img
+                                  src={plate.image_url}
+                                  alt={plate.plate_title}
+                                  draggable={false}
+                                  style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transition: morphDragging?.side === side ? "none" : "transform 0.1s ease-out" }}
+                                  className="max-h-full max-w-full object-contain pointer-events-none"
+                                />
+                              ) : (
+                                <div className="text-slate-500 text-xs">暂无图片</div>
+                              )}
+                            </div>
+                            {plate.caption && (
+                              <div className="px-3.5 py-2 bg-slate-900/90 border-t border-slate-800 text-[11px] text-slate-300 leading-relaxed">
+                                {plate.caption}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      };
+
+                      const renderKnowledgeSide = (plate, compact = false) => {
+                        if (!plate) return null;
+                        const legend = plate.letter_legend || [];
+                        const kps = plate.knowledge_points || [];
+                        const links = plate.cross_links || [];
+                        return (
+                          <div className="space-y-4">
+                            {legend.length > 0 && (
+                              <div className="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 space-y-2">
+                                <div className="text-xs font-extrabold text-amber-900 flex items-center justify-between">
+                                  <span>🔤 图注字母 / 结构对照 ({legend.length})</span>
+                                  <span className="text-[11px] font-normal text-amber-700">{plate.source_page || ""}</span>
+                                </div>
+                                <div className={`grid grid-cols-1 ${compact ? "" : "sm:grid-cols-2"} gap-2`}>
+                                  {legend.map((item, idx) => (
+                                    <div key={idx} className="bg-white rounded-xl border border-amber-200/80 px-2.5 py-2 text-xs">
+                                      <div className="flex items-center gap-1.5">
+                                        <span className="px-1.5 py-0.5 rounded bg-amber-600 text-white font-mono font-extrabold text-[11px]">{item.label}</span>
+                                        <span className="font-bold text-slate-900">{item.structure}</span>
+                                      </div>
+                                      {item.detail && <div className="text-[11px] text-slate-600 mt-1 leading-relaxed">{item.detail}</div>}
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+
+                            {kps.length > 0 && (
+                              <div className="space-y-2.5">
+                                <div className="text-xs font-extrabold text-slate-800">📖 教材核心与临床考点精粹</div>
+                                {kps.map((kp, idx) => (
+                                  <div key={idx} className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-1">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">{kp.tag || "核心考点"}</span>
+                                      <span className="font-bold text-xs text-slate-900">{kp.title}</span>
+                                    </div>
+                                    <p className="text-xs text-slate-700 leading-relaxed">{kp.text}</p>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+
+                            {links.length > 0 && (
+                              <div className="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 space-y-2">
+                                <div className="text-xs font-extrabold text-indigo-900">🔗 关联图谱超链接</div>
+                                <div className="flex flex-wrap gap-2">
+                                  {links.map((lk, idx) => {
+                                    const targetExists = allFlatPlates.some(p => p.plate_id === lk.target_plate_id);
+                                    return (
+                                      <div key={idx} className="flex items-center gap-1 bg-white border border-indigo-200 rounded-xl px-2.5 py-1.5 text-xs">
+                                        <button
+                                          disabled={!targetExists}
+                                          onClick={() => {
+                                            setSelectedMorphPlateId(lk.target_plate_id);
+                                            setMorphZoomL(1); setMorphPanL({ x: 0, y: 0 });
+                                            setMorphViewMode("reader");
+                                          }}
+                                          className={`font-bold ${targetExists ? "text-indigo-700 hover:underline" : "text-slate-400 cursor-not-allowed"}`}
+                                        >
+                                          {lk.label || lk.target_plate_id}
+                                        </button>
+                                        {targetExists && (
+                                          <button
+                                            onClick={() => {
+                                              setMorphCompareMode(true);
+                                              setMorphComparePlateId(lk.target_plate_id);
+                                              setMorphZoomR(1); setMorphPanR({ x: 0, y: 0 });
+                                              setMorphViewMode("reader");
+                                            }}
+                                            title="在右侧对比栏打开"
+                                            className="ml-1 px-1.5 py-0.5 rounded bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-[10px] font-bold"
+                                          >
+                                            ⚖️ 对比
+                                          </button>
+                                        )}
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            )}
+
+                            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1.5">
+                              <div className="text-xs font-bold text-slate-700">📝 我的切片笔记</div>
+                              <textarea
+                                rows={2}
+                                value={morphNotesMap[plate.plate_id] || ""}
+                                onChange={(e) => setMorphNotesMap(prev => ({ ...prev, [plate.plate_id]: e.target.value }))}
+                                placeholder="记录个人易错点、口诀或解剖毗邻..."
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                              />
+                            </div>
+                          </div>
+                        );
+                      };
+
+                      return (
+                        <div className="space-y-4">
+                          {/* TOP CONTROL BAR */}
+                          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <div className="inline-flex rounded-xl bg-slate-100 p-1">
+                                {[
+                                  { id: "ALL", label: "📚 全部形态学" },
+                                  { id: "anatomy", label: "🦴 解剖学" },
+                                  { id: "histopathology", label: "🔬 组织病理学" }
+                                ].map(tab => (
+                                  <button
+                                    key={tab.id}
+                                    onClick={() => { setMorphDisciplineFilter(tab.id); setMorphRegionFilter("ALL"); setMorphModalityFilter("ALL"); }}
+                                    className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${morphDisciplineFilter === tab.id ? "bg-emerald-700 text-white shadow" : "text-slate-600 hover:text-slate-900"}`}
+                                  >
+                                    {tab.label}
+                                  </button>
+                                ))}
+                              </div>
+
+                              <select value={morphRegionFilter} onChange={(e) => setMorphRegionFilter(e.target.value)} className="border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold bg-white">
+                                <option value="ALL">全部系统 / 部位 ({allRegions.length})</option>
+                                {allRegions.map(r => <option key={r} value={r}>{r}</option>)}
+                              </select>
+
+                              <select value={morphModalityFilter} onChange={(e) => setMorphModalityFilter(e.target.value)} className="border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold bg-white">
+                                <option value="ALL">全部模态 / 视角</option>
+                                {(morphDisciplineFilter === "ALL" || morphDisciplineFilter === "anatomy") && (
+                                  <>
+                                    <option value="illustration">🎨 解剖彩绘图</option>
+                                    <option value="radiology">🩻 CT / MRI 影像</option>
+                                    <option value="gross_cadaver">🫀 实物大体图</option>
+                                  </>
+                                )}
+                                {(morphDisciplineFilter === "ALL" || morphDisciplineFilter === "histopathology") && (
+                                  <>
+                                    <option value="gross">🔬 病理大体宏观</option>
+                                    <option value="microscopic">🧫 微观细胞切片</option>
+                                    <option value="progression">⚖️ 病理演进对比</option>
+                                  </>
+                                )}
+                              </select>
+
+                              <input
+                                type="text"
+                                value={morphSearchQuery}
+                                onChange={(e) => setMorphSearchQuery(e.target.value)}
+                                placeholder="🔍 搜索切片、字母标注(M/MM)、考点..."
+                                className="border border-slate-300 rounded-xl px-3 py-1.5 text-xs w-56 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                              />
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2">
+                              <button
+                                onClick={() => setMorphViewMode(v => v === "grid" ? "reader" : "grid")}
+                                className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${morphViewMode === "grid" ? "bg-emerald-700 text-white border-emerald-700" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}`}
+                              >
+                                {morphViewMode === "grid" ? "🔍 返回精读视图" : `🖼️ 预览网格 (${filteredPlates.length})`}
+                              </button>
+                              <button
+                                onClick={() => { setMorphCompareMode(c => !c); setMorphViewMode("reader"); }}
+                                className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${morphCompareMode ? "bg-indigo-700 text-white border-indigo-700 shadow" : "bg-white text-indigo-700 border-indigo-300 hover:bg-indigo-50"}`}
+                              >
+                                ⚖️ {morphCompareMode ? "退出双图对比" : "双图对比模式"}
+                              </button>
+                              <button
+                                onClick={() => setShowMorphImportModal(true)}
+                                className="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold"
+                              >
+                                📥 导入 / manifest
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* GRID PREVIEW MODE */}
+                          {morphViewMode === "grid" ? (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                              {filteredPlates.map(p => (
+                                <div
+                                  key={p.plate_id}
+                                  onClick={() => { setSelectedMorphPlateId(p.plate_id); setMorphZoomL(1); setMorphPanL({ x: 0, y: 0 }); setMorphViewMode("reader"); }}
+                                  className={`bg-white rounded-2xl border-2 overflow-hidden cursor-pointer transition hover:shadow-md ${activePlate?.plate_id === p.plate_id ? "border-emerald-600 shadow" : "border-slate-200"}`}
+                                >
+                                  <div className="h-44 bg-slate-900 flex items-center justify-center overflow-hidden">
+                                    {p.image_url && <img src={p.image_url} alt={p.plate_title} className="max-h-full max-w-full object-contain" />}
+                                  </div>
+                                  <div className="p-3 space-y-1.5">
+                                    <div className="flex items-center justify-between gap-1 text-[10px] font-bold">
+                                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">{MODALITY_LABELS[p.modality] || p.modality}</span>
+                                      <span className="text-slate-500 truncate">{p.system_region}</span>
+                                    </div>
+                                    <div className="font-bold text-xs text-slate-900 line-clamp-2">{p.plate_title}</div>
+                                    <div className="flex items-center justify-between pt-1">
+                                      <span className="text-[10px] text-slate-400">{(p.letter_legend || []).length} 标注 · {(p.knowledge_points || []).length} 考点</span>
+                                      <button
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          setMorphCompareMode(true);
+                                          setMorphComparePlateId(p.plate_id);
+                                          setMorphZoomR(1); setMorphPanR({ x: 0, y: 0 });
+                                          setMorphViewMode("reader");
+                                        }}
+                                        className="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[10px] font-bold"
+                                      >
+                                        ⚖️ 设为对比图
+                                      </button>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                              {filteredPlates.length === 0 && (
+                                <div className="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-xs text-slate-500">
+                                  未找到匹配的形态学图谱，请调整筛选条件或导入 `.jsonl` 文件。
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            /* READER / COMPARISON MODE */
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                              {/* SIDEBAR LIST */}
+                              {!morphCompareMode && (
+                                <aside className="lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-3 space-y-2 max-h-[75vh] overflow-y-auto">
+                                  <div className="text-xs font-extrabold text-slate-700 px-1">匹配图谱 ({filteredPlates.length})</div>
+                                  {filteredPlates.map(p => (
+                                    <button
+                                      key={p.plate_id}
+                                      onClick={() => { setSelectedMorphPlateId(p.plate_id); setMorphZoomL(1); setMorphPanL({ x: 0, y: 0 }); }}
+                                      className={`w-full text-left p-2.5 rounded-xl border transition flex items-center gap-2.5 ${activePlate?.plate_id === p.plate_id ? "bg-emerald-50 border-emerald-500 shadow-sm" : "bg-white border-slate-200 hover:bg-slate-50"}`}
+                                    >
+                                      <div className="w-12 h-12 rounded-lg bg-slate-900 shrink-0 overflow-hidden flex items-center justify-center">
+                                        {p.image_url && <img src={p.image_url} alt="" className="max-h-full max-w-full object-cover" />}
+                                      </div>
+                                      <div className="min-w-0 flex-1">
+                                        <div className="text-[10px] font-bold text-emerald-700">{MODALITY_LABELS[p.modality] || p.modality} · {p.system_region}</div>
+                                        <div className="text-xs font-bold text-slate-900 truncate">{p.plate_title}</div>
+                                      </div>
+                                    </button>
+                                  ))}
+                                </aside>
+                              )}
+
+                              {/* MAIN VIEWER */}
+                              <div className={morphCompareMode ? "lg:col-span-12 space-y-4" : "lg:col-span-9 space-y-4"}>
+                                {morphCompareMode ? (
+                                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                    <div className="space-y-3">
+                                      <div className="flex items-center justify-between gap-2 bg-white rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                                        <span className="font-extrabold text-emerald-800 shrink-0">左侧主图：</span>
+                                        <select
+                                          value={activePlate?.plate_id || ""}
+                                          onChange={(e) => { setSelectedMorphPlateId(e.target.value); setMorphZoomL(1); setMorphPanL({ x: 0, y: 0 }); }}
+                                          className="flex-1 min-w-0 border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white"
+                                        >
+                                          {allFlatPlates.map(p => <option key={p.plate_id} value={p.plate_id}>[{MODALITY_LABELS[p.modality] || p.modality}] {p.plate_title}</option>)}
+                                        </select>
+                                      </div>
+                                      {renderPlateCanvas(activePlate, "L", morphZoomL, setMorphZoomL, morphPanL, setMorphPanL)}
+                                      {renderKnowledgeSide(activePlate, true)}
+                                    </div>
+                                    <div className="space-y-3">
+                                      <div className="flex items-center justify-between gap-2 bg-white rounded-xl border border-indigo-200 px-3 py-2 text-xs">
+                                        <span className="font-extrabold text-indigo-800 shrink-0">右侧对比：</span>
+                                        <select
+                                          value={comparePlate?.plate_id || ""}
+                                          onChange={(e) => { setMorphComparePlateId(e.target.value); setMorphZoomR(1); setMorphPanR({ x: 0, y: 0 }); }}
+                                          className="flex-1 min-w-0 border border-indigo-300 rounded-lg px-2 py-1 text-xs font-bold bg-white"
+                                        >
+                                          {allFlatPlates.map(p => <option key={p.plate_id} value={p.plate_id}>[{MODALITY_LABELS[p.modality] || p.modality}] {p.plate_title}</option>)}
+                                        </select>
+                                      </div>
+                                      {renderPlateCanvas(comparePlate, "R", morphZoomR, setMorphZoomR, morphPanR, setMorphPanR)}
+                                      {renderKnowledgeSide(comparePlate, true)}
+                                    </div>
+                                  </div>
+                                ) : (
+                                  activePlate && (
+                                    <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+                                      <div className="xl:col-span-7 space-y-2">
+                                        {renderPlateCanvas(activePlate, "L", morphZoomL, setMorphZoomL, morphPanL, setMorphPanL)}
+                                      </div>
+                                      <div className="xl:col-span-5">
+                                        {renderKnowledgeSide(activePlate, false)}
+                                      </div>
+                                    </div>
+                                  )
+                                )}
+                              </div>
+                            </div>
+                          )}
                         </div>
                       );
                     })()}
@@ -8401,6 +9002,125 @@
                           const tCnt = valid.reduce((a, m) => a + m.topics.length, 0);
                           showToast(`已成功导入 ${tCnt} 个技能专题！`, "success");
                         }} className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">确认导入</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {showMorphImportModal && (
+                <div onClick={() => setShowMorphImportModal(false)} className="fixed inset-0 z-[75] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+                  <div onClick={(e) => e.stopPropagation()} className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl p-5 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
+                    <div className="flex justify-between items-center border-b pb-2.5">
+                      <h3 className="font-bold text-base text-slate-900">🧬 形态学图谱库管理 (JSONL &amp; ./morphology/manifest.json)</h3>
+                      <button onClick={() => setShowMorphImportModal(false)}><Icon name="x" className="w-5 h-5 text-slate-400" /></button>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="font-bold text-emerald-900">
+                          📦 GitHub 静态形态学库 (<code>./morphology/manifest.json</code>)：
+                          <span className="ml-1 font-normal text-emerald-800">
+                            {staticMorphStatus.loading ? "正在加载..." : staticMorphStatus.files > 0 ? `已加载 ${staticMorphStatus.files} 个文件 (${staticMorphStatus.plates} 张图谱)` : "暂未检测到 ./morphology/manifest.json"}
+                          </span>
+                        </div>
+                        <button onClick={async () => {
+                          const cnt = await loadStaticMorphFromManifest();
+                          showToast(cnt > 0 ? `已从 ./morphology/ 重新加载 ${cnt} 张图谱！` : "未检测到 ./morphology/manifest.json 或内容为空", cnt > 0 ? "success" : "info");
+                        }} className="px-2.5 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-900 font-bold hover:bg-emerald-100">
+                          🔄 重新从 GitHub 拉取
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-emerald-200/70">
+                        <label className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold cursor-pointer">
+                          📁 扫描本地 morphology 文件夹生成 manifest.json
+                          <input type="file" webkitdirectory="" directory="" multiple className="hidden" onChange={async (e) => {
+                            const files = Array.from(e.target.files || []).filter(f => (f.name.endsWith(".jsonl") || f.name.endsWith(".json")) && f.name.toLowerCase() !== "manifest.json");
+                            if (files.length === 0) { showToast("未在所选文件夹中找到 .jsonl 或 .json 文件", "error"); return; }
+                            const modules = {};
+                            let totalPlates = 0;
+                            for (const f of files) {
+                              const rel = (f.webkitRelativePath || f.name).replace(/\\/g, "/");
+                              const parts = rel.split("/").filter(Boolean);
+                              const mIdx = parts.findIndex(x => x.toLowerCase() === "morphology");
+                              const sub = mIdx >= 0 ? parts.slice(mIdx + 1) : parts.slice(1);
+                              const relPath = "morphology/" + (sub.length > 0 ? sub.join("/") : f.name);
+                              try {
+                                const txt = await f.text();
+                                const parsed = parseMorphJsonOrJsonl(txt);
+                                parsed.forEach(m => {
+                                  if (!m || !m.morph_module_id) return;
+                                  if (!modules[m.morph_module_id]) {
+                                    modules[m.morph_module_id] = { module_title: m.module_title || m.morph_module_id, discipline: m.discipline || "anatomy", files: [], plateCount: 0 };
+                                  }
+                                  if (!modules[m.morph_module_id].files.includes(relPath)) {
+                                    modules[m.morph_module_id].files.push(relPath);
+                                  }
+                                  const pCnt = Array.isArray(m.plates) ? m.plates.length : 0;
+                                  modules[m.morph_module_id].plateCount += pCnt;
+                                  totalPlates += pCnt;
+                                });
+                              } catch (err) {}
+                            }
+                            if (Object.keys(modules).length === 0) {
+                              showToast("未能从文件中解析出有效的 morph_module_id 结构", "error");
+                              e.target.value = "";
+                              return;
+                            }
+                            Object.values(modules).forEach(v => v.files.sort());
+                            const mfBlob = new Blob([JSON.stringify({ generatedAt: new Date().toISOString(), modules }, null, 2)], { type: "application/json" });
+                            const a = document.createElement("a");
+                            a.href = URL.createObjectURL(mfBlob);
+                            a.download = "manifest.json";
+                            a.click();
+                            showToast(`已扫描 ${Object.keys(modules).length} 个模块共 ${totalPlates} 张图谱，请将 manifest.json 放入 morphology/ 并推送！`, "success");
+                            e.target.value = "";
+                          }} />
+                        </label>
+                        <span className="text-[11px] text-emerald-800">把解剖/组病 <code>.jsonl</code> 放入本地 <code>morphology/</code> 后扫描生成 <code>manifest.json</code></span>
+                      </div>
+                    </div>
+
+                    <p className="text-slate-500">也可直接粘贴或上传 <code>.jsonl</code> / <code>.json</code> 文件，同名模块将自动合并图谱：</p>
+                    <textarea
+                      rows={6}
+                      value={morphJsonText}
+                      onChange={(e) => setMorphJsonText(e.target.value)}
+                      placeholder='每行一个 JSON：{"morph_module_id":"anat_head_neck","discipline":"anatomy","module_title":"Head & Neck","plates":[...]}'
+                      className="w-full rounded-xl border border-slate-300 p-3 font-mono text-[11px]"
+                    />
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">
+                        📄 选择本地 .jsonl / .json 文件
+                        <input type="file" accept=".json,.jsonl" multiple className="hidden" onChange={async (e) => {
+                          const files = Array.from(e.target.files || []);
+                          if (files.length === 0) return;
+                          let combined = [];
+                          for (const f of files) {
+                            const txt = await f.text();
+                            combined.push(...parseMorphJsonOrJsonl(txt));
+                          }
+                          const valid = combined.filter(m => m && m.morph_module_id && Array.isArray(m.plates));
+                          if (valid.length === 0) { showToast("未解析出有效形态学数据", "error"); return; }
+                          setMorphModules(prev => mergeMorphModulesList(prev, valid));
+                          setShowMorphImportModal(false);
+                          const pCnt = valid.reduce((a, m) => a + m.plates.length, 0);
+                          showToast(`已成功导入 ${pCnt} 张形态学图谱！`, "success");
+                          e.target.value = "";
+                        }} />
+                      </label>
+                      <div className="flex gap-2">
+                        <button onClick={() => setShowMorphImportModal(false)} className="px-4 py-2 rounded-xl bg-slate-100 font-bold">取消</button>
+                        <button onClick={() => {
+                          const incoming = parseMorphJsonOrJsonl(morphJsonText);
+                          const valid = incoming.filter(m => m && m.morph_module_id && Array.isArray(m.plates));
+                          if (valid.length === 0) { showToast("未解析出有效数据（需包含 morph_module_id 与 plates 数组）", "error"); return; }
+                          setMorphModules(prev => mergeMorphModulesList(prev, valid));
+                          setMorphJsonText("");
+                          setShowMorphImportModal(false);
+                          const pCnt = valid.reduce((a, m) => a + m.plates.length, 0);
+                          showToast(`已成功导入 ${pCnt} 张形态学图谱！`, "success");
+                        }} className="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold">确认导入</button>
                       </div>
                     </div>
                   </div>

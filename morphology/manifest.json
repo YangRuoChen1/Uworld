@@ -1,0 +1,251 @@
+{
+  "generatedAt": "2026-11-30T12:16:08.807Z",
+  "modules": {
+    "histo_cardiovascular": {
+      "module_title": "Cardiovascular Histopathology",
+      "discipline": "histopathology",
+      "files": [
+        "morphology/histopathology/robbins_ch01_blood_vessels.jsonl",
+        "morphology/histopathology/robbins_ch02_the_heart.jsonl",
+        "morphology/histopathology/wheater_path_02_cardiovascular.jsonl",
+        "morphology/histopathology/wheaters_ch08_cardiovascular.jsonl"
+      ],
+      "plateCount": 282
+    },
+    "histo_heme": {
+      "module_title": "Hematopathology & Lymphoid",
+      "discipline": "histopathology",
+      "files": [
+        "morphology/histopathology/robbins_ch03_04_hematopathology.jsonl",
+        "morphology/histopathology/wheater_path_06_heme.jsonl",
+        "morphology/histopathology/wheaters_ch03_11_heme_immune.jsonl"
+      ],
+      "plateCount": 241
+    },
+    "histo_respiratory": {
+      "module_title": "Respiratory Histopathology",
+      "discipline": "histopathology",
+      "files": [
+        "morphology/histopathology/robbins_ch05_the_lungs.jsonl",
+        "morphology/histopathology/wheater_path_03_respiratory.jsonl",
+        "morphology/histopathology/wheaters_ch12_respiratory.jsonl"
+      ],
+      "plateCount": 222
+    },
+    "histo_gi_hepato": {
+      "module_title": "GI & Hepatobiliary Histopathology",
+      "discipline": "histopathology",
+      "files": [
+        "morphology/histopathology/robbins_ch06_07_gi_tract.jsonl",
+        "morphology/histopathology/robbins_ch08_09_liver_pancreas.jsonl",
+        "morphology/histopathology/wheater_path_04_gi_hepato.jsonl",
+        "morphology/histopathology/wheaters_ch13_15_gi_hepato.jsonl"
+      ],
+      "plateCount": 520
+    },
+    "histo_renal": {
+      "module_title": "Renal & Urinary Histopathology",
+      "discipline": "histopathology",
+      "files": [
+        "morphology/histopathology/robbins_ch10_11_renal_urinary.jsonl",
+        "morphology/histopathology/wheater_path_05_renal.jsonl",
+        "morphology/histopathology/wheaters_ch16_renal.jsonl"
+      ],
+      "plateCount": 215
+    },
+    "histo_endocrine_repro": {
+      "module_title": "Endocrine & Reproductive Histopathology",
+      "discipline": "histopathology",
+      "files": [
+        "morphology/histopathology/robbins_ch12_13_genital_tract.jsonl",
+        "morphology/histopathology/robbins_ch14_15_breast_endocrine.jsonl",
+        "morphology/histopathology/wheater_path_07_endocrine_repro.jsonl",
+        "morphology/histopathology/wheaters_ch17_19_endocrine_repro.jsonl"
+      ],
+      "plateCount": 511
+    },
+    "histo_neuro_skin_msk": {
+      "module_title": "Neuropathology & Skin/MSK Histopathology",
+      "discipline": "histopathology",
+      "files": [
+        "morphology/histopathology/robbins_ch16_18_skin_msk.jsonl",
+        "morphology/histopathology/robbins_ch19_20_cns_eyes.jsonl",
+        "morphology/histopathology/wheater_path_08_neuro_skin_msk.jsonl",
+        "morphology/histopathology/wheaters_ch06_07_muscle_nerve.jsonl",
+        "morphology/histopathology/wheaters_ch09_10_skin_skeletal.jsonl",
+        "morphology/histopathology/wheaters_ch20_21_cns_sense_organs.jsonl"
+      ],
+      "plateCount": 847
+    },
+    "histo_general_path": {
+      "module_title": "Ch. 1–2: Cell Structure, Function & Cell Cycle (Wheater's 6e)",
+      "discipline": "histopathology",
+      "files": [
+        "morphology/histopathology/wheater_path_01_general_path.jsonl",
+        "morphology/histopathology/wheaters_ch01_02_cell_biology.jsonl",
+        "morphology/histopathology/wheaters_ch04_05_connective_epithelial.jsonl"
+      ],
+      "plateCount": 260
+    },
+    "rohen_anat_general": {
+      "module_title": "General Anatomy & Surface / Circulatory Principles (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b1_general_head_neck.jsonl"
+      ],
+      "plateCount": 3
+    },
+    "rohen_anat_head_neck": {
+      "module_title": "Head & Neck: Skull Base, Cranial Nerves, Orbit, Larynx & Neck Triangles (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b1_general_head_neck.jsonl"
+      ],
+      "plateCount": 12
+    },
+    "rohen_anat_neuro": {
+      "module_title": "Neuroanatomy: Brain, Meninges, Circle of Willis, Cortex & Basal Ganglia (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b2_neuro_back_spine.jsonl"
+      ],
+      "plateCount": 6
+    },
+    "rohen_anat_back_spine": {
+      "module_title": "Back & Spine: Vertebrae, Ligaments, Spinal Cord, Cauda Equina & Suboccipital Triangle (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b2_neuro_back_spine.jsonl"
+      ],
+      "plateCount": 6
+    },
+    "rohen_anat_thorax": {
+      "module_title": "Thorax & Heart: Airways, Lungs, Heart Valves, Conducting System, Coronaries & Mediastinum (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b3_thorax_abdomen_pelvis.jsonl"
+      ],
+      "plateCount": 10
+    },
+    "rohen_anat_abdomen_pelvis": {
+      "module_title": "Abdomen & Pelvis: GI Tract, Liver/Biliary, Portal System, Retroperitoneum & Pelvic Viscera (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b3_thorax_abdomen_pelvis.jsonl"
+      ],
+      "plateCount": 14
+    },
+    "rohen_anat_upper_limb": {
+      "module_title": "Upper Limb: Shoulder, Axilla, Brachial Plexus, Cubital Fossa, Forearm & Hand (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b4_upper_lower_limb.jsonl"
+      ],
+      "plateCount": 10
+    },
+    "rohen_anat_lower_limb": {
+      "module_title": "Lower Limb: Hip, Knee, Ankle, Femoral Triangle, Gluteal Region, Popliteal Fossa & Foot (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b4_upper_lower_limb.jsonl"
+      ],
+      "plateCount": 10
+    },
+    "rohen_anat_head_neck_full": {
+      "module_title": "Head & Neck Full Coverage: Skull, Sinuses, Ear, Eye, Face, Pharynx, Oral Cavity & Neck (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b5_head_neck_full.jsonl"
+      ],
+      "plateCount": 23
+    },
+    "rohen_anat_neuro_full": {
+      "module_title": "Neuroanatomy Full Coverage: Meninges, Brain Arteries, Insula, Brainstem & Horizontal MRI/CT (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b6_neuro_spine_full.jsonl"
+      ],
+      "plateCount": 8
+    },
+    "rohen_anat_back_spine_full": {
+      "module_title": "Back, Spine & Trunk Wall Full Coverage: Atlantoaxial Joint, Thoracic/Abdominal Wall, Inguinal Canal & Lumbar Plexus (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b6_neuro_spine_full.jsonl"
+      ],
+      "plateCount": 9
+    },
+    "rohen_anat_thorax_full": {
+      "module_title": "Thorax & Heart Full Coverage: Bronchopulmonary Segments, Pericardial Sinuses, Thymus & Cross-Sectional MRI (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b7_thorax_abdomen_pelvis_full.jsonl"
+      ],
+      "plateCount": 7
+    },
+    "rohen_anat_abdomen_pelvis_full": {
+      "module_title": "Abdomen & Pelvis Full Coverage: Stomach, Mesentery, Abdominal CT/MRI, Male/Female Genitalia & Perineum (Rohen 8e)",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b7_thorax_abdomen_pelvis_full.jsonl"
+      ],
+      "plateCount": 9
+    },
+    "rohen_anat_upper_limb_full": {
+      "module_title": "上肢全覆盖补充：骨学、腕韧带、臂/前臂/手深层肌与MRI断层 / Upper Limb Full Expansion",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b8_limbs_full.jsonl"
+      ],
+      "plateCount": 9
+    },
+    "rohen_anat_lower_limb_full": {
+      "module_title": "下肢全覆盖补充：骨盆性别差异、下肢骨、膝关节MRI、肌群与断层 / Lower Limb Full Expansion",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/rohen_b8_limbs_full.jsonl"
+      ],
+      "plateCount": 9
+    },
+    "thieme_v1_anat_general": {
+      "module_title": "总论：骨关节、肌筋膜、脉管淋巴与神经显微解剖",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/thieme_v1_b1_general_trunk_spine.jsonl"
+      ],
+      "plateCount": 13
+    },
+    "thieme_v1_anat_back_spine": {
+      "module_title": "脊柱与背部：椎骨、韧带、椎间盘突出及枕下肌群",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/thieme_v1_b1_general_trunk_spine.jsonl"
+      ],
+      "plateCount": 12
+    },
+    "thieme_v1_anat_trunk_pelvis": {
+      "module_title": "躯干壁、腹股沟管与疝、盆底及会阴间隙",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/thieme_v1_b2_trunk_pelvis_hernia.jsonl"
+      ],
+      "plateCount": 21
+    },
+    "thieme_v1_anat_upper_limb": {
+      "module_title": "上肢：肩肘腕关节、腕管与腱鞘、臂丛及血管神经",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/thieme_v1_b3_upper_limb.jsonl"
+      ],
+      "plateCount": 21
+    },
+    "thieme_v1_anat_lower_limb": {
+      "module_title": "下肢：髋膝踝关节与 MRI、股三角/收肌管、臀区及足底",
+      "discipline": "anatomy",
+      "files": [
+        "morphology/anatomy/thieme_v1_b4_lower_limb.jsonl"
+      ],
+      "plateCount": 20
+    }
+  }
+}

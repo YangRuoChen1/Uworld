@@ -1,0 +1,28 @@
+{
+  "name": "uworld",
+  "version": "1.0.0",
+  "description": "",
+  "main": "medeng_seed.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YangRuoChen1/Uworld.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/YangRuoChen1/Uworld/issues"
+  },
+  "homepage": "https://github.com/YangRuoChen1/Uworld#readme",
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/cli": "^9.1.0",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@tauri-apps/cli": "^2.13.0"
+  }
+}

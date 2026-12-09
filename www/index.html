@@ -618,5 +618,47 @@ const pNew=cntNew/totalC*100;const pLearn=cntLearn/totalC*100;const pYoung=cntYo
 })();
 </script>
 
+<!-- MEDSPIRE_VERSION_CHECK_START -->
+<script>
+(function(){
+  const APP_VERSION = "1.2.0";
+  window.__MEDSPIRE_VERSION__ = APP_VERSION;
+  if (window.__msVerChecked) return;
+  window.__msVerChecked = true;
+  const isTauri = !!window.__TAURI__;
+  const isCap = !!window.Capacitor;
+  const isNative = isTauri || isCap;
+  fetch("https://yangruochen1.github.io/Uworld/version.json?t=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(remote => {
+      if (!remote || !remote.version || remote.version === APP_VERSION) return;
+      const box = document.createElement("div");
+      box.id = "ms-ver-modal";
+      box.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.75);display:flex;align-items:center;justify-content:center;padding:16px;font-family:sans-serif;";
+      const dlUrl = isTauri
+        ? "https://github.com/YangRuoChen1/Uworld/releases/download/latest-build/MedSpire-Windows-Portable.exe"
+        : "https://github.com/YangRuoChen1/Uworld/releases/download/latest-build/MedSpire-Android.apk";
+      box.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:380px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.3);color:#0f172a;">'
+        + '<div style="font-size:18px;font-weight:800;margin-bottom:10px;color:#1d4ed8;">🚀 发现软件新版本</div>'
+        + '<div style="font-size:13px;line-height:1.8;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:12px;">'
+        + '<div>当前版本戳：<b>v' + APP_VERSION + '</b></div>'
+        + '<div>云端最新版本：<b style="color:#059669;">v' + remote.version + '</b></div>'
+        + '<div>云端更新时间：<span>' + (remote.updatedAt || "刚刚") + '</span></div>'
+        + (remote.notes ? '<div style="margin-top:4px;color:#475569;">更新内容：' + remote.notes + '</div>' : '')
+        + '</div>'
+        + '<div style="display:flex;gap:8px;">'
+        + '<button id="ms-ver-go" style="flex:1;padding:10px 14px;border:none;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">' + (isNative ? '立即下载最新安装包' : '立即刷新使用新版') + '</button>'
+        + '<button id="ms-ver-skip" style="padding:10px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#475569;font-weight:700;font-size:13px;cursor:pointer;">稍后</button>'
+        + '</div></div>';
+      document.body.appendChild(box);
+      document.getElementById("ms-ver-skip").onclick = () => box.remove();
+      document.getElementById("ms-ver-go").onclick = () => {
+        if (isNative) window.open(dlUrl, "_blank");
+        else window.location.href = window.location.pathname + "?v=" + encodeURIComponent(remote.version);
+      };
+    }).catch(() => {});
+})();
+</script>
+<!-- MEDSPIRE_VERSION_CHECK_END -->
 </body>
 </html>

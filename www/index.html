@@ -618,42 +618,146 @@ const pNew=cntNew/totalC*100;const pLearn=cntLearn/totalC*100;const pYoung=cntYo
 })();
 </script>
 
+
 <!-- MEDSPIRE_VERSION_CHECK_START -->
 <script>
 (function(){
-  const APP_VERSION = "1.2.0";
+  const APP_VERSION = "1.2.2";
   window.__MEDSPIRE_VERSION__ = APP_VERSION;
+  try {
+    const _initUpd = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AppUpdater;
+    if (_initUpd && typeof _initUpd.cleanupCachedApk === "function") {
+      _initUpd.cleanupCachedApk().catch(() => {});
+    }
+  } catch (e) {}
   if (window.__msVerChecked) return;
   window.__msVerChecked = true;
   const isTauri = !!window.__TAURI__;
   const isCap = !!window.Capacitor;
   const isNative = isTauri || isCap;
+  const apkUpdater = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AppUpdater;
+  const canInAppApk = !!(apkUpdater && typeof apkUpdater.downloadAndInstall === "function");
   fetch("https://yangruochen1.github.io/Uworld/version.json?t=" + Date.now(), { cache: "no-store" })
     .then(r => r.ok ? r.json() : null)
     .then(remote => {
       if (!remote || !remote.version || remote.version === APP_VERSION) return;
-      const box = document.createElement("div");
-      box.id = "ms-ver-modal";
-      box.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.75);display:flex;align-items:center;justify-content:center;padding:16px;font-family:sans-serif;";
+      if (document.getElementById("ms-ver-modal")) return;
       const dlUrl = isTauri
         ? "https://github.com/YangRuoChen1/Uworld/releases/download/latest-build/MedSpire-Windows-Portable.exe"
-        : "https://github.com/YangRuoChen1/Uworld/releases/download/latest-build/MedSpire-Android.apk";
-      box.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:380px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.3);color:#0f172a;">'
-        + '<div style="font-size:18px;font-weight:800;margin-bottom:10px;color:#1d4ed8;">🚀 发现软件新版本</div>'
-        + '<div style="font-size:13px;line-height:1.8;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:12px;">'
+        : (remote.apkUrl || "https://github.com/YangRuoChen1/Uworld/releases/download/latest-build/MedSpire-Android.apk");
+      const releasePage = "https://github.com/YangRuoChen1/Uworld/releases/tag/latest-build";
+      const box = document.createElement("div");
+      box.id = "ms-ver-modal";
+      box.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,sans-serif;";
+      box.innerHTML = '<div style="background:#fff;border-radius:18px;max-width:400px;width:100%;padding:22px;box-shadow:0 24px 50px rgba(0,0,0,0.35);color:#0f172a;text-align:center;">'
+        + '<div style="font-size:18px;font-weight:800;margin-bottom:10px;color:#1d4ed8;">🚀 发现 MedSpire 新版本</div>'
+        + '<div style="font-size:13px;line-height:1.8;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-bottom:12px;text-align:left;">'
         + '<div>当前版本戳：<b>v' + APP_VERSION + '</b></div>'
         + '<div>云端最新版本：<b style="color:#059669;">v' + remote.version + '</b></div>'
         + '<div>云端更新时间：<span>' + (remote.updatedAt || "刚刚") + '</span></div>'
         + (remote.notes ? '<div style="margin-top:4px;color:#475569;">更新内容：' + remote.notes + '</div>' : '')
         + '</div>'
-        + '<div style="display:flex;gap:8px;">'
-        + '<button id="ms-ver-go" style="flex:1;padding:10px 14px;border:none;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">' + (isNative ? '立即下载最新安装包' : '立即刷新使用新版') + '</button>'
-        + '<button id="ms-ver-skip" style="padding:10px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#475569;font-weight:700;font-size:13px;cursor:pointer;">稍后</button>'
+        + '<div id="ms-upd-prog" style="display:none;margin-bottom:12px;text-align:left;">'
+        + '<div id="ms-upd-prog-txt" style="font-size:11px;font-weight:700;color:#1d4ed8;margin-bottom:5px;">准备下载更新包...</div>'
+        + '<div style="width:100%;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;"><div id="ms-upd-prog-bar" style="width:6%;height:100%;background:linear-gradient(90deg,#2563eb,#06b6d4);transition:width 0.15s;"></div></div>'
+        + '</div>'
+        + '<div id="ms-upd-hint" style="display:none;margin-bottom:12px;padding:8px 10px;border-radius:10px;font-size:11px;line-height:1.5;text-align:left;"></div>'
+        + '<div style="display:flex;flex-direction:column;gap:8px;">'
+        + '<button id="ms-ver-go" style="width:100%;padding:11px;border:none;border-radius:12px;background:#1d4ed8;color:#fff;font-weight:800;font-size:13px;cursor:pointer;">' + (canInAppApk ? "⬇️ 应用内一键下载并覆盖安装" : (isNative ? "⬇️ 立即下载最新安装包" : "↻ 立即刷新使用新版")) + '</button>'
+        + '<button id="ms-ver-browser" style="display:none;width:100%;padding:9px;border:1px solid #93c5fd;border-radius:12px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:12px;cursor:pointer;">🌐 改用浏览器打开下载页</button>'
+        + '<button id="ms-ver-skip" style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#475569;font-weight:700;font-size:12px;cursor:pointer;">稍后</button>'
         + '</div></div>';
       document.body.appendChild(box);
-      document.getElementById("ms-ver-skip").onclick = () => box.remove();
-      document.getElementById("ms-ver-go").onclick = () => {
-        if (isNative) window.open(dlUrl, "_blank");
+      let cachedReady = false, progHandle = null;
+      const cleanupL = () => { try { progHandle && progHandle.remove && progHandle.remove(); } catch (e) {} progHandle = null; };
+      const btnGo = box.querySelector("#ms-ver-go");
+      const btnBrowser = box.querySelector("#ms-ver-browser");
+      const progWrap = box.querySelector("#ms-upd-prog");
+      const progTxt = box.querySelector("#ms-upd-prog-txt");
+      const progBar = box.querySelector("#ms-upd-prog-bar");
+      const hintBox = box.querySelector("#ms-upd-hint");
+      const showHint = (msg, type) => {
+        hintBox.style.display = "block";
+        hintBox.style.background = type === "err" ? "#fef2f2" : (type === "ok" ? "#ecfdf5" : "#fffbeb");
+        hintBox.style.color = type === "err" ? "#b91c1c" : (type === "ok" ? "#047857" : "#92400e");
+        hintBox.style.border = "1px solid " + (type === "err" ? "#fecaca" : (type === "ok" ? "#a7f3d0" : "#fde68a"));
+        hintBox.textContent = msg;
+      };
+      box.querySelector("#ms-ver-skip").onclick = () => { cleanupL(); box.remove(); };
+      const openExternal = async (targetUrl) => {
+        try {
+          const tauriInvoke = (window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke) || (window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke);
+          if (typeof tauriInvoke === "function") {
+            await tauriInvoke("open_external_url", { url: targetUrl });
+            showHint("✅ 已调起系统浏览器打开下载页！", "ok");
+            return;
+          }
+        } catch (e) {}
+        try {
+          const w = window.open(targetUrl, "_blank", "noopener,noreferrer");
+          if (w) return;
+        } catch (e) {}
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(targetUrl);
+            showHint("📋 已自动复制下载链接到剪贴板，请直接粘贴到浏览器打开：" + targetUrl, "warn");
+            return;
+          }
+        } catch (e) {}
+        location.href = targetUrl;
+      };
+      btnBrowser.onclick = () => { openExternal(releasePage); };
+      btnGo.onclick = async () => {
+        if (canInAppApk) {
+          btnGo.disabled = true; btnGo.style.opacity = "0.7";
+          try {
+            if (cachedReady) {
+              const r2 = await apkUpdater.installCachedApk();
+              if (r2 && r2.status === "need_permission") showHint("请在系统设置中开启「允许来自此来源的应用」，返回后再次点击上方按钮即可安装", "warn");
+              else showHint("✅ 已拉起系统覆盖安装！装完重新打开 App 时会自动清理安装包", "ok");
+              btnGo.disabled = false; btnGo.style.opacity = "1";
+              return;
+            }
+            progWrap.style.display = "block";
+            progTxt.textContent = "正在连接 GitHub 下载更新包...";
+            progBar.style.width = "8%";
+            btnGo.textContent = "⏳ 正在应用内下载...";
+            if (typeof apkUpdater.addListener === "function") {
+              progHandle = await apkUpdater.addListener("downloadProgress", ev => {
+                const pct = typeof ev.pct === "number" ? ev.pct : -1;
+                const mbL = ((ev.loaded || 0) / 1048576).toFixed(1);
+                const mbT = ev.total > 0 ? (ev.total / 1048576).toFixed(1) : "";
+                if (pct >= 0) {
+                  progBar.style.width = Math.max(8, pct) + "%";
+                  progTxt.textContent = "正在下载更新包 " + pct + "% (" + mbL + (mbT ? " / " + mbT : "") + " MB)";
+                } else {
+                  progTxt.textContent = "正在下载更新包 (" + mbL + " MB)...";
+                }
+              });
+            }
+            const resInst = await apkUpdater.downloadAndInstall({ url: dlUrl });
+            cleanupL();
+            cachedReady = true;
+            progBar.style.width = "100%";
+            progTxt.textContent = "下载完成 100%";
+            if (resInst && resInst.status === "need_permission") {
+              btnGo.textContent = "📦 已授权，点此立即安装";
+              showHint("安装包已就绪！请开启「允许来自此来源的应用」，返回后点上方按钮直接安装", "warn");
+            } else {
+              btnGo.textContent = "📦 重新拉起安装界面";
+              showHint("✅ 已拉起系统覆盖安装！安装完成后下次打开 App 将自动删除缓存安装包", "ok");
+            }
+          } catch (err) {
+            cleanupL();
+            btnGo.textContent = "🔄 重试应用内下载";
+            btnBrowser.style.display = "block";
+            showHint((err && err.message ? err.message : "下载受阻") + "（若 GitHub 较慢，可点下方改用浏览器下载）", "err");
+          } finally {
+            btnGo.disabled = false; btnGo.style.opacity = "1";
+          }
+          return;
+        }
+        if (isNative) await openExternal(dlUrl);
         else window.location.href = window.location.pathname + "?v=" + encodeURIComponent(remote.version);
       };
     }).catch(() => {});

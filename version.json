@@ -1,5 +1,6 @@
 {
-  "version": "1.2.0",
-  "updatedAt": "2026-12-09 17:00",
-  "notes": "Anki式强同步、邮箱链接验证、Knowledge持久化、真人发音、版本戳检测"
+  "version": "1.2.2",
+  "updatedAt": "2026-12-11 14:03",
+  "apkUrl": "https://github.com/YangRuoChen1/Uworld/releases/download/latest-build/MedSpire-Android.apk",
+  "notes": "修复 Windows EXE 更新按钮无法调起浏览器，支持安卓固定签名覆盖升级与自动删包"
 }

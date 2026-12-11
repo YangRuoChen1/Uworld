@@ -7,6 +7,8 @@ on:
       - master
     paths:
       - "www/**"
+      - "version.json"
+      - "android/**"
       - "capacitor.config.json"
       - "src-tauri/**"
       - "package.json"
@@ -39,16 +41,28 @@ jobs:
       - name: Sync Capacitor Android
         run: npx cap sync android
 
-      - name: Build Android Debug APK
-        working-directory: android
+      - name: Build Signed Release APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > android/app/medspire-release.p12
+            export ANDROID_KEYSTORE_PATH="medspire-release.p12"
+            DETECTED_ALIAS=$(keytool -list -keystore android/app/medspire-release.p12 -storetype PKCS12 -storepass "$ANDROID_KEYSTORE_PASSWORD" | grep -i PrivateKeyEntry | head -n 1 | cut -d',' -f1)
+            export ANDROID_KEY_ALIAS="${DETECTED_ALIAS:-medspire}"
+            echo "✅ Using permanent release keystore (alias: $ANDROID_KEY_ALIAS)"
+          else
+            echo "⚠️ ANDROID_KEYSTORE_BASE64 not set, falling back to debug signing"
+          fi
+          cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
       - name: Prepare APK artifact
         run: |
           mkdir -p dist-apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist-apk/MedSpire-Android.apk
+          cp android/app/build/outputs/apk/release/app-release.apk dist-apk/MedSpire-Android.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -86,7 +100,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path dist-exe | Out-Null
           Get-ChildItem -Path "src-tauri/target/release/bundle/nsis/*.exe" | Copy-Item -Destination "dist-exe/"
-          Copy-Item "src-tauri/target/release/medspire.exe" -Destination "dist-exe/MedSpire-Windows-Portable.exe"
+          Copy-Item "src-tauri/target/release/medspire.exe" -Destination "dist-exe/MedSpire-Windows-Portable.exe" -Force
 
       - name: Upload EXE artifact
         uses: actions/upload-artifact@v4

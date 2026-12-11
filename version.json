@@ -1,6 +1,6 @@
 {
-  "version": "1.2.2",
-  "updatedAt": "2026-12-11 14:03",
+  "version": "1.2.3",
+  "updatedAt": "2026-12-11 14:52",
   "apkUrl": "https://github.com/YangRuoChen1/Uworld/releases/download/latest-build/MedSpire-Android.apk",
-  "notes": "修复 Windows EXE 更新按钮无法调起浏览器，支持安卓固定签名覆盖升级与自动删包"
+  "notes": "优化启动强制同步提示：每次打开先核对云端进度并给出同步完成反馈"
 }

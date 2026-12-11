@@ -1,4 +1,4 @@
-﻿apply plugin: 'com.android.application'
+apply plugin: 'com.android.application'
 
 def versionJsonFile = rootProject.file('../version.json')
 def appVersionName = "1.2.1"

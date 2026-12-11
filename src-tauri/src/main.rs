@@ -1,3 +1,4 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 #[tauri::command]
 fn open_external_url(url: String) -> Result<(), String> {
@@ -31,7 +32,6 @@ fn open_external_url(url: String) -> Result<(), String> {
     Ok(())
 }
 
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::fs;
 use std::path::{Component, Path, PathBuf};

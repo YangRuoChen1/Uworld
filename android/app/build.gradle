@@ -56,7 +56,8 @@ android {
 }
 
 repositories {
-    flatDir{
+    flatDir {
+        dirs 'libs'
     }
 }
 

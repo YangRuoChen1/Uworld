@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
-  "updatedAt": "2026-12-14 19:10",
+  "version": "1.4.1",
+  "updatedAt": "2026-12-16 00:22",
   "apkUrl": "https://github.com/YangRuoChen1/Uworld/releases/download/latest-build/MedSpire-Android.apk",
-  "notes": "新增按学科组织的知识点书库 (Knowledge Library)、全站通用划词词典、知识点双模式笔记本并接入 stateSyncV2 增量同步"
+  "notes": "修复 Tauri EXE / Capacitor APK 知识点书库清单与配图路径解析 (resolveKnowledgeUrl)，优化检测失败提示并规范图片目录小写"
 }

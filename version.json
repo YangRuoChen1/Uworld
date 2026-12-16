@@ -1,6 +1,6 @@
 {
-  "version": "1.4.1",
-  "updatedAt": "2026-12-16 00:22",
+  "version": "1.4.2",
+  "updatedAt": "2026-12-16 09:31",
   "apkUrl": "https://github.com/YangRuoChen1/Uworld/releases/download/latest-build/MedSpire-Android.apk",
-  "notes": "修复 Tauri EXE / Capacitor APK 知识点书库清单与配图路径解析 (resolveKnowledgeUrl)，优化检测失败提示并规范图片目录小写"
+  "notes": "升级三层混合中英互译词典引擎（支持中↔英自动识别/切换、Google/MyMemory/有道在线容错回退、MedSpireIDB 2000条缓存及搜索框弹窗）"
 }

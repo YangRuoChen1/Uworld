@@ -431,16 +431,25 @@ async function exportApkgFile(cards,presetNewLimit,presetRevLimit){if((!window.J
         CREATE TABLE revlog (id integer primary key, cid integer not null, usn integer not null, ease integer not null, ivl integer not null, lastIvl integer not null, factor integer not null, time integer not null, type integer not null);
         CREATE TABLE graves (usn integer not null, oid integer not null, type integer not null);
       `);const mid=1600000000001;const models={[mid]:{id:mid,name:"UWorld-Cloze",type:1,mod:nowSec,usn:-1,sortf:0,did:1,tmpls:[{name:"Cloze",ord:0,qfmt:"{{cloze:Text}}",afmt:"{{cloze:Text}}<br><hr>{{Extra}}",bqfmt:"",bafmt:"",did:null}],flds:[{name:"Text",ord:0,sticky:false,rtl:false,font:"Arial",size:20},{name:"Extra",ord:1,sticky:false,rtl:false,font:"Arial",size:16}],css:".card { font-family: arial; font-size: 18px; text-align: left; color: black; background-color: white; }"}};const decks={"1":{id:1,name:"UWorld QBank Anki",mod:nowSec,usn:-1,lrnToday:[0,0],revToday:[0,0],newToday:[0,0],timeToday:[0,0],collapsed:false,desc:"",dyn:0,conf:1}};const dconf={"1":{id:1,name:"Default",new:{perDay:presetNewLimit,delays:[1,10],ints:[1,4,7],initialFactor:2500,order:1},rev:{perDay:presetRevLimit,ease4:1.3,ivlFct:1,maxIvl:36500},lapse:{delays:[10],mult:0,minInt:1,leechAction:0,leechFails:8},maxTaken:60,timer:0,autoplay:true,replayq:true,mod:nowSec,usn:-1}};db.run("INSERT INTO col VALUES (1,?,?,?,?,0,-1,0,?,?,?,?,?)",[nowSec,nowMs,nowMs,11,"{}",JSON.stringify(models),JSON.stringify(decks),JSON.stringify(dconf),"{}"]);const zip=new window.JSZip();const mediaManifest={};let mediaIdx=0;const extractMedia=htmlStr=>{if(!htmlStr)return"";return htmlStr.replace(/src=["'](data:image\/([a-zA-Z0-9+]+);base64,([^"']+))["']/gi,(full,dataUri,ext,b64)=>{const fname=`uw_img_${mediaIdx}.${ext==="jpeg"?"jpg":ext}`;zip.file(String(mediaIdx),b64,{base64:true});mediaManifest[String(mediaIdx)]=fname;mediaIdx++;return`src="${fname}"`;});};cards.forEach((c,i)=>{const nid=nowMs+i*10;const cid=nid+1;let front=c.type==="io"?`<img src="${c.image}">`:c.text||"";let back=c.extra||"";front=extractMedia(front);back=extractMedia(back);const flds=`${front}\x1f${back}`;const reps=c.fsrs?.reps||0;const ivl=Math.round(c.fsrs?.scheduledDays||0);const lapses=c.fsrs?.lapses||0;const ctype=reps===0?0:2;const cqueue=reps===0?0:2;const tag=`${c.step||"Step1"}_${(c.system||"General").replace(/\s+/g,"_")}`;db.run("INSERT INTO notes VALUES (?,?,?,?,?,?,?,?,?,0,'')",[nid,`uw_${nid}`,mid,nowSec,-1,` ${tag} `,flds,0,0]);db.run("INSERT INTO cards VALUES (?,?,1,0,?,-1,?,?,?,?,2500,?,?,0,0,0,0,'')",[cid,nid,nowSec,ctype,cqueue,i+1,ivl,reps,lapses]);});const dbBinary=db.export();db.close();zip.file("collection.anki2",dbBinary);zip.file("media",JSON.stringify(mediaManifest));return await zip.generateAsync({type:"blob"});}// =========================================================================
-// 5.4 THREE-TIER BIDIRECTIONAL EN<->ZH DICTIONARY ENGINE (v1.4.2)
+// 5.4 THREE-TIER BIDIRECTIONAL EN<->ZH DICTIONARY ENGINE (v1.4.3)
 // =========================================================================
-const DICT_CACHE_IDB_KEY = "__dict_cache_v2__";
+const DICT_CACHE_IDB_KEY = "__dict_cache_v3__";
 const DICT_CACHE_MAX = 2000;
 
 function hasChineseChars(str) {
   return /[\u4e00-\u9fa5]/.test(String(str || ""));
 }
 
-async function fetchWithTimeout(url, timeoutMs = 2800) {
+function isValidDictTranslation(trans, original) {
+  const t = String(trans || "").trim();
+  const o = String(original || "").trim();
+  if (!t || !o) return false;
+  if (t.toLowerCase() === o.toLowerCase()) return false;
+  if (/^MYMEMORY WARNING/i.test(t)) return false;
+  return true;
+}
+
+async function fetchWithTimeout(url, timeoutMs = 5000) {
   const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
   const tm = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, timeoutMs) : null;
   try {
@@ -454,7 +463,7 @@ async function readDictCacheEntry(cacheKey) {
   try {
     if (!window.MedSpireIDB) return null;
     const store = await window.MedSpireIDB.get(DICT_CACHE_IDB_KEY);
-    if (store && typeof store === "object" && store[cacheKey]) {
+    if (store && typeof store === "object" && store[cacheKey] && store[cacheKey].mainTranslation) {
       return store[cacheKey];
     }
   } catch (e) {}
@@ -463,7 +472,7 @@ async function readDictCacheEntry(cacheKey) {
 
 async function writeDictCacheEntry(cacheKey, entry) {
   try {
-    if (!window.MedSpireIDB || !cacheKey || !entry) return;
+    if (!window.MedSpireIDB || !cacheKey || !entry || !entry.mainTranslation) return;
     const raw = await window.MedSpireIDB.get(DICT_CACHE_IDB_KEY);
     const store = (raw && typeof raw === "object" && !Array.isArray(raw)) ? { ...raw } : {};
     delete store[cacheKey];
@@ -491,68 +500,88 @@ function parseEcdictPosList(rawText) {
   return out;
 }
 
-async function queryGoogleTranslate(query, sl, tl) {
-  try {
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&dt=bd&dt=rm&q=${encodeURIComponent(query)}`;
-    const r = await fetchWithTimeout(url, 2800);
-    if (!r.ok) return null;
-    const data = await r.json();
-    if (!Array.isArray(data)) return null;
-    let mainText = "";
-    let phonetic = "";
-    if (Array.isArray(data[0])) {
-      data[0].forEach(seg => {
-        if (Array.isArray(seg) && typeof seg[0] === "string") mainText += seg[0];
-        if (Array.isArray(seg) && !phonetic) {
-          const rm = seg[3] || seg[2];
-          if (typeof rm === "string" && rm.trim() && rm.trim() !== query.trim()) phonetic = rm.trim();
-        }
-      });
+async function queryGoogleTranslate(query, fromLang, toLang) {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(fromLang)}&tl=${encodeURIComponent(toLang)}&dt=t&dt=bd&dt=rm&q=${encodeURIComponent(query)}`;
+  const r = await fetchWithTimeout(url, 5000);
+  if (!r.ok) throw new Error("Google HTTP " + r.status);
+  const data = await r.json();
+  if (!Array.isArray(data)) throw new Error("Google 返回格式异常");
+  let mainText = "";
+  let phonetic = "";
+  if (Array.isArray(data[0])) {
+    mainText = data[0].map(seg => (Array.isArray(seg) && typeof seg[0] === "string" ? seg[0] : "")).join("").trim();
+    for (let i = 0; i < data[0].length; i++) {
+      const seg = data[0][i];
+      if (Array.isArray(seg) && !phonetic) {
+        const rm = seg[3] || seg[2];
+        if (typeof rm === "string" && rm.trim() && rm.trim() !== query.trim()) phonetic = rm.trim();
+      }
     }
-    const posList = [];
-    if (Array.isArray(data[1])) {
-      data[1].forEach(item => {
-        if (Array.isArray(item) && item[0] && Array.isArray(item[1])) {
-          posList.push({ pos: String(item[0]), meanings: item[1].slice(0, 8).map(String) });
-        }
-      });
-    }
-    mainText = mainText.trim();
-    if (!mainText && posList.length === 0) return null;
-    return { mainText, phonetic, posList };
-  } catch (e) {
-    return null;
   }
+  const posList = [];
+  if (Array.isArray(data[1])) {
+    data[1].forEach(item => {
+      if (Array.isArray(item) && item[0] && Array.isArray(item[1])) {
+        posList.push({ pos: String(item[0]), meanings: item[1].slice(0, 8).map(String) });
+      }
+    });
+  }
+  if (!isValidDictTranslation(mainText, query) && posList.length === 0) {
+    throw new Error("Google 无有效译文");
+  }
+  return { source: "GOOGLE", mainText: mainText || posList[0]?.meanings?.[0] || "", phonetic, posList };
 }
 
-async function queryMyMemoryTranslate(query, sl, tl) {
-  try {
-    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(query)}&langpair=${encodeURIComponent(sl)}|${encodeURIComponent(tl)}`;
-    const r = await fetchWithTimeout(url, 3500);
-    if (!r.ok) return null;
-    const data = await r.json();
-    if (data && data.responseStatus && Number(data.responseStatus) !== 200) return null;
-    const txt = String(data?.responseData?.translatedText || "").trim();
-    if (!txt || /^MYMEMORY WARNING/i.test(txt)) return null;
-    return { mainText: txt };
-  } catch (e) {
-    return null;
+async function queryMyMemoryTranslate(query, fromLang, toLang) {
+  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(query)}&langpair=${encodeURIComponent(fromLang)}|${encodeURIComponent(toLang)}`;
+  const r = await fetchWithTimeout(url, 5000);
+  if (!r.ok) throw new Error("MyMemory HTTP " + r.status);
+  const data = await r.json();
+  if (!data || Number(data.responseStatus) !== 200) {
+    throw new Error("MyMemory 状态 " + (data?.responseStatus || "异常"));
   }
+  const txt = String(data?.responseData?.translatedText || "").trim();
+  if (!isValidDictTranslation(txt, query)) {
+    throw new Error("MyMemory 无有效译文");
+  }
+  return { source: "MYMEMORY", mainText: txt, phonetic: "", posList: [] };
 }
 
-async function queryYoudaoSuggest(query) {
+async function queryLingvaTranslate(query, fromLang, toLang) {
+  const sl = fromLang === "zh-CN" ? "zh" : "en";
+  const tl = toLang === "zh-CN" ? "zh" : "en";
+  const url = `https://lingva.thedaviddelta.com/api/v1/${sl}/${tl}/${encodeURIComponent(query)}`;
+  const r = await fetchWithTimeout(url, 5000);
+  if (!r.ok) throw new Error("Lingva HTTP " + r.status);
+  const data = await r.json();
+  const txt = String(data?.translation || "").trim();
+  if (!isValidDictTranslation(txt, query)) {
+    throw new Error("Lingva 无有效译文");
+  }
+  const posList = [];
+  if (Array.isArray(data?.info?.definitions)) {
+    data.info.definitions.slice(0, 6).forEach(d => {
+      if (d?.type && Array.isArray(d?.list)) {
+        posList.push({ pos: String(d.type), meanings: d.list.slice(0, 5).map(x => String(x?.definition || x)).filter(Boolean) });
+      }
+    });
+  }
+  return { source: "LINGVA", mainText: txt, phonetic: String(data?.info?.pronunciation?.query || "").trim(), posList };
+}
+
+async function queryOnlineDictRace(query, fromLang, toLang) {
+  const racers = [
+    queryGoogleTranslate(query, fromLang, toLang),
+    queryMyMemoryTranslate(query, fromLang, toLang),
+    queryLingvaTranslate(query, fromLang, toLang)
+  ];
   try {
-    const url = `https://dict.youdao.com/suggest?num=3&doctype=json&q=${encodeURIComponent(query)}`;
-    const r = await fetchWithTimeout(url, 2500);
-    if (!r.ok) return null;
-    const data = await r.json();
-    const entries = data?.data?.entries;
-    if (!Array.isArray(entries) || entries.length === 0) return null;
-    const e0 = entries[0];
-    if (!e0 || !e0.explain) return null;
-    return { mainText: String(e0.explain).trim(), entry: String(e0.entry || "").trim() };
-  } catch (e) {
-    return null;
+    return await Promise.any(racers);
+  } catch (aggErr) {
+    const errs = Array.isArray(aggErr?.errors) ? aggErr.errors.map(e => e?.message || String(e)).filter(Boolean) : [];
+    const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+    const reason = offline ? "当前设备离线" : (errs[0] ? errs[0] : "所有在线词典源均超时或不可达");
+    return { error: reason };
   }
 }
 
@@ -1852,10 +1881,10 @@ const seen=new Set();const picked=[];for(const c of active){const term=c.directi
   if(!sel){showToast("请先输入或划选需要查询的词句","info");return;}
   const isZhInput=hasChineseChars(sel);
   const effectiveDir=dirMode==="en2zh"?"en2zh":dirMode==="zh2en"?"zh2en":(isZhInput?"zh2en":"en2zh");
-  const sl=effectiveDir==="zh2en"?"zh-CN":"en";
-  const tl=effectiveDir==="zh2en"?"en":"zh-CN";
+  const fromLang=effectiveDir==="zh2en"?"zh-CN":"en";
+  const toLang=effectiveDir==="zh2en"?"en":"zh-CN";
   const cacheKey=effectiveDir+"::"+sel.toLowerCase();
-  const isPhrase=sel.includes(" ")||(effectiveDir==="zh2en"&&sel.length>6);
+  const isPhrase=/\s/.test(sel)||(effectiveDir==="zh2en"&&sel.length>6);
 
   let ctxSentence="";
   if(sourceText){
@@ -1863,26 +1892,22 @@ const seen=new Set();const picked=[];for(const c of active){const term=c.directi
     ctxSentence=sentences.find(st=>st.toLowerCase().includes(sel.toLowerCase()))||String(sourceText).slice(0,220);
   }
   const lowSel=sel.toLowerCase();
-  const localRoots=medEngCards.filter(c=>{
-    if(c.direction!=="正→反")return false;
-    const stem=c.front.replace(/\//g,"").replace(/-/g,"").toLowerCase();
-    return stem.length>=3&&(lowSel.includes(stem)||stem===lowSel);
-  }).slice(0,4);
 
   const initPopup={
     word:sel,searchInput:sel,dirMode,effectiveDir,contextSentence:ctxSentence,
     sourceQuestionId:qObj?.id||"",sourceStep:qObj?.step||"",sourceSystem:qObj?.system||"",
     loading:true,ukPhonetic:"",usPhonetic:"",ukAudio:"",usAudio:"",
     zhMeaning:"",mainTranslation:"",posList:[],enDef:"",dictExample:"",
-    dictSource:"",dictSourceLabel:"",dictTags:"",matchedWord:"",localRoots
+    dictSource:"",dictSourceLabel:"",dictTags:"",matchedWord:"",failReason:""
   };
   setDictPopup(initPopup);
 
   let ukPhonetic="",usPhonetic="",ukAudio="",usAudio="",enDef="",dictExample="",zhMeaning="",mainTranslation="";
-  let posList=[],dictSource="",dictSourceLabel="",dictTags="",matchedWord="";
+  let posList=[],dictSource="",dictSourceLabel="",dictTags="",matchedWord="",failReason="";
 
+  // Tier 1A: Persistent cache (__dict_cache_v3__)
   const cached=await readDictCacheEntry(cacheKey);
-  if(cached&&cached.mainTranslation){
+  if(cached&&isValidDictTranslation(cached.mainTranslation,sel)){
     setDictPopup(prev=>prev&&prev.word===sel&&prev.effectiveDir===effectiveDir?{
       ...prev,loading:false,
       ukPhonetic:cached.ukPhonetic||"",usPhonetic:cached.usPhonetic||"",
@@ -1891,87 +1916,59 @@ const seen=new Set();const picked=[];for(const c of active){const term=c.directi
       posList:Array.isArray(cached.posList)?cached.posList:[],
       enDef:cached.enDef||"",dictExample:cached.dictExample||"",
       dictSource:cached.dictSource||"CACHED",dictSourceLabel:"在线已缓存",
-      dictTags:cached.dictTags||"",matchedWord:cached.matchedWord||""
+      dictTags:cached.dictTags||"",matchedWord:cached.matchedWord||"",failReason:""
     }:prev);
     return;
   }
 
-  let medMatch=null;
+  // Tier 1B: Exact whole-word match in MedEng cards (no substring matching)
+  let medExact=null;
   if(!isPhrase){
     const meCard=medEngCards.find(c=>String(c.front||"").trim().toLowerCase()===lowSel);
-    if(meCard){
-      medMatch=meCard.back;
-    }else if(typeof kbLoadedChapters==="object"&&kbLoadedChapters){
-      const allChs=[...Object.values(kbLoadedChapters),...(Array.isArray(kbLocalChapters)?kbLocalChapters:[])];
-      outer: for(let i=0;i<allChs.length;i++){
-        const units=allChs[i]?.units||[];
-        for(let u=0;u<units.length;u++){
-          const blks=units[u]?.blocks||[];
-          for(let b=0;b<blks.length;b++){
-            const kws=blks[b]?.keywords||[];
-            if(kws.some(k=>String(k).toLowerCase()===lowSel)){
-              medMatch=blks[b].title||kws.join(" / ");
-              break outer;
-            }
-          }
-        }
-      }
+    if(meCard&&isValidDictTranslation(meCard.back,sel)){
+      medExact=String(meCard.back).trim();
     }
   }
 
+  // Tier 1C: Exact whole-word match in ECDICT (EN -> ZH single word)
   if(effectiveDir==="en2zh"&&!isPhrase){
     const ec=await queryEcdictWord(sel);
-    if(ec&&!ec.unavailable){
+    if(ec&&!ec.unavailable&&ec.t){
       dictSource="ECDICT";
       dictSourceLabel="本地离线";
       if(ec.p){const ph=`[${ec.p}]`;ukPhonetic=ph;usPhonetic=ph;}
-      if(ec.t){zhMeaning=ec.t;mainTranslation=ec.t;posList=parseEcdictPosList(ec.t);}
+      zhMeaning=ec.t;mainTranslation=ec.t;posList=parseEcdictPosList(ec.t);
       if(ec.d)enDef=ec.d;
       if(ec.g)dictTags=ec.g;
       if(ec.matchedWord&&ec.matchedWord!==lowSel)matchedWord=ec.matchedWord;
     }
   }
-  if(!mainTranslation&&medMatch){
-    mainTranslation=medMatch;
-    zhMeaning=medMatch;
+  if(!mainTranslation&&medExact){
+    mainTranslation=medExact;
+    zhMeaning=medExact;
     dictSource="MED_TERM";
     dictSourceLabel="医学词库";
   }
 
+  // Tier 2: Parallel Multi-Source Online EN<->ZH Translation (Promise.any)
   const needOnline=!mainTranslation||effectiveDir==="zh2en"||isPhrase||opts.forceOnline;
   if(needOnline){
-    let onlineGot=false;
-    const gt=await queryGoogleTranslate(sel,sl,tl);
-    if(gt){
-      onlineGot=true;
-      if(!mainTranslation||effectiveDir==="zh2en"||isPhrase)mainTranslation=gt.mainText||gt.posList?.[0]?.meanings?.[0]||"";
-      if(!zhMeaning||effectiveDir==="zh2en"||isPhrase)zhMeaning=mainTranslation;
-      if(Array.isArray(gt.posList)&&gt.posList.length>0&&posList.length===0)posList=gt.posList;
-      if(gt.phonetic&&!ukPhonetic){ukPhonetic=`[${gt.phonetic}]`;usPhonetic=ukPhonetic;}
-      if(!dictSource){dictSource="ONLINE";dictSourceLabel="在线已缓存";}
+    const raceRes=await queryOnlineDictRace(sel,fromLang,toLang);
+    if(raceRes&&!raceRes.error&&isValidDictTranslation(raceRes.mainText,sel)){
+      mainTranslation=raceRes.mainText;
+      zhMeaning=raceRes.mainText;
+      if(Array.isArray(raceRes.posList)&&raceRes.posList.length>0&&posList.length===0)posList=raceRes.posList;
+      if(raceRes.phonetic&&!ukPhonetic){ukPhonetic=`[${raceRes.phonetic}]`;usPhonetic=ukPhonetic;}
+      if(!dictSource){dictSource=raceRes.source||"ONLINE";dictSourceLabel="在线已缓存";}
+      writeDictCacheEntry(cacheKey,{ukPhonetic,usPhonetic,ukAudio,usAudio,mainTranslation,posList,enDef,dictExample,dictSource,dictTags,matchedWord});
+    }else if(!mainTranslation&&raceRes?.error){
+      failReason=raceRes.error;
     }
-    if(!onlineGot){
-      const mm=await queryMyMemoryTranslate(sel,sl,tl);
-      if(mm&&mm.mainText){
-        onlineGot=true;
-        if(!mainTranslation)mainTranslation=mm.mainText;
-        if(!zhMeaning)zhMeaning=mm.mainText;
-        if(!dictSource){dictSource="ONLINE_FALLBACK";dictSourceLabel="在线已缓存";}
-      }
-    }
-    if(!onlineGot&&!isPhrase){
-      const yd=await queryYoudaoSuggest(sel);
-      if(yd&&yd.mainText){
-        onlineGot=true;
-        if(!mainTranslation)mainTranslation=yd.mainText;
-        if(!zhMeaning)zhMeaning=yd.mainText;
-        if(!dictSource){dictSource="ONLINE_FALLBACK";dictSourceLabel="在线已缓存";}
-      }
-    }
+
     if(effectiveDir==="en2zh"&&!isPhrase&&!enDef){
       try{
         const singleWord=sel.split(/\s+/)[0].toLowerCase();
-        const r=await fetchWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(singleWord)}`,2500);
+        const r=await fetchWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(singleWord)}`,3000);
         if(r.ok){
           const data=await r.json();
           const entry=data?.[0];
@@ -1988,18 +1985,15 @@ const seen=new Set();const picked=[];for(const c of active){const term=c.directi
         }
       }catch(e){}
     }
-    if(onlineGot&&mainTranslation){
-      writeDictCacheEntry(cacheKey,{ukPhonetic,usPhonetic,ukAudio,usAudio,mainTranslation,posList,enDef,dictExample,dictSource,dictTags,matchedWord});
-    }
   }
 
-  const finalText=mainTranslation||zhMeaning||localRoots[0]?.back||"";
+  const finalText=mainTranslation||zhMeaning||"";
   setDictPopup(prev=>prev&&prev.word===sel&&prev.effectiveDir===effectiveDir?{
     ...prev,loading:false,ukPhonetic,usPhonetic,ukAudio,usAudio,
     mainTranslation:finalText,zhMeaning:finalText,posList,enDef,dictExample,
     dictSource:dictSource||(finalText?"LOCAL":"NONE"),
-    dictSourceLabel:dictSourceLabel||(finalText?"本地离线":"未找到释义"),
-    dictTags,matchedWord
+    dictSourceLabel:dictSourceLabel||(finalText?"本地离线":(failReason?`未找到释义（${failReason}）`:"未找到释义")),
+    dictTags,matchedWord,failReason
   }:prev);
 };const openAnkiLinkedQuestion=async card=>{if(!card)return;if(card.sourceQuestionId){let found=questions.find(q=>q.id===card.sourceQuestionId);if(!found){const extra=await ensureAllStaticQBankLoaded(card.step||null,card.system||null);found=extra.find(q=>q.id===card.sourceQuestionId);if(!found){const allExtra=await ensureAllStaticQBankLoaded(null,null);found=allExtra.find(q=>q.id===card.sourceQuestionId);}}if(found){setLinkedQModal({question:found,ankiCard:card});return;}}const initStep=STEPS.includes(card.step)?card.step:"ALL";const initSys=card.system||"ALL";setLinkAnkiModal({ankiCard:card,search:"",step:initStep,system:initSys,selectedQId:null,loadingBank:true});await ensureAllStaticQBankLoaded(initStep!=="ALL"?initStep:null,initSys!=="ALL"?initSys:null);setLinkAnkiModal(prev=>prev?{...prev,loadingBank:false}:null);};const bindAnkiToQuestion=(card,q)=>{setAnkiCards(prev=>prev.map(c=>c.id===card.id||card.text&&c.text===card.text?{...c,sourceQuestionId:q.id}:c));if(previewAnkiCard&&previewAnkiCard.id===card.id){setPreviewAnkiCard(p=>({...p,sourceQuestionId:q.id}));}setLinkAnkiModal(null);setLinkedQModal({question:q,ankiCard:{...card,sourceQuestionId:q.id}});showToast("已永久关联该原题！","success");};const batchAutoLinkAnkiQuestions=async()=>{showToast("正在读取静态题库并执行高精度匹配...","info");const loaded=await ensureAllStaticQBankLoaded(null,null);const poolMap=new Map();questions.forEach(q=>{if(q&&q.id)poolMap.set(q.id,q);});loaded.forEach(q=>{if(q&&q.id)poolMap.set(q.id,q);});const pool=Array.from(poolMap.values());if(pool.length===0){showToast("当前本地与静态题库均为空，请先导入题库","error");return;}let linkedCnt=0;setAnkiCards(prev=>prev.map(c=>{if(c.sourceQuestionId)return c;const cands=findCandidateQuestionsForAnki(c,pool,{allowCrossStep:false,ocrMap:qOcrMap});const best=cands[0];const sameSysOk=!c.system||!best?.q?.system||best.q.system===c.system;if(best&&best.score>=65&&(best.hits>=3||best.clozeHits>=1||best.bigramHits>=1)&&sameSysOk){linkedCnt++;return{...c,sourceQuestionId:best.q.id};}return c;}));if(linkedCnt>0)showToast(`已精准为 ${linkedCnt} 张 Anki 卡片关联原题！`,"success");else showToast("未发现高置信度匹配，建议点击单张卡片「🔗 原题」按系统筛选并预览绑定","info");};const currentMedEngCard=useMemo(()=>{if(view!=="MEDENG_STUDY"||!medEngQueue[medEngIdx])return null;return medEngCards.find(c=>c.id===medEngQueue[medEngIdx])||null;},[view,medEngQueue,medEngIdx,medEngCards]);// Global Keyboard Shortcuts for Desktop Speed Study
 useEffect(()=>{const onKey=e=>{if(e.key==="Escape"){if(zoomImage){setZoomImage(null);return;}if(dictPopup){setDictPopup(null);return;}if(showDictModal){setShowDictModal(false);return;}if(linkedQModal){setLinkedQModal(null);return;}if(linkAnkiModal){setLinkAnkiModal(null);return;}if(showShortcutsModal){setShowShortcutsModal(false);return;}if(showLabModal){setShowLabModal(false);return;}if(showVocabModal){setShowVocabModal(false);return;}if(showNotesModal){setShowNotesModal(false);return;}if(showMorphImportModal){setShowMorphImportModal(false);return;}if(dashMainMode==="morphology"&&morphFullscreen){setMorphFullscreen(false);return;}return;}const tag=(e.target?.tagName||"").toUpperCase();if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||e.target?.isContentEditable)return;if(showQManager||showAnkiMgrModal||showMedEngManager||showAuthModal||showPerfModal||showNotebookModal||previewAnkiCard||editingAnkiCard||editingMedEngCard||showLabModal||showVocabModal||dictPopup||showDictModal||linkedQModal||linkAnkiModal||zoomImage||showShortcutsModal||showBackfillModal)return;const low=e.key.toLowerCase();if(e.key==="?"){e.preventDefault();setShowShortcutsModal(true);return;}if(view==="ANKI_STUDY"&&currentAnkiStudyCard){if(e.code==="Space"){e.preventDefault();if(!ankiRevealed)setAnkiRevealed(true);}else if(e.key==="Enter"){e.preventDefault();if(!ankiRevealed)setAnkiRevealed(true);else handleAnkiStudyRate(3);}else if(ankiRevealed&&["1","2","3","4"].includes(e.key)){e.preventDefault();handleAnkiStudyRate(Number(e.key));}else if(low==="z"||e.key==="ArrowLeft"){e.preventDefault();handleAnkiStudyUndo();}else if(low==="q"){e.preventDefault();openAnkiLinkedQuestion(currentAnkiStudyCard);}else if(low==="e"){e.preventDefault();setEditingAnkiCard({...currentAnkiStudyCard});}else if(low==="s"){e.preventDefault();setAnkiCards(prev=>prev.map(c=>c.id===currentAnkiStudyCard.id?{...c,suspended:true}:c));setAnkiRevealed(false);setAnkiQueue(prev=>prev.slice(1));showToast("已暂停该 Anki 卡片","info");}}else if(view==="MEDENG_STUDY"&&currentMedEngCard){if(e.code==="Space"){e.preventDefault();if(!medEngRevealed)setMedEngRevealed(true);}else if(e.key==="Enter"){e.preventDefault();if(!medEngRevealed)setMedEngRevealed(true);else handleMedEngRate(3);}else if(medEngRevealed&&["1","2","3","4"].includes(e.key)){e.preventDefault();handleMedEngRate(Number(e.key));}else if(low==="z"||e.key==="ArrowLeft"){e.preventDefault();handleMedEngUndo();}else if(low==="r"||low==="v"){e.preventDefault();speakEnglish(currentMedEngCard.direction==="反→正"?currentMedEngCard.back:currentMedEngCard.front);}else if(low==="e"){e.preventDefault();setEditingMedEngCard({...currentMedEngCard});}else if(low==="s"){e.preventDefault();setMedEngCards(prev=>prev.map(c=>c.id===currentMedEngCard.id?{...c,suspended:true}:c));setMedEngRevealed(false);setMedEngQueue(prev=>{const rest=[...prev.slice(0,medEngIdx),...prev.slice(medEngIdx+1)];if(medEngIdx>=rest.length)setMedEngIdx(0);return rest;});showToast("已暂停该医学英语卡片","info");}}else if(view==="TEST"&&activeBlock&&currentQuestion){const qid=currentQuestion.id;const isSub=Boolean(activeBlock.submitted[qid]);const keyMap={"1":"A","2":"B","3":"C","4":"D","5":"E","a":"A","b":"B","c":"C","d":"D","e":"E"};const opt=keyMap[low];if(opt&&!isSub&&currentQuestion.options?.[opt]){setActiveBlock(p=>({...p,answers:{...p.answers,[qid]:opt}}));}else if((e.key==="Enter"||e.code==="Space")&&!isSub){if(activeBlock.answers[qid]){e.preventDefault();handleSubmitQuestion();}}else if(e.key==="Enter"&&isSub&&activeBlock.currentIndex<activeBlock.qIds.length-1){e.preventDefault();setActiveBlock(p=>({...p,currentIndex:p.currentIndex+1}));setExpandedExpOpt(null);}else if((e.key==="ArrowLeft"||low==="p")&&activeBlock.currentIndex>0){setActiveBlock(p=>({...p,currentIndex:p.currentIndex-1}));setExpandedExpOpt(null);}else if((e.key==="ArrowRight"||low==="n")&&activeBlock.currentIndex<activeBlock.qIds.length-1){setActiveBlock(p=>({...p,currentIndex:p.currentIndex+1}));setExpandedExpOpt(null);}else if(low==="m"){e.preventDefault();setMarkedIds(p=>p.includes(qid)?p.filter(i=>i!==qid):[...p,qid]);}else if(low==="k"&&isSub){e.preventDefault();setShowKeyClues(v=>!v);}else if(low==="l"){e.preventDefault();setShowLabModal(v=>!v);}else if(low==="h"){e.preventDefault();setHighlightMode(v=>!v);}else if(low==="o"){e.preventDefault();setShowNotesModal(v=>!v);}else if(low==="t"){const sel=window.getSelection()?.toString().trim();if(sel){e.preventDefault();lookupSelectionInDict(sel,currentQuestion.stem+" "+Object.values(currentQuestion.options||{}).join(" "),currentQuestion);}}}};window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey);},[view,activeBlock,currentQuestion,ankiRevealed,currentAnkiStudyCard,medEngRevealed,currentMedEngCard,medEngIdx,showQManager,showAnkiMgrModal,showMedEngManager,showAuthModal,showPerfModal,showNotebookModal,previewAnkiCard,editingAnkiCard,editingMedEngCard,showLabModal,showVocabModal,dictPopup,showDictModal,linkedQModal,linkAnkiModal,zoomImage,showShortcutsModal,showNotesModal,dashMainMode,morphFullscreen,showMorphImportModal]);const handleMedEngUndo=()=>{if(medEngUndoStack.length===0){showToast("当前没有可回退的卡片","info");return;}const snap=medEngUndoStack[medEngUndoStack.length-1];setMedEngUndoStack(prev=>prev.slice(0,-1));setMedEngCards(prev=>prev.map(c=>c.id===snap.cardId?{...c,fsrs:snap.prevFsrs}:c));setMedEngMistakes(snap.prevMistakes);setMedEngRevLog(prev=>prev.slice(0,snap.revLogLen));setDailyLogs(prev=>{const cur=prev[snap.dayKey];if(!cur)return prev;return{...prev,[snap.dayKey]:{...cur,medEngCount:Math.max(0,(cur.medEngCount||0)-1)}};});setMedEngQueue(snap.prevQueue);setMedEngIdx(snap.prevIdx);setMedEngRevealed(true);showToast("已回退至上一张卡片，可重新评分","info");};const handleMedEngRate=grade=>{if(!currentMedEngCard)return;const dk=getStudyDateKey();const snap={cardId:currentMedEngCard.id,prevFsrs:currentMedEngCard.fsrs?{...currentMedEngCard.fsrs}:createInitialFSRS(),prevQueue:[...medEngQueue],prevIdx:medEngIdx,prevMistakes:[...medEngMistakes],revLogLen:medEngRevLog.length,dayKey:dk};setMedEngUndoStack(prev=>[...prev.slice(-29),snap]);const nextFsrs=fsrsSchedule(currentMedEngCard.fsrs,grade,targetRetention);const updatedCard={...currentMedEngCard,fsrs:nextFsrs};setMedEngCards(prev=>prev.map(c=>c.id===currentMedEngCard.id?updatedCard:c));setMedEngRevLog(prev=>[...prev,{ts:Date.now(),cardId:currentMedEngCard.id,system:currentMedEngCard.system,category:currentMedEngCard.category,grade}]);// Track mistakes if rated Again (1), remove if rated Good(3)/Easy(4)
@@ -2353,7 +2347,6 @@ const pNew=cntNew/totalC*100;const pLearn=cntLearn/totalC*100;const pYoung=cntYo
     dictPopup.enDef&&/*#__PURE__*/React.createElement("div",{className:"p-2.5 rounded-xl bg-slate-50 border"},/*#__PURE__*/React.createElement("div",{className:"font-bold text-slate-500"},"英文释义："),/*#__PURE__*/React.createElement("div",{className:"text-slate-800 mt-0.5"},dictPopup.enDef)),
     dictPopup.dictExample&&/*#__PURE__*/React.createElement("div",{className:"p-2.5 rounded-xl bg-slate-50 border"},/*#__PURE__*/React.createElement("div",{className:"font-bold text-slate-500"},"词典例句："),/*#__PURE__*/React.createElement("div",{className:"text-slate-700 italic mt-0.5"},'"',dictPopup.dictExample,'"')),
     dictPopup.contextSentence&&/*#__PURE__*/React.createElement("div",{className:"p-2.5 rounded-xl bg-amber-50 border border-amber-200"},/*#__PURE__*/React.createElement("div",{className:"font-bold text-amber-800"},"原题 / 原文例句："),/*#__PURE__*/React.createElement("div",{className:"text-slate-800 mt-0.5"},dictPopup.contextSentence)),
-    dictPopup.localRoots?.length>0&&/*#__PURE__*/React.createElement("div",{className:"p-2.5 rounded-xl bg-teal-50 border border-teal-200"},/*#__PURE__*/React.createElement("div",{className:"font-bold text-teal-800"},"本地医学词根命中："),dictPopup.localRoots.map(r=>/*#__PURE__*/React.createElement("div",{key:r.id,className:"text-teal-900"},"• ",/*#__PURE__*/React.createElement("strong",null,r.front)," = ",r.back))),
     /*#__PURE__*/React.createElement("div",{className:"flex justify-end gap-2 pt-2 border-t"},
       /*#__PURE__*/React.createElement("button",{type:"button",onClick:()=>setDictPopup(null),className:"px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold"},"关闭"),
       /*#__PURE__*/React.createElement("button",{type:"button",onClick:()=>{
@@ -2482,7 +2475,7 @@ const pNew=cntNew/totalC*100;const pLearn=cntLearn/totalC*100;const pYoung=cntYo
 <!-- MEDSPIRE_VERSION_CHECK_START -->
 <script>
 (function(){
-  const APP_VERSION = "1.4.2";
+  const APP_VERSION = "1.4.3";
   window.__MEDSPIRE_VERSION__ = APP_VERSION;
   try {
     const _initUpd = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AppUpdater;

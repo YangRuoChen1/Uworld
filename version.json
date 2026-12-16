@@ -1,6 +1,6 @@
 {
-  "version": "1.4.3",
-  "updatedAt": "2026-12-16 12:30",
+  "version": "1.4.4",
+  "updatedAt": "2026-12-16 13:05",
   "apkUrl": "https://github.com/YangRuoChen1/Uworld/releases/download/latest-build/MedSpire-Android.apk",
-  "notes": "彻底重构中英互译词典引擎：清理词根子串与知识点标题脏数据源，升级 __dict_cache_v3__，采用 Google/MyMemory/Lingva 三源 Promise.any 并行竞速"
+  "notes": "全面升级 speakText / speakEnglish 自然人声朗读引擎：支持中英自动识别、长句分片队列、有道/Google/百度三源自适应优选与神经拟真本地语音打分"
 }

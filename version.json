@@ -1,6 +1,6 @@
 {
-  "version": "1.4.4",
-  "updatedAt": "2026-12-16 13:05",
+  "version": "1.4.5",
+  "updatedAt": "2026-12-20 15:52",
   "apkUrl": "https://github.com/YangRuoChen1/Uworld/releases/download/latest-build/MedSpire-Android.apk",
-  "notes": "全面升级 speakText / speakEnglish 自然人声朗读引擎：支持中英自动识别、长句分片队列、有道/Google/百度三源自适应优选与神经拟真本地语音打分"
+  "notes": "升级静默实时多端云同步：隐藏顶部手动同步按钮为状态圆点，支持 2s 防抖自动上传、前后台/重连拉取、12s 实时轮询与全字段无冲突自动合并"
 }

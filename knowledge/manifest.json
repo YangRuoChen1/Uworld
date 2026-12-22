@@ -1,17 +1,17 @@
 {
   "version": "1.4.1",
-  "updated_at": "2026-12-16T04:09:28Z",
+  "updated_at": "2026-12-22T01:00:22Z",
   "subjects": [
     {
       "subject": "anatomy",
-      "subject_name": "解剖学",
+      "subject_name": "Anatomy",
       "files": [
         {
           "path": "Anatomy/brs_gross_anatomy_ch01_02.jsonl",
           "book_id": "brs_gross_anatomy_sae1",
           "source_book": "BRS Gross Anatomy (First South Asian Edition)",
           "chapter_number": 1,
-          "chapter_title": "Introduction (解剖学概论)",
+          "chapter_title": "Introduction",
           "page_range": "1-28",
           "unit_count": 6,
           "drill_count": 8
@@ -21,7 +21,7 @@
           "book_id": "brs_gross_anatomy_sae1",
           "source_book": "BRS Gross Anatomy (First South Asian Edition)",
           "chapter_number": 2,
-          "chapter_title": "Back (背部、脊柱与脊髓)",
+          "chapter_title": "Back",
           "page_range": "29-64",
           "unit_count": 5,
           "drill_count": 9
@@ -31,7 +31,7 @@
           "book_id": "brs_gross_anatomy_sae1",
           "source_book": "BRS Gross Anatomy (First South Asian Edition)",
           "chapter_number": 3,
-          "chapter_title": "Thorax (胸部)",
+          "chapter_title": "Thorax",
           "page_range": "65-128",
           "unit_count": 6,
           "drill_count": 10
@@ -41,7 +41,7 @@
           "book_id": "brs_gross_anatomy_sae1",
           "source_book": "BRS Gross Anatomy (First South Asian Edition)",
           "chapter_number": 4,
-          "chapter_title": "Abdomen (腹部)",
+          "chapter_title": "Abdomen",
           "page_range": "129-198",
           "unit_count": 8,
           "drill_count": 10
@@ -51,7 +51,7 @@
           "book_id": "brs_gross_anatomy_sae1",
           "source_book": "BRS Gross Anatomy (First South Asian Edition)",
           "chapter_number": 5,
-          "chapter_title": "Perineum and Pelvis (会阴与骨盆)",
+          "chapter_title": "Perineum and Pelvis",
           "page_range": "199-258",
           "unit_count": 7,
           "drill_count": 10
@@ -61,7 +61,7 @@
           "book_id": "brs_gross_anatomy_sae1",
           "source_book": "BRS Gross Anatomy (First South Asian Edition)",
           "chapter_number": 6,
-          "chapter_title": "Lower Limb (下肢)",
+          "chapter_title": "Lower Limb",
           "page_range": "259-322",
           "unit_count": 7,
           "drill_count": 10
@@ -71,7 +71,7 @@
           "book_id": "brs_gross_anatomy_sae1",
           "source_book": "BRS Gross Anatomy (First South Asian Edition)",
           "chapter_number": 7,
-          "chapter_title": "Upper Limb (上肢)",
+          "chapter_title": "Upper Limb",
           "page_range": "323-394",
           "unit_count": 7,
           "drill_count": 10
@@ -81,7 +81,7 @@
           "book_id": "brs_gross_anatomy_sae1",
           "source_book": "BRS Gross Anatomy (First South Asian Edition)",
           "chapter_number": 9,
-          "chapter_title": "Cranial and Autonomic Nerves (脑神经与头颈自主神经)",
+          "chapter_title": "Cranial and Autonomic Nerves",
           "page_range": "529-556",
           "unit_count": 6,
           "drill_count": 10
@@ -91,7 +91,7 @@
           "book_id": "brs_gross_anatomy_sae1",
           "source_book": "BRS Gross Anatomy (First South Asian Edition)",
           "chapter_number": 8,
-          "chapter_title": "Head and Neck (头颈部)",
+          "chapter_title": "Head and Neck",
           "page_range": "395-528",
           "unit_count": 10,
           "drill_count": 10
@@ -101,7 +101,7 @@
           "book_id": "high_yield_embryo_5e",
           "source_book": "High-Yield Embryology (5th Ed)",
           "chapter_number": 10,
-          "chapter_title": "Early Embryogenesis: Fertilization & Weeks 1–8 (早期胚胎发生：受精、着床与三胚层分化)",
+          "chapter_title": "Early Embryogenesis: Fertilization & Weeks 1–8",
           "page_range": "1-22",
           "unit_count": 2,
           "drill_count": 5
@@ -111,7 +111,7 @@
           "book_id": "high_yield_embryo_5e",
           "source_book": "High-Yield Embryology (5th Ed)",
           "chapter_number": 11,
-          "chapter_title": "Placenta, Amniotic Fluid, Umbilical Cord & Fetal Circulation (胎盘、羊水、脐带与胎儿循环)",
+          "chapter_title": "Placenta, Amniotic Fluid, Umbilical Cord & Fetal Circulation",
           "page_range": "23-32, 128-132",
           "unit_count": 2,
           "drill_count": 5
@@ -121,7 +121,7 @@
           "book_id": "high_yield_embryo_5e",
           "source_book": "High-Yield Embryology (5th Ed)",
           "chapter_number": 12,
-          "chapter_title": "Teratology & Prenatal Screening (人类致畸学、TORCH 感染与产前筛查)",
+          "chapter_title": "Teratology & Prenatal Screening",
           "page_range": "26-28, 133-141",
           "unit_count": 2,
           "drill_count": 5
@@ -130,14 +130,14 @@
     },
     {
       "subject": "biochemistry",
-      "subject_name": "生物化学",
+      "subject_name": "Biochemistry",
       "files": [
         {
           "path": "Biochemistry/brs_biochem_7e_ch01_02.jsonl",
           "book_id": "brs_biochem_7e",
           "source_book": "BRS Biochemistry (7th Ed) + Lippincott Biochemistry (2nd SA Ed)",
           "chapter_number": 1,
-          "chapter_title": "Fuel Metabolism and Nutrition: Basic Principles (燃料代谢与营养：基本原理)",
+          "chapter_title": "Fuel Metabolism and Nutrition: Basic Principles",
           "page_range": "1-19",
           "unit_count": 6,
           "drill_count": 10
@@ -147,7 +147,7 @@
           "book_id": "brs_biochem_7e",
           "source_book": "BRS Biochemistry (7th Ed) + Lippincott Biochemistry (2nd SA Ed)",
           "chapter_number": 2,
-          "chapter_title": "Basic Aspects of Biochemistry (生物化学基础：酸碱平衡、氨基酸、蛋白质结构与酶动力学)",
+          "chapter_title": "Basic Aspects of Biochemistry: Acid-Base, Amino Acids, Protein Structure & Enzyme Kinetics",
           "page_range": "20-51",
           "unit_count": 5,
           "drill_count": 10
@@ -157,7 +157,7 @@
           "book_id": "brs_biochem_7e",
           "source_book": "BRS Biochemistry (7th Ed) + Lippincott Biochemistry (2nd SA Ed)",
           "chapter_number": 3,
-          "chapter_title": "Gene Expression (Transcription), Synthesis of Proteins (Translation), and Regulation of Gene Expression (基因表达、蛋白质合成与基因表达调控)",
+          "chapter_title": "Gene Expression (Transcription), Synthesis of Proteins (Translation), and Regulation of Gene Expression",
           "page_range": "52-108",
           "unit_count": 6,
           "drill_count": 10
@@ -167,7 +167,7 @@
           "book_id": "brs_biochem_7e",
           "source_book": "BRS Biochemistry (7th Ed) + Lippincott Biochemistry (2nd SA Ed)",
           "chapter_number": 4,
-          "chapter_title": "Cell Biology, Signal Transduction, and the Molecular Biology of Cancer (细胞生物学、信号转导与肿瘤分子生物学)",
+          "chapter_title": "Cell Biology, Signal Transduction, and the Molecular Biology of Cancer",
           "page_range": "109-144",
           "unit_count": 5,
           "drill_count": 10
@@ -177,7 +177,7 @@
           "book_id": "brs_biochem_7e",
           "source_book": "BRS Biochemistry (7th Ed) + Lippincott Biochemistry (2nd SA Ed)",
           "chapter_number": 5,
-          "chapter_title": "Generation of ATP from Metabolic Fuels and Oxygen Toxicity (代谢燃料产生 ATP 与氧毒性)",
+          "chapter_title": "Generation of ATP from Metabolic Fuels and Oxygen Toxicity",
           "page_range": "145-180",
           "unit_count": 6,
           "drill_count": 10
@@ -187,7 +187,7 @@
           "book_id": "brs_biochem_7e",
           "source_book": "BRS Biochemistry (7th Ed) + Lippincott Biochemistry (2nd SA Ed)",
           "chapter_number": 6,
-          "chapter_title": "Carbohydrate Metabolism (糖代谢)",
+          "chapter_title": "Carbohydrate Metabolism",
           "page_range": "181-229",
           "unit_count": 6,
           "drill_count": 11
@@ -197,7 +197,7 @@
           "book_id": "brs_biochem_7e",
           "source_book": "BRS Biochemistry (7th Ed) + Lippincott Biochemistry (2nd SA Ed)",
           "chapter_number": 7,
-          "chapter_title": "Lipid and Ethanol Metabolism (脂质与乙醇代谢)",
+          "chapter_title": "Lipid and Ethanol Metabolism",
           "page_range": "230-276",
           "unit_count": 6,
           "drill_count": 11
@@ -207,7 +207,7 @@
           "book_id": "brs_biochem_7e",
           "source_book": "BRS Biochemistry (7th Ed) + Lippincott Biochemistry (2nd SA Ed)",
           "chapter_number": 8,
-          "chapter_title": "Nitrogen Metabolism: Amino Acids, Purines, Pyrimidines (氮代谢：氨基酸、嘌呤与嘧啶)",
+          "chapter_title": "Nitrogen Metabolism: Amino Acids, Purines, Pyrimidines",
           "page_range": "277-322",
           "unit_count": 6,
           "drill_count": 11
@@ -217,7 +217,7 @@
           "book_id": "brs_biochem_7e",
           "source_book": "BRS Biochemistry (7th Ed) + Lippincott Biochemistry (2nd SA Ed)",
           "chapter_number": 9,
-          "chapter_title": "Molecular Endocrinology and an Overview of Tissue Metabolism (分子内分泌学与组织代谢总览)",
+          "chapter_title": "Molecular Endocrinology and an Overview of Tissue Metabolism",
           "page_range": "323-355",
           "unit_count": 5,
           "drill_count": 11
@@ -227,7 +227,7 @@
           "book_id": "brs_biochem_7e",
           "source_book": "BRS Biochemistry (7th Ed) + Lippincott Biochemistry (2nd SA Ed)",
           "chapter_number": 10,
-          "chapter_title": "Human Genetics—An Introduction (人类遗传学导论)",
+          "chapter_title": "Human Genetics—An Introduction",
           "page_range": "356-384",
           "unit_count": 5,
           "drill_count": 11
@@ -236,14 +236,14 @@
     },
     {
       "subject": "biostatistics_ethics",
-      "subject_name": "生物统计与伦理",
+      "subject_name": "Biostatistics & Ethics",
       "files": [
         {
           "path": "Biostatistics & Ethics/biostatistics_ethics_integrated_ch01_05.jsonl",
           "book_id": "biostatistics_ethics_integrated",
           "source_book": "First Aid for the USMLE Step 1 (2025, 35e) — Public Health Sciences",
           "chapter_number": 1,
-          "chapter_title": "流行病学研究设计、临床试验与诊断试验评价 (Epidemiology, Clinical Trials & Diagnostic Testing)",
+          "chapter_title": "Epidemiology, Clinical Trials & Diagnostic Testing",
           "page_range": "FA p.256-261",
           "unit_count": 3,
           "drill_count": 6
@@ -253,7 +253,7 @@
           "book_id": "biostatistics_ethics_integrated",
           "source_book": "First Aid for the USMLE Step 1 (2025, 35e) — Public Health Sciences",
           "chapter_number": 2,
-          "chapter_title": "偏倚、混杂与生物统计学核心方法 (Bias, Confounding & Biostatistics)",
+          "chapter_title": "Bias, Confounding & Biostatistics",
           "page_range": "FA p.262-267",
           "unit_count": 3,
           "drill_count": 6
@@ -263,7 +263,7 @@
           "book_id": "biostatistics_ethics_integrated",
           "source_book": "First Aid 2025 (p.267-269) + GMC Good Medical Practice (UK) + MCHK Code of Professional Conduct (HK Oct 2022)",
           "chapter_number": 3,
-          "chapter_title": "医学伦理、知情同意、保密原则与临终决策 (Medical Ethics, Consent, Confidentiality & End-of-Life — US/UK/HK)",
+          "chapter_title": "Medical Ethics, Consent, Confidentiality & End-of-Life — US/UK/HK",
           "page_range": "FA p.267-269; GMC §17,50-52; MCHK §1-3,30-36",
           "unit_count": 3,
           "drill_count": 6
@@ -273,7 +273,7 @@
           "book_id": "biostatistics_ethics_integrated",
           "source_book": "First Aid 2025 (p.270-277) + GMC Good Medical Practice (Domains 1-3, §55) + MCHK Code (HK Oct 2022)",
           "chapter_number": 4,
-          "chapter_title": "临床沟通技巧、患者安全与医疗服务体系 (Communication Skills, Patient Safety & Healthcare Delivery)",
+          "chapter_title": "Communication Skills, Patient Safety & Healthcare Delivery",
           "page_range": "FA p.270-277; GMC §22-45,55; MCHK §1,12-13",
           "unit_count": 3,
           "drill_count": 6
@@ -283,7 +283,7 @@
           "book_id": "biostatistics_ethics_integrated",
           "source_book": "MCHK Code of Professional Conduct (HK Oct 2022, Part I & §4-29, App A-H) + GMC Good Medical Practice (UK, §1-80) + First Aid 2025 / AMA (US)",
           "chapter_number": 5,
-          "chapter_title": "执业操守、执业资格、处方规范与行业监管 (Professional Conduct, Fitness to Practise, Prescribing & Regulation — HK vs UK vs US)",
+          "chapter_title": "Professional Conduct, Fitness to Practise, Prescribing & Regulation — HK vs UK vs US",
           "page_range": "MCHK p.1-80; GMC §5-80; FA p.269,273",
           "unit_count": 4,
           "drill_count": 6
@@ -292,14 +292,14 @@
     },
     {
       "subject": "immunology",
-      "subject_name": "免疫学",
+      "subject_name": "Immunology",
       "files": [
         {
           "path": "Immunology/sompayrac_immuno_7e_ch01_17.jsonl",
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 1,
-          "chapter_title": "Lecture 1: An Overview (免疫系统总览)",
+          "chapter_title": "Lecture 1: An Overview",
           "page_range": "14-42",
           "unit_count": 4,
           "drill_count": 6
@@ -309,7 +309,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 2,
-          "chapter_title": "Lecture 2: The Innate Immune System (固有免疫系统)",
+          "chapter_title": "Lecture 2: The Innate Immune System",
           "page_range": "43-74",
           "unit_count": 5,
           "drill_count": 7
@@ -319,7 +319,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 3,
-          "chapter_title": "Lecture 3: B Cells and Antibodies (B细胞与抗体)",
+          "chapter_title": "Lecture 3: B Cells and Antibodies",
           "page_range": "75-104",
           "unit_count": 3,
           "drill_count": 7
@@ -329,7 +329,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 4,
-          "chapter_title": "Lecture 4: The Magic of Antigen Presentation (抗原呈递的奥秘)",
+          "chapter_title": "Lecture 4: The Magic of Antigen Presentation",
           "page_range": "105-132",
           "unit_count": 3,
           "drill_count": 5
@@ -339,7 +339,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 5,
-          "chapter_title": "Lecture 5: T Cell Activation (T细胞激活)",
+          "chapter_title": "Lecture 5: T Cell Activation",
           "page_range": "133-149",
           "unit_count": 3,
           "drill_count": 6
@@ -349,7 +349,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 6,
-          "chapter_title": "Lecture 6: T Cells at Work (T细胞的效应功能)",
+          "chapter_title": "Lecture 6: T Cells at Work",
           "page_range": "150-167",
           "unit_count": 2,
           "drill_count": 5
@@ -359,7 +359,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 7,
-          "chapter_title": "Lecture 7: Secondary Lymphoid Organs and Lymphocyte Trafficking (次级淋巴器官与淋巴细胞归巢)",
+          "chapter_title": "Lecture 7: Secondary Lymphoid Organs and Lymphocyte Trafficking",
           "page_range": "168-194",
           "unit_count": 3,
           "drill_count": 6
@@ -369,7 +369,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 8,
-          "chapter_title": "Lecture 8: Restraining the Immune System (免疫系统的制动与调节)",
+          "chapter_title": "Lecture 8: Restraining the Immune System",
           "page_range": "195-204",
           "unit_count": 2,
           "drill_count": 5
@@ -379,7 +379,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 9,
-          "chapter_title": "Lecture 9: Self Tolerance and MHC Restriction (自身耐受与 MHC 限制性)",
+          "chapter_title": "Lecture 9: Self Tolerance and MHC Restriction",
           "page_range": "205-229",
           "unit_count": 3,
           "drill_count": 6
@@ -389,7 +389,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 10,
-          "chapter_title": "Lecture 10: Immunological Memory (免疫记忆)",
+          "chapter_title": "Lecture 10: Immunological Memory",
           "page_range": "230-243",
           "unit_count": 3,
           "drill_count": 6
@@ -399,7 +399,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 11,
-          "chapter_title": "Lecture 11: The Intestinal Immune System (肠道免疫系统)",
+          "chapter_title": "Lecture 11: The Intestinal Immune System",
           "page_range": "244-260",
           "unit_count": 3,
           "drill_count": 6
@@ -409,7 +409,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 12,
-          "chapter_title": "Lecture 12: The Immune System Gone Wrong (免疫系统失误：过敏与自身免疫病)",
+          "chapter_title": "Lecture 12: The Immune System Gone Wrong (Allergy & Autoimmunity)",
           "page_range": "261-276",
           "unit_count": 3,
           "drill_count": 6
@@ -419,7 +419,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 13,
-          "chapter_title": "Lecture 13: Immunodeficiency (免疫缺陷病与 HIV/AIDS)",
+          "chapter_title": "Lecture 13: Immunodeficiency (Primary Immunodeficiencies & HIV/AIDS)",
           "page_range": "277-287",
           "unit_count": 3,
           "drill_count": 6
@@ -429,7 +429,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 14,
-          "chapter_title": "Lecture 14: Vaccines (疫苗原理与策略)",
+          "chapter_title": "Lecture 14: Vaccines",
           "page_range": "288-300",
           "unit_count": 3,
           "drill_count": 6
@@ -439,7 +439,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 15,
-          "chapter_title": "Lecture 15: Cancer and the Immune System (肿瘤与免疫监视)",
+          "chapter_title": "Lecture 15: Cancer and the Immune System",
           "page_range": "301-314",
           "unit_count": 3,
           "drill_count": 6
@@ -449,7 +449,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 16,
-          "chapter_title": "Lecture 16: Immunotherapy (现代免疫治疗：单抗、检查点与 CAR-T)",
+          "chapter_title": "Lecture 16: Immunotherapy (Monoclonal Antibodies, Checkpoints & CAR-T)",
           "page_range": "315-327",
           "unit_count": 3,
           "drill_count": 6
@@ -459,7 +459,7 @@
           "book_id": "sompayrac_immuno_7e",
           "source_book": "How the Immune System Works (7th Ed)",
           "chapter_number": 17,
-          "chapter_title": "Lecture 17: COVID-19 and the Immune System (COVID-19 与呼吸道免疫学)",
+          "chapter_title": "Lecture 17: COVID-19 and the Immune System (Respiratory Immunology)",
           "page_range": "328-345",
           "unit_count": 3,
           "drill_count": 6
@@ -468,14 +468,14 @@
     },
     {
       "subject": "internal_medicine",
-      "subject_name": "内科学",
+      "subject_name": "Internal Medicine",
       "files": [
         {
           "path": "internal_medicine/step_up_to_medicine_6e_ch01.jsonl",
           "book_id": "step_up_to_medicine_6e",
           "source_book": "Step-Up to Medicine (6th Ed) + Oxford Handbook of Clinical Medicine (11th Ed)",
           "chapter_number": 1,
-          "chapter_title": "Diseases of the Cardiovascular System (心血管系统疾病)",
+          "chapter_title": "Diseases of the Cardiovascular System",
           "page_range": "Step-Up 16-167 | Oxford 84-151",
           "unit_count": 8,
           "drill_count": 12
@@ -485,7 +485,7 @@
           "book_id": "step_up_to_medicine_6e",
           "source_book": "Step-Up to Medicine (6th Ed) + Oxford Handbook of Clinical Medicine (11th Ed)",
           "chapter_number": 2,
-          "chapter_title": "Diseases of the Pulmonary System (呼吸系统疾病)",
+          "chapter_title": "Diseases of the Pulmonary System",
           "page_range": "Step-Up 168-279 | Oxford 152-195",
           "unit_count": 7,
           "drill_count": 10
@@ -495,7 +495,7 @@
           "book_id": "step_up_to_medicine_6e",
           "source_book": "Step-Up to Medicine (6th Ed) + Oxford Handbook of Clinical Medicine (11th Ed)",
           "chapter_number": 3,
-          "chapter_title": "Diseases of the Gastrointestinal System (消化系统疾病)",
+          "chapter_title": "Diseases of the Gastrointestinal System",
           "page_range": "Step-Up 280-412 | Oxford 236-287",
           "unit_count": 8,
           "drill_count": 12
@@ -505,7 +505,7 @@
           "book_id": "step_up_to_medicine_6e",
           "source_book": "Step-Up to Medicine (6th Ed) + Oxford Handbook of Clinical Medicine (11th Ed)",
           "chapter_number": 4,
-          "chapter_title": "Endocrine and Metabolic Diseases (内分泌与代谢疾病)",
+          "chapter_title": "Endocrine and Metabolic Diseases",
           "page_range": "Step-Up 413-508 | Oxford 196-235",
           "unit_count": 7,
           "drill_count": 12
@@ -515,7 +515,7 @@
           "book_id": "step_up_to_medicine_6e",
           "source_book": "Step-Up to Medicine (6th Ed) + Oxford Handbook of Clinical Medicine (11th Ed)",
           "chapter_number": 5,
-          "chapter_title": "Diseases of the Central and Peripheral Nervous Systems (中枢与周围神经系统疾病)",
+          "chapter_title": "Diseases of the Central and Peripheral Nervous Systems",
           "page_range": "Step-Up 509-591 | Oxford 440-513",
           "unit_count": 7,
           "drill_count": 12
@@ -525,7 +525,7 @@
           "book_id": "step_up_to_medicine_6e",
           "source_book": "Step-Up to Medicine (6th Ed) + Oxford Handbook of Clinical Medicine (11th Ed)",
           "chapter_number": 6,
-          "chapter_title": "Connective Tissue and Joint Diseases (结缔组织与关节疾病)",
+          "chapter_title": "Connective Tissue and Joint Diseases",
           "page_range": "Step-Up 592-651 | Oxford 534-561",
           "unit_count": 6,
           "drill_count": 11
@@ -535,7 +535,7 @@
           "book_id": "step_up_to_medicine_6e",
           "source_book": "Step-Up to Medicine (6th Ed) + Oxford Handbook of Clinical Medicine (11th Ed)",
           "chapter_number": 7,
-          "chapter_title": "Diseases of the Renal and Genitourinary System (肾脏与泌尿生殖系统疾病)",
+          "chapter_title": "Diseases of the Renal and Genitourinary System",
           "page_range": "Step-Up 652-736 | Oxford 288-317",
           "unit_count": 7,
           "drill_count": 12
@@ -545,7 +545,7 @@
           "book_id": "step_up_to_medicine_6e",
           "source_book": "Step-Up to Medicine (6th Ed) + Oxford Handbook of Clinical Medicine (11th Ed)",
           "chapter_number": 8,
-          "chapter_title": "Fluids, Electrolytes, and Acid–Base Disorders (水、电解质与酸碱平衡紊乱)",
+          "chapter_title": "Fluids, Electrolytes, and Acid–Base Disorders",
           "page_range": "Step-Up 737-795 | Oxford 654-685",
           "unit_count": 6,
           "drill_count": 12
@@ -555,7 +555,7 @@
           "book_id": "step_up_to_medicine_6e",
           "source_book": "Step-Up to Medicine (6th Ed) + Oxford Handbook of Clinical Medicine (11th Ed)",
           "chapter_number": 9,
-          "chapter_title": "血液系统疾病与肿瘤 (Hematologic Diseases and Neoplasms)",
+          "chapter_title": "Hematologic Diseases and Neoplasms",
           "page_range": "Step-Up 796-898 | Oxford 318-373, 514-533",
           "unit_count": 8,
           "drill_count": 12
@@ -565,7 +565,7 @@
           "book_id": "step_up_to_medicine_6e",
           "source_book": "Step-Up to Medicine (6th Ed) + Oxford Handbook of Clinical Medicine (11th Ed)",
           "chapter_number": 10,
-          "chapter_title": "Infectious Diseases (感染性疾病)",
+          "chapter_title": "Infectious Diseases",
           "page_range": "Step-Up 899-1029 | Oxford 374-439",
           "unit_count": 7,
           "drill_count": 8
@@ -575,7 +575,7 @@
           "book_id": "step_up_to_medicine_6e",
           "source_book": "Step-Up to Medicine (6th Ed) + Oxford Handbook of Clinical Medicine (11th Ed)",
           "chapter_number": 11,
-          "chapter_title": "Dermatology, Hypersensitivity & Anaphylaxis (皮肤病、超敏反应与过敏性休克)",
+          "chapter_title": "Dermatology, Hypersensitivity & Anaphylaxis",
           "page_range": "Step-Up 1030-1084 | Oxford 436-437, 776-777",
           "unit_count": 4,
           "drill_count": 5
@@ -585,7 +585,7 @@
           "book_id": "step_up_to_medicine_6e",
           "source_book": "Step-Up to Medicine (6th Ed) + Oxford Handbook of Clinical Medicine (11th Ed)",
           "chapter_number": 12,
-          "chapter_title": "Ambulatory Medicine, Screening & Toxicology Emergencies (门诊医学、预防筛查与急性中毒)",
+          "chapter_title": "Ambulatory Medicine, Screening & Toxicology Emergencies",
           "page_range": "Step-Up 1085-1216 | Oxford 772, 822-827",
           "unit_count": 3,
           "drill_count": 5
@@ -594,14 +594,14 @@
     },
     {
       "subject": "microbiology",
-      "subject_name": "微生物学",
+      "subject_name": "Microbiology",
       "files": [
         {
           "path": "Microbiology/cmmrs_9e_ch01_03.jsonl",
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 1,
-          "chapter_title": "Bacterial Taxonomy (细菌分类学)",
+          "chapter_title": "Bacterial Taxonomy",
           "page_range": "1-8",
           "unit_count": 4,
           "drill_count": 6
@@ -611,7 +611,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 2,
-          "chapter_title": "Cell Structures, Virulence Factors, and Toxins (细胞结构、毒力因子与毒素)",
+          "chapter_title": "Cell Structures, Virulence Factors, and Toxins",
           "page_range": "9-20",
           "unit_count": 4,
           "drill_count": 7
@@ -621,7 +621,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 3,
-          "chapter_title": "Bacterial Sex Genetics (细菌遗传学)",
+          "chapter_title": "Bacterial Sex Genetics",
           "page_range": "21-26",
           "unit_count": 4,
           "drill_count": 6
@@ -631,7 +631,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 4,
-          "chapter_title": "Streptococci (链球菌属)",
+          "chapter_title": "Streptococci",
           "page_range": "27-39",
           "unit_count": 4,
           "drill_count": 7
@@ -641,7 +641,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 5,
-          "chapter_title": "Staphylococci (葡萄球菌属)",
+          "chapter_title": "Staphylococci",
           "page_range": "40-47",
           "unit_count": 3,
           "drill_count": 6
@@ -651,7 +651,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 6,
-          "chapter_title": "Bacillus and Clostridium (Spore-Forming Rods) (芽孢杆菌属与梭菌属)",
+          "chapter_title": "Bacillus and Clostridium (Spore-Forming Rods)",
           "page_range": "48-57",
           "unit_count": 3,
           "drill_count": 7
@@ -661,7 +661,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 7,
-          "chapter_title": "Corynebacterium and Listeria (Non-Spore-Forming Rods) (棒状杆菌与李斯特菌)",
+          "chapter_title": "Corynebacterium and Listeria (Non-Spore-Forming Rods)",
           "page_range": "58-63",
           "unit_count": 2,
           "drill_count": 6
@@ -671,7 +671,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 8,
-          "chapter_title": "Neisseria (奈瑟菌属)",
+          "chapter_title": "Neisseria",
           "page_range": "64-71",
           "unit_count": 3,
           "drill_count": 6
@@ -681,7 +681,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 9,
-          "chapter_title": "The Enterics (肠道杆菌与肠道厌氧菌)",
+          "chapter_title": "The Enterics",
           "page_range": "72-90",
           "unit_count": 6,
           "drill_count": 7
@@ -691,7 +691,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 10,
-          "chapter_title": "Hospital-Acquired Gram-Negatives (医院获得性革兰阴性菌)",
+          "chapter_title": "Hospital-Acquired Gram-Negatives",
           "page_range": "91-95",
           "unit_count": 3,
           "drill_count": 5
@@ -701,7 +701,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 11,
-          "chapter_title": "Haemophilus, Bordetella, and Legionella (嗜血杆菌、鲍特菌与军团菌)",
+          "chapter_title": "Haemophilus, Bordetella, and Legionella",
           "page_range": "96-103",
           "unit_count": 3,
           "drill_count": 6
@@ -711,7 +711,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 12,
-          "chapter_title": "Yersinia, Francisella, Brucella, and Pasteurella (人畜共患 G- 杆菌)",
+          "chapter_title": "Yersinia, Francisella, Brucella, and Pasteurella",
           "page_range": "104-109",
           "unit_count": 3,
           "drill_count": 6
@@ -721,7 +721,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 13,
-          "chapter_title": "Chlamydia, Rickettsia, and Friends (衣原体、立克次体及相关胞内菌)",
+          "chapter_title": "Chlamydia, Rickettsia, and Friends",
           "page_range": "110-127",
           "unit_count": 3,
           "drill_count": 6
@@ -731,7 +731,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 14,
-          "chapter_title": "Spirochetes (螺旋体：梅毒、莱姆病、回归热与钩端螺旋体)",
+          "chapter_title": "Spirochetes",
           "page_range": "128-141",
           "unit_count": 3,
           "drill_count": 6
@@ -741,7 +741,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 15,
-          "chapter_title": "Mycobacterium (分枝杆菌：结核、麻风与非结核分枝杆菌)",
+          "chapter_title": "Mycobacterium",
           "page_range": "142-155",
           "unit_count": 3,
           "drill_count": 6
@@ -751,7 +751,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 16,
-          "chapter_title": "Mycoplasma (支原体与脲原体：无细胞壁细菌)",
+          "chapter_title": "Mycoplasma",
           "page_range": "156-159",
           "unit_count": 2,
           "drill_count": 4
@@ -761,7 +761,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 17,
-          "chapter_title": "Penicillin-Family Antibiotics (青霉素及 beta-内酰胺类抗生素)",
+          "chapter_title": "Penicillin-Family Antibiotics",
           "page_range": "160-173",
           "unit_count": 3,
           "drill_count": 6
@@ -771,7 +771,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 18,
-          "chapter_title": "Anti-Ribosomal Antibiotics (抗核糖体蛋白质合成抑制剂)",
+          "chapter_title": "Anti-Ribosomal Antibiotics",
           "page_range": "174-185",
           "unit_count": 2,
           "drill_count": 6
@@ -781,7 +781,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 19,
-          "chapter_title": "Anti-TB and Anti-Leprosy Antibiotics (抗结核与抗麻风抗生素)",
+          "chapter_title": "Anti-TB and Anti-Leprosy Antibiotics",
           "page_range": "186-193",
           "unit_count": 3,
           "drill_count": 5
@@ -791,7 +791,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 20,
-          "chapter_title": "Miscellaneous Antibiotics (杂类核心抗生素：氟喹诺酮、万古霉素、达托霉素与 TMP/SMX)",
+          "chapter_title": "Miscellaneous Antibiotics",
           "page_range": "194-201",
           "unit_count": 3,
           "drill_count": 5
@@ -801,7 +801,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 21,
-          "chapter_title": "The Fungi (医学真菌学与真菌样细菌全景)",
+          "chapter_title": "The Fungi",
           "page_range": "202-215",
           "unit_count": 4,
           "drill_count": 6
@@ -811,7 +811,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 22,
-          "chapter_title": "Antifungal Antibiotics (抗真菌抗生素)",
+          "chapter_title": "Antifungal Antibiotics",
           "page_range": "216-225",
           "unit_count": 3,
           "drill_count": 5
@@ -821,7 +821,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 23,
-          "chapter_title": "Viral Replication and Taxonomy (病毒复制机制与分类全景)",
+          "chapter_title": "Viral Replication and Taxonomy",
           "page_range": "226-239",
           "unit_count": 3,
           "drill_count": 4
@@ -831,7 +831,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 24,
-          "chapter_title": "Orthomyxoviridae and Paramyxoviridae (正黏病毒与副黏病毒：流感与麻腮风/RSV)",
+          "chapter_title": "Orthomyxoviridae and Paramyxoviridae",
           "page_range": "240-253",
           "unit_count": 3,
           "drill_count": 5
@@ -841,7 +841,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 25,
-          "chapter_title": "Hepatitis Viridae (肝炎病毒科)",
+          "chapter_title": "Hepatitis Viridae",
           "page_range": "254-265",
           "unit_count": 4,
           "drill_count": 5
@@ -851,7 +851,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 26,
-          "chapter_title": "Retroviridae, HIV, and AIDS (逆转录病毒科、HIV 与艾滋病)",
+          "chapter_title": "Retroviridae, HIV, and AIDS",
           "page_range": "266-280",
           "unit_count": 3,
           "drill_count": 6
@@ -861,7 +861,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 27,
-          "chapter_title": "Herpesviridae (疱疹病毒科)",
+          "chapter_title": "Herpesviridae",
           "page_range": "281-289",
           "unit_count": 4,
           "drill_count": 5
@@ -871,7 +871,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 28,
-          "chapter_title": "The Rest of the DNA Viruses (其余 DNA 病毒)",
+          "chapter_title": "The Rest of the DNA Viruses",
           "page_range": "290-295",
           "unit_count": 3,
           "drill_count": 4
@@ -881,7 +881,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 29,
-          "chapter_title": "The Rest of the RNA Viruses (其余 RNA 病毒)",
+          "chapter_title": "The Rest of the RNA Viruses",
           "page_range": "296-313",
           "unit_count": 3,
           "drill_count": 5
@@ -891,7 +891,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 30,
-          "chapter_title": "Anti-Viral Medications (抗病毒药物)",
+          "chapter_title": "Anti-Viral Medications",
           "page_range": "314-337",
           "unit_count": 3,
           "drill_count": 5
@@ -901,7 +901,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 31,
-          "chapter_title": "Protozoa (原虫)",
+          "chapter_title": "Protozoa",
           "page_range": "338-363",
           "unit_count": 4,
           "drill_count": 6
@@ -911,7 +911,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 32,
-          "chapter_title": "Helminths (蠕虫)",
+          "chapter_title": "Helminths",
           "page_range": "364-383",
           "unit_count": 3,
           "drill_count": 6
@@ -921,7 +921,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 33,
-          "chapter_title": "Prions (朊病毒)",
+          "chapter_title": "Prions",
           "page_range": "384-388",
           "unit_count": 2,
           "drill_count": 4
@@ -931,7 +931,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 34,
-          "chapter_title": "One Step Towards the Post-Antibiotic ERA? (迈向后抗生素时代？)",
+          "chapter_title": "One Step Towards the Post-Antibiotic Era?",
           "page_range": "389-393",
           "unit_count": 3,
           "drill_count": 5
@@ -941,7 +941,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 35,
-          "chapter_title": "The Agents of Bioterrorism (生物恐怖主义病原体)",
+          "chapter_title": "The Agents of Bioterrorism",
           "page_range": "394-400",
           "unit_count": 3,
           "drill_count": 6
@@ -951,7 +951,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 36,
-          "chapter_title": "Emerging Infectious Diseases (新发传染病)",
+          "chapter_title": "Emerging Infectious Diseases",
           "page_range": "401-407",
           "unit_count": 3,
           "drill_count": 6
@@ -961,7 +961,7 @@
           "book_id": "cmmrs_9e",
           "source_book": "Clinical Microbiology Made Ridiculously Simple (9th Ed)",
           "chapter_number": 37,
-          "chapter_title": "SARS-CoV-2 Infection and COVID-19 Disease (SARS-CoV-2 感染与 COVID-19)",
+          "chapter_title": "SARS-CoV-2 Infection and COVID-19 Disease",
           "page_range": "408-422",
           "unit_count": 3,
           "drill_count": 6
@@ -971,7 +971,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 69,
-          "chapter_title": "Ectoparasites That Cause Human Disease (体表寄生虫感染)",
+          "chapter_title": "Ectoparasites That Cause Human Disease",
           "page_range": "593-600",
           "unit_count": 3,
           "drill_count": 5
@@ -981,7 +981,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 70,
-          "chapter_title": "Bone & Joint Infections (骨与关节感染)",
+          "chapter_title": "Bone & Joint Infections",
           "page_range": "601-605",
           "unit_count": 3,
           "drill_count": 5
@@ -991,7 +991,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 71,
-          "chapter_title": "Cardiac Infections (心脏感染：心内膜炎、心肌炎与心包炎)",
+          "chapter_title": "Cardiac Infections",
           "page_range": "606-611",
           "unit_count": 3,
           "drill_count": 5
@@ -1001,7 +1001,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 72,
-          "chapter_title": "Central Nervous System Infections (中枢神经系统感染)",
+          "chapter_title": "Central Nervous System Infections",
           "page_range": "612-620",
           "unit_count": 3,
           "drill_count": 5
@@ -1011,7 +1011,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 73,
-          "chapter_title": "Gastrointestinal Tract Infections (胃肠道感染与肠热症)",
+          "chapter_title": "Gastrointestinal Tract Infections",
           "page_range": "621-628",
           "unit_count": 3,
           "drill_count": 5
@@ -1021,7 +1021,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 74,
-          "chapter_title": "Pelvic Infections & STIs (盆腔与性传播感染)",
+          "chapter_title": "Pelvic Infections & STIs",
           "page_range": "629-636",
           "unit_count": 3,
           "drill_count": 5
@@ -1031,7 +1031,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 75,
-          "chapter_title": "Upper Respiratory Tract Infections (上呼吸道感染)",
+          "chapter_title": "Upper Respiratory Tract Infections",
           "page_range": "637-642",
           "unit_count": 2,
           "drill_count": 5
@@ -1041,7 +1041,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 76,
-          "chapter_title": "Lower Respiratory Tract Infections (下呼吸道感染)",
+          "chapter_title": "Lower Respiratory Tract Infections",
           "page_range": "643-648",
           "unit_count": 3,
           "drill_count": 5
@@ -1051,7 +1051,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 77,
-          "chapter_title": "Infections of the Skin & Skin Structures (皮肤与软组织感染)",
+          "chapter_title": "Infections of the Skin & Skin Structures",
           "page_range": "649-656",
           "unit_count": 2,
           "drill_count": 5
@@ -1061,7 +1061,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 78,
-          "chapter_title": "Urinary Tract Infections (尿路感染：膀胱炎、肾盂肾炎与前列腺炎)",
+          "chapter_title": "Urinary Tract Infections",
           "page_range": "657-660",
           "unit_count": 2,
           "drill_count": 5
@@ -1071,7 +1071,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 79,
-          "chapter_title": "Sepsis & Septic Shock (脓毒症与感染性休克)",
+          "chapter_title": "Sepsis & Septic Shock",
           "page_range": "661-664",
           "unit_count": 2,
           "drill_count": 5
@@ -1081,7 +1081,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 80,
-          "chapter_title": "Eye Infections (眼部感染)",
+          "chapter_title": "Eye Infections",
           "page_range": "665-671",
           "unit_count": 3,
           "drill_count": 5
@@ -1091,7 +1091,7 @@
           "book_id": "levinson_18e",
           "source_book": "Levinson's Review of Medical Microbiology and Immunology (18th Ed)",
           "chapter_number": 81,
-          "chapter_title": "USMLE High-Yield Epidemiological Pearls (Part XII 流行病学与宿主防御速查)",
+          "chapter_title": "USMLE High-Yield Epidemiological Pearls (Part XII: Epidemiology & Host Defense Quick Reference)",
           "page_range": "725-732",
           "unit_count": 2,
           "drill_count": 5
@@ -1100,14 +1100,14 @@
     },
     {
       "subject": "neuroscience",
-      "subject_name": "神经科学",
+      "subject_name": "Neuroscience",
       "files": [
         {
           "path": "Neuroscience/hy_neuroanatomy_brs_upgraded.jsonl",
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 1,
-          "chapter_title": "Gross Structure of the Brain (大脑宏观结构)",
+          "chapter_title": "Gross Structure of the Brain",
           "page_range": "1-9",
           "unit_count": 3,
           "drill_count": 6
@@ -1117,7 +1117,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 2,
-          "chapter_title": "Development of the Nervous System (神经系统发育)",
+          "chapter_title": "Development of the Nervous System",
           "page_range": "10-16",
           "unit_count": 3,
           "drill_count": 6
@@ -1127,7 +1127,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 3,
-          "chapter_title": "Neurohistology (神经组织学)",
+          "chapter_title": "Neurohistology",
           "page_range": "17-24",
           "unit_count": 4,
           "drill_count": 8
@@ -1137,7 +1137,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 4,
-          "chapter_title": "Blood Supply (脑与脊髓血供)",
+          "chapter_title": "Blood Supply",
           "page_range": "25-35",
           "unit_count": 3,
           "drill_count": 6
@@ -1147,7 +1147,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 5,
-          "chapter_title": "Meninges, Ventricles, and Cerebrospinal Fluid (脑膜、脑室与脑脊液)",
+          "chapter_title": "Meninges, Ventricles, and Cerebrospinal Fluid",
           "page_range": "36-43",
           "unit_count": 4,
           "drill_count": 6
@@ -1157,7 +1157,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 6,
-          "chapter_title": "Spinal Cord (脊髓)",
+          "chapter_title": "Spinal Cord",
           "page_range": "44-58",
           "unit_count": 3,
           "drill_count": 9
@@ -1167,7 +1167,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 7,
-          "chapter_title": "Brainstem (脑干)",
+          "chapter_title": "Brainstem",
           "page_range": "59-69",
           "unit_count": 3,
           "drill_count": 8
@@ -1177,7 +1177,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 8,
-          "chapter_title": "Autonomic Nervous System (自主神经系统)",
+          "chapter_title": "Autonomic Nervous System",
           "page_range": "70-74",
           "unit_count": 2,
           "drill_count": 7
@@ -1187,7 +1187,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 9,
-          "chapter_title": "Cranial Nerves (颅神经)",
+          "chapter_title": "Cranial Nerves",
           "page_range": "75-86",
           "unit_count": 3,
           "drill_count": 9
@@ -1197,7 +1197,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 10,
-          "chapter_title": "Trigeminal System (三叉神经系统)",
+          "chapter_title": "Trigeminal System",
           "page_range": "87-91",
           "unit_count": 2,
           "drill_count": 5
@@ -1207,7 +1207,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 11,
-          "chapter_title": "Diencephalon (间脑)",
+          "chapter_title": "Diencephalon",
           "page_range": "92-99",
           "unit_count": 2,
           "drill_count": 7
@@ -1217,7 +1217,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 12,
-          "chapter_title": "Auditory System (听觉系统)",
+          "chapter_title": "Auditory System",
           "page_range": "100-103",
           "unit_count": 2,
           "drill_count": 6
@@ -1227,7 +1227,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 13,
-          "chapter_title": "前庭系统 (Vestibular System)",
+          "chapter_title": "Vestibular System",
           "page_range": "P.104–107",
           "unit_count": 2,
           "drill_count": 5
@@ -1237,7 +1237,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 14,
-          "chapter_title": "视觉系统 (Visual System)",
+          "chapter_title": "Visual System",
           "page_range": "P.108–115",
           "unit_count": 2,
           "drill_count": 7
@@ -1247,7 +1247,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 15,
-          "chapter_title": "边缘系统 (Limbic System)",
+          "chapter_title": "Limbic System",
           "page_range": "P.116–119",
           "unit_count": 2,
           "drill_count": 5
@@ -1257,7 +1257,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 16,
-          "chapter_title": "基底节与锥体外系 (Basal Nuclei and Extrapyramidal Motor System)",
+          "chapter_title": "Basal Nuclei and Extrapyramidal Motor System",
           "page_range": "P.120–125",
           "unit_count": 2,
           "drill_count": 5
@@ -1267,7 +1267,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 17,
-          "chapter_title": "小脑 (Cerebellum)",
+          "chapter_title": "Cerebellum",
           "page_range": "P.126–130",
           "unit_count": 2,
           "drill_count": 6
@@ -1277,7 +1277,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 18,
-          "chapter_title": "大脑皮层 (Cerebral Cortex)",
+          "chapter_title": "Cerebral Cortex",
           "page_range": "P.131–141",
           "unit_count": 2,
           "drill_count": 6
@@ -1287,7 +1287,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 19,
-          "chapter_title": "脑断层解剖与 MRI 读片 (Cross-Sectional Anatomy of the Brain)",
+          "chapter_title": "Cross-Sectional Anatomy of the Brain",
           "page_range": "P.142–160",
           "unit_count": 2,
           "drill_count": 5
@@ -1297,7 +1297,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 20,
-          "chapter_title": "神经递质 (Neurotransmitters)",
+          "chapter_title": "Neurotransmitters",
           "page_range": "P.161–166",
           "unit_count": 2,
           "drill_count": 5
@@ -1307,7 +1307,7 @@
           "book_id": "hy_neuroanatomy_5e",
           "source_book": "High-Yield Neuroanatomy, 5th Edition + BRS Neuroanatomy, 6th Edition",
           "chapter_number": 21,
-          "chapter_title": "附录 I–II：脑神经总表与常见神经系统疾病速查 (Appendices I & II)",
+          "chapter_title": "Appendices I & II: Cranial Nerve Master Table & Common Neurological Disorders Quick Reference",
           "page_range": "P.167–172",
           "unit_count": 2,
           "drill_count": 5
@@ -1316,14 +1316,14 @@
     },
     {
       "subject": "obgyn",
-      "subject_name": "妇产科学",
+      "subject_name": "Obstetrics & Gynecology",
       "files": [
         {
           "path": "obgyn/obgyn_ch01_normal_pregnancy_fetal_medicine.jsonl",
           "book_id": "obgyn_blueprints_oxford_integrated",
           "source_book": "Blueprints OBGYN 7e (Ch 1, 3, 7) + Oxford Handbook of OBGYN 4e (Ch 1, 3)",
           "chapter_number": 1,
-          "chapter_title": "正常妊娠、产前筛查诊断与胎儿医学 (Normal Pregnancy, Prenatal Screening & Fetal Medicine)",
+          "chapter_title": "Normal Pregnancy, Prenatal Screening & Fetal Medicine",
           "page_range": "Blueprints p.29–59, 87–126, 262–308; Oxford p.24–69, 126–181",
           "unit_count": 5,
           "drill_count": 5
@@ -1333,7 +1333,7 @@
           "book_id": "obgyn_blueprints_oxford_integrated",
           "source_book": "Blueprints OBGYN 7e (Ch 5, 8, 9, 10) + Oxford Handbook of OBGYN 4e (Ch 2, 4)",
           "chapter_number": 2,
-          "chapter_title": "妊娠并发症与妊娠期感染 (Pregnancy Complications & Infections in Pregnancy)",
+          "chapter_title": "Pregnancy Complications & Infections in Pregnancy",
           "page_range": "Blueprints p.179–220, 309–410; Oxford p.70–125, 182–237",
           "unit_count": 5,
           "drill_count": 5
@@ -1343,7 +1343,7 @@
           "book_id": "obgyn_blueprints_oxford_integrated",
           "source_book": "Blueprints OBGYN 7e (Ch 11) + Oxford Handbook of OBGYN 4e (Ch 5, 12, 13)",
           "chapter_number": 3,
-          "chapter_title": "妊娠合并内科、肿瘤及精神神经疾病 (Medical, Oncological & Psychiatric Disorders in Pregnancy)",
+          "chapter_title": "Medical, Oncological & Psychiatric Disorders in Pregnancy",
           "page_range": "Blueprints p.411–449; Oxford p.238–319, 498–551",
           "unit_count": 3,
           "drill_count": 4
@@ -1353,7 +1353,7 @@
           "book_id": "obgyn_blueprints_oxford_integrated",
           "source_book": "Blueprints OBGYN 7e (Ch 4, 6, 12) + Oxford Handbook of OBGYN 4e (Ch 6–11)",
           "chapter_number": 4,
-          "chapter_title": "正常分娩、分娩期并发症、产后管理与产科急症 (Labour, Delivery, Postpartum & Emergencies)",
+          "chapter_title": "Labour, Delivery, Postpartum & Emergencies",
           "page_range": "Blueprints p.127–178, 221–261, 450–482; Oxford p.320–497",
           "unit_count": 4,
           "drill_count": 5
@@ -1363,7 +1363,7 @@
           "book_id": "obgyn_blueprints_oxford_integrated",
           "source_book": "Blueprints OBGYN 7e (Ch 2, 20–23, 25) + Oxford Handbook of OBGYN 4e (Ch 14–16)",
           "chapter_number": 5,
-          "chapter_title": "早孕异常、月经周期与生殖内分泌疾病 (Early Pregnancy Loss, Menstruation & Reproductive Endocrinology)",
+          "chapter_title": "Early Pregnancy Loss, Menstruation & Reproductive Endocrinology",
           "page_range": "Blueprints p.60–86, 707–827, 888–910; Oxford p.552–647",
           "unit_count": 4,
           "drill_count": 4
@@ -1373,7 +1373,7 @@
           "book_id": "obgyn_blueprints_oxford_integrated",
           "source_book": "Blueprints OBGYN 7e (Ch 16, 17, 24, 26) + Oxford Handbook of OBGYN 4e (Ch 17–20)",
           "chapter_number": 6,
-          "chapter_title": "生殖道感染、不孕症与避孕节育 (Genital Tract Infections, Subfertility & Contraception)",
+          "chapter_title": "Genital Tract Infections, Subfertility & Contraception",
           "page_range": "Blueprints p.584–647, 828–887, 911–947; Oxford p.648–745",
           "unit_count": 4,
           "drill_count": 4
@@ -1383,7 +1383,7 @@
           "book_id": "obgyn_blueprints_oxford_integrated",
           "source_book": "Blueprints OBGYN 7e (Ch 18–20) + Oxford Handbook of OBGYN 4e (Ch 21, 22, 24)",
           "chapter_number": 7,
-          "chapter_title": "绝经期管理、盆底器官脱垂与尿失禁 (Menopause, Pelvic Organ Prolapse & Urogynaecology)",
+          "chapter_title": "Menopause, Pelvic Organ Prolapse & Urogynaecology",
           "page_range": "Blueprints p.648–737; Oxford p.746–799, 912–941",
           "unit_count": 3,
           "drill_count": 4
@@ -1393,7 +1393,7 @@
           "book_id": "obgyn_blueprints_oxford_integrated",
           "source_book": "Blueprints OBGYN 7e (Ch 13–15, 27–32) + Oxford Handbook of OBGYN 4e (Ch 23)",
           "chapter_number": 8,
-          "chapter_title": "妇科良恶性疾病、滋养细胞疾病与乳腺疾病 (Benign & Malignant Gynaecology, GTD & Breast Disease)",
+          "chapter_title": "Benign & Malignant Gynaecology, GTD & Breast Disease",
           "page_range": "Blueprints p.483–583, 948–1131; Oxford p.800–911",
           "unit_count": 3,
           "drill_count": 5
@@ -1402,14 +1402,14 @@
     },
     {
       "subject": "pathology",
-      "subject_name": "病理学",
+      "subject_name": "Pathology",
       "files": [
         {
           "path": "Pathology/pathoma_2023_ch01_03.jsonl",
           "book_id": "pathoma_2023",
           "source_book": "Pathoma (2023 Ed) + Robbins & Kumar Basic Pathology (11th Ed)",
           "chapter_number": 1,
-          "chapter_title": "Growth Adaptations, Cellular Injury, and Cell Death (生长适应、细胞损伤与细胞死亡)",
+          "chapter_title": "Growth Adaptations, Cellular Injury, and Cell Death",
           "page_range": "Pathoma 1-9 | Robbins 1-24, 177-181",
           "unit_count": 5,
           "drill_count": 11
@@ -1419,7 +1419,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma (2023 Ed) + Robbins & Kumar Basic Pathology (11th Ed)",
           "chapter_number": 2,
-          "chapter_title": "Inflammation, Inflammatory Disorders, and Wound Healing (炎症、炎症性疾病与伤口愈合)",
+          "chapter_title": "Inflammation, Inflammatory Disorders, and Wound Healing",
           "page_range": "Pathoma 11-22 | Robbins 25-56, 130-177",
           "unit_count": 6,
           "drill_count": 13
@@ -1429,7 +1429,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 3,
-          "chapter_title": "Principles of Neoplasia (肿瘤学原理)",
+          "chapter_title": "Principles of Neoplasia",
           "page_range": "Pathoma 23-32 | Robbins 186-234",
           "unit_count": 5,
           "drill_count": 13
@@ -1439,7 +1439,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma (2023 Ed) + Robbins & Kumar Basic Pathology (11th Ed)",
           "chapter_number": 4,
-          "chapter_title": "Hemostasis and Related Disorders (止血、凝血与血栓栓塞性疾病)",
+          "chapter_title": "Hemostasis and Related Disorders",
           "page_range": "Pathoma 31-39 | Robbins 57-78",
           "unit_count": 5,
           "drill_count": 11
@@ -1449,7 +1449,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 5,
-          "chapter_title": "Red Blood Cell Disorders (红细胞疾病与贫血)",
+          "chapter_title": "Red Blood Cell Disorders",
           "page_range": "Pathoma 43-54 | Robbins 346-362, 388-390",
           "unit_count": 4,
           "drill_count": 12
@@ -1459,7 +1459,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 6,
-          "chapter_title": "White Blood Cell Disorders (白细胞、淋巴瘤与浆细胞疾病)",
+          "chapter_title": "White Blood Cell Disorders",
           "page_range": "Pathoma 55-68 | Robbins 362-383, 394-399",
           "unit_count": 5,
           "drill_count": 14
@@ -1469,7 +1469,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 7,
-          "chapter_title": "Vascular Pathology (血管病理学)",
+          "chapter_title": "Vascular Pathology",
           "page_range": "Pathoma 69-77 | Robbins 274-307",
           "unit_count": 3,
           "drill_count": 11
@@ -1479,7 +1479,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 8,
-          "chapter_title": "Cardiac Pathology (心脏病理学)",
+          "chapter_title": "Cardiac Pathology",
           "page_range": "Pathoma 78-87 | Robbins 308-344",
           "unit_count": 4,
           "drill_count": 13
@@ -1489,7 +1489,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 9,
-          "chapter_title": "Respiratory Tract Pathology (呼吸系统病理学)",
+          "chapter_title": "Respiratory Tract Pathology",
           "page_range": "85-98",
           "unit_count": 4,
           "drill_count": 11
@@ -1499,7 +1499,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 10,
-          "chapter_title": "Gastrointestinal Pathology (消化系统病理学)",
+          "chapter_title": "Gastrointestinal Pathology",
           "page_range": "99-113",
           "unit_count": 5,
           "drill_count": 12
@@ -1509,7 +1509,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 11,
-          "chapter_title": "Exocrine Pancreas, Gallbladder, and Liver Pathology (外分泌胰腺、胆囊与肝脏病理学)",
+          "chapter_title": "Exocrine Pancreas, Gallbladder, and Liver Pathology",
           "page_range": "115-123",
           "unit_count": 5,
           "drill_count": 11
@@ -1519,7 +1519,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 12,
-          "chapter_title": "Kidney and Urinary Tract Pathology (泌尿系统病理学)",
+          "chapter_title": "Kidney and Urinary Tract Pathology",
           "page_range": "125-135",
           "unit_count": 5,
           "drill_count": 12
@@ -1529,7 +1529,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 13,
-          "chapter_title": "Female Genital System and Gestational Pathology (女性生殖系统与妊娠病理学)",
+          "chapter_title": "Female Genital System and Gestational Pathology",
           "page_range": "137-150",
           "unit_count": 4,
           "drill_count": 9
@@ -1539,7 +1539,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 14,
-          "chapter_title": "Male Genital System Pathology (男性生殖系统病理学)",
+          "chapter_title": "Male Genital System Pathology",
           "page_range": "151-157",
           "unit_count": 3,
           "drill_count": 10
@@ -1549,7 +1549,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 15,
-          "chapter_title": "Endocrine Pathology (内分泌系统病理学)",
+          "chapter_title": "Endocrine Pathology",
           "page_range": "159-173",
           "unit_count": 4,
           "drill_count": 9
@@ -1559,7 +1559,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 16,
-          "chapter_title": "Breast Pathology (乳腺病理学)",
+          "chapter_title": "Breast Pathology",
           "page_range": "175-180",
           "unit_count": 3,
           "drill_count": 7
@@ -1569,7 +1569,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 17,
-          "chapter_title": "Central Nervous System Pathology (中枢神经系统病理学)",
+          "chapter_title": "Central Nervous System Pathology",
           "page_range": "181-193",
           "unit_count": 5,
           "drill_count": 9
@@ -1579,7 +1579,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 18,
-          "chapter_title": "Musculoskeletal Pathology (肌肉骨骼系统病理学)",
+          "chapter_title": "Musculoskeletal Pathology",
           "page_range": "195-203",
           "unit_count": 4,
           "drill_count": 9
@@ -1589,7 +1589,7 @@
           "book_id": "pathoma_2023",
           "source_book": "Pathoma: Fundamentals of Pathology (2023 Ed)",
           "chapter_number": 19,
-          "chapter_title": "Skin Pathology (皮肤病理学)",
+          "chapter_title": "Skin Pathology",
           "page_range": "205-212",
           "unit_count": 4,
           "drill_count": 8
@@ -1598,14 +1598,14 @@
     },
     {
       "subject": "pediatrics",
-      "subject_name": "儿科学",
+      "subject_name": "Pediatrics",
       "files": [
         {
           "path": "pediatrics/pediatrics_ch01_growth_development.jsonl",
           "book_id": "pediatrics_brs_lissauer",
           "source_book": "BRS Pediatrics (1st SAE) + Illustrated Textbook of Paediatrics (Lissauer)",
           "chapter_number": 1,
-          "chapter_title": "Growth, Developmental Milestones & Puberty (生长发育、里程碑与青春期)",
+          "chapter_title": "Growth, Developmental Milestones & Puberty",
           "page_range": "BRS 1-66 | Lissauer 40-76, 207-223",
           "unit_count": 3,
           "drill_count": 3
@@ -1615,7 +1615,7 @@
           "book_id": "pediatrics_brs_lissauer",
           "source_book": "BRS Pediatrics (1st SAE) + Illustrated Textbook of Paediatrics (Lissauer)",
           "chapter_number": 2,
-          "chapter_title": "Perinatal & Neonatal Medicine (围产期与新生儿医学)",
+          "chapter_title": "Perinatal & Neonatal Medicine",
           "page_range": "BRS 67-102 | Lissauer 155-206",
           "unit_count": 3,
           "drill_count": 4
@@ -1625,7 +1625,7 @@
           "book_id": "pediatrics_brs_lissauer",
           "source_book": "BRS Pediatrics (1st SAE) + Illustrated Textbook of Paediatrics (Lissauer)",
           "chapter_number": 3,
-          "chapter_title": "Pediatric Infectious Diseases & Immunization (儿科感染与免疫接种)",
+          "chapter_title": "Pediatric Infectious Diseases & Immunization",
           "page_range": "BRS 161-215 | Lissauer 269-300",
           "unit_count": 3,
           "drill_count": 3
@@ -1635,7 +1635,7 @@
           "book_id": "pediatrics_brs_lissauer",
           "source_book": "BRS Pediatrics (1st SAE) + Illustrated Textbook of Paediatrics (Lissauer)",
           "chapter_number": 4,
-          "chapter_title": "Pediatric Respiratory & Cardiovascular Disorders (儿科呼吸与心血管疾病)",
+          "chapter_title": "Pediatric Respiratory & Cardiovascular Disorders",
           "page_range": "BRS 216-259 | Lissauer 307-356",
           "unit_count": 3,
           "drill_count": 3
@@ -1645,7 +1645,7 @@
           "book_id": "pediatrics_brs_lissauer",
           "source_book": "BRS Pediatrics (1st SAE) + Illustrated Textbook of Paediatrics (Lissauer)",
           "chapter_number": 5,
-          "chapter_title": "Pediatric Gastroenterology & Nutrition (儿科消化与营养)",
+          "chapter_title": "Pediatric Gastroenterology & Nutrition",
           "page_range": "BRS 260-296, 519-540 | Lissauer 224-268",
           "unit_count": 2,
           "drill_count": 3
@@ -1655,7 +1655,7 @@
           "book_id": "pediatrics_brs_lissauer",
           "source_book": "BRS Pediatrics (1st SAE) + Illustrated Textbook of Paediatrics (Lissauer)",
           "chapter_number": 6,
-          "chapter_title": "Pediatric Nephrology & Endocrinology (儿科肾脏与内分泌)",
+          "chapter_title": "Pediatric Nephrology & Endocrinology",
           "page_range": "BRS 135-160, 297-318 | Lissauer 357-387, 466-484",
           "unit_count": 2,
           "drill_count": 3
@@ -1665,7 +1665,7 @@
           "book_id": "pediatrics_brs_lissauer",
           "source_book": "BRS Pediatrics (1st SAE) + Illustrated Textbook of Paediatrics (Lissauer)",
           "chapter_number": 7,
-          "chapter_title": "Pediatric Hematology & Oncology (儿科血液与肿瘤)",
+          "chapter_title": "Pediatric Hematology & Oncology",
           "page_range": "BRS 357-397 | Lissauer 398-436",
           "unit_count": 2,
           "drill_count": 3
@@ -1675,7 +1675,7 @@
           "book_id": "pediatrics_brs_lissauer",
           "source_book": "BRS Pediatrics (1st SAE) + Illustrated Textbook of Paediatrics (Lissauer)",
           "chapter_number": 8,
-          "chapter_title": "Pediatric Neurology, Rheumatology & Safeguarding (儿科神经、风湿与儿童保护)",
+          "chapter_title": "Pediatric Neurology, Rheumatology & Safeguarding",
           "page_range": "BRS 325-356, 418-437, 506-514 | Lissauer 122-133, 495-537",
           "unit_count": 2,
           "drill_count": 3
@@ -1684,14 +1684,14 @@
     },
     {
       "subject": "pharmacology",
-      "subject_name": "药理学",
+      "subject_name": "Pharmacology",
       "files": [
         {
           "path": "Pharmacology/katzung_pharmacology_13e_app1_2.jsonl",
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed)",
           "chapter_number": 63,
-          "chapter_title": "Appendix I & II: Test-Taking Strategies & Key Words for Key Drugs（应试策略与核心药物关键词速查）",
+          "chapter_title": "Appendix I & II: Test-Taking Strategies & Key Words for Key Drugs",
           "page_range": "525-541",
           "unit_count": 4,
           "drill_count": 6
@@ -1701,7 +1701,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed)",
           "chapter_number": 64,
-          "chapter_title": "Appendix III & IV: Comprehensive Examinations 1 & 2（全真综合模考题库 1 & 2）",
+          "chapter_title": "Appendix III & IV: Comprehensive Examinations 1 & 2",
           "page_range": "542-572",
           "unit_count": 2,
           "drill_count": 200
@@ -1711,7 +1711,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 1,
-          "chapter_title": "Chapter 1: Introduction (药理学绪论与药物研发)",
+          "chapter_title": "Chapter 1: Introduction to Pharmacology & Drug Development",
           "page_range": "1-15",
           "unit_count": 5,
           "drill_count": 8
@@ -1721,7 +1721,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 2,
-          "chapter_title": "Chapter 2: Pharmacodynamics (药效学)",
+          "chapter_title": "Chapter 2: Pharmacodynamics",
           "page_range": "16-25",
           "unit_count": 4,
           "drill_count": 8
@@ -1731,7 +1731,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 3,
-          "chapter_title": "Chapter 3: Pharmacokinetics (药动学)",
+          "chapter_title": "Chapter 3: Pharmacokinetics",
           "page_range": "26-34",
           "unit_count": 2,
           "drill_count": 8
@@ -1741,7 +1741,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 4,
-          "chapter_title": "Chapter 4: Drug Metabolism (药物代谢)",
+          "chapter_title": "Chapter 4: Drug Metabolism",
           "page_range": "35-40",
           "unit_count": 4,
           "drill_count": 8
@@ -1751,7 +1751,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 5,
-          "chapter_title": "Chapter 5: Pharmacogenomics (药物基因组学)",
+          "chapter_title": "Chapter 5: Pharmacogenomics",
           "page_range": "41-45",
           "unit_count": 2,
           "drill_count": 6
@@ -1761,7 +1761,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 6,
-          "chapter_title": "Introduction to Autonomic Pharmacology (自主神经药理学导论)",
+          "chapter_title": "Chapter 6: Introduction to Autonomic Pharmacology",
           "page_range": "47-59",
           "unit_count": 5,
           "drill_count": 6
@@ -1771,7 +1771,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 7,
-          "chapter_title": "Cholinoceptor-Activating & Cholinesterase-Inhibiting Drugs (胆碱受体激动药与胆碱酯酶抑制药)",
+          "chapter_title": "Chapter 7: Cholinoceptor-Activating & Cholinesterase-Inhibiting Drugs",
           "page_range": "60-68",
           "unit_count": 4,
           "drill_count": 7
@@ -1781,7 +1781,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 8,
-          "chapter_title": "Cholinoceptor Blockers & Cholinesterase Regenerators (胆碱受体阻断药与胆碱酯酶复活剂)",
+          "chapter_title": "Chapter 8: Cholinoceptor Blockers & Cholinesterase Regenerators",
           "page_range": "69-75",
           "unit_count": 4,
           "drill_count": 7
@@ -1791,7 +1791,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 9,
-          "chapter_title": "Sympathomimetics (拟交感神经药)",
+          "chapter_title": "Chapter 9: Sympathomimetics",
           "page_range": "76-84",
           "unit_count": 4,
           "drill_count": 7
@@ -1801,7 +1801,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 10,
-          "chapter_title": "Adrenoceptor Blockers (肾上腺素受体阻断药)",
+          "chapter_title": "Chapter 10: Adrenoceptor Blockers",
           "page_range": "85-92",
           "unit_count": 4,
           "drill_count": 7
@@ -1811,7 +1811,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 11,
-          "chapter_title": "Drugs Used in Hypertension (抗高血压药)",
+          "chapter_title": "Chapter 11: Drugs Used in Hypertension",
           "page_range": "93-102",
           "unit_count": 4,
           "drill_count": 7
@@ -1821,7 +1821,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 12,
-          "chapter_title": "Drugs Used in the Treatment of Angina Pectoris (抗心绞痛药)",
+          "chapter_title": "Chapter 12: Drugs Used in the Treatment of Angina Pectoris",
           "page_range": "103-111",
           "unit_count": 3,
           "drill_count": 7
@@ -1831,7 +1831,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 13,
-          "chapter_title": "Drugs Used in Heart Failure (抗心力衰竭药)",
+          "chapter_title": "Chapter 13: Drugs Used in Heart Failure",
           "page_range": "112-121",
           "unit_count": 3,
           "drill_count": 7
@@ -1841,7 +1841,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 14,
-          "chapter_title": "Antiarrhythmic Drugs (抗心律失常药)",
+          "chapter_title": "Chapter 14: Antiarrhythmic Drugs",
           "page_range": "122-133",
           "unit_count": 4,
           "drill_count": 7
@@ -1851,7 +1851,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 15,
-          "chapter_title": "Diuretics & Other Drugs That Act on the Kidney (利尿剂及作用于肾脏的药物)",
+          "chapter_title": "Chapter 15: Diuretics & Other Drugs That Act on the Kidney",
           "page_range": "134-144",
           "unit_count": 4,
           "drill_count": 7
@@ -1861,7 +1861,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 16,
-          "chapter_title": "Histamine, Serotonin, Drugs Used in Obesity, Ergot Alkaloids, & Other Drugs Used in Migraine (组胺、5-羟色胺、减肥药、麦角生物碱与抗偏头痛药)",
+          "chapter_title": "Chapter 16: Histamine, Serotonin, Drugs Used in Obesity, Ergot Alkaloids, & Other Drugs Used in Migraine",
           "page_range": "145-154",
           "unit_count": 3,
           "drill_count": 7
@@ -1871,7 +1871,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 17,
-          "chapter_title": "Vasoactive Peptides (血管活性肽)",
+          "chapter_title": "Chapter 17: Vasoactive Peptides",
           "page_range": "155-161",
           "unit_count": 2,
           "drill_count": 6
@@ -1881,7 +1881,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 18,
-          "chapter_title": "Prostaglandins & Other Eicosanoids (前列腺素及其他类花生酸)",
+          "chapter_title": "Chapter 18: Prostaglandins & Other Eicosanoids",
           "page_range": "162-168",
           "unit_count": 2,
           "drill_count": 6
@@ -1891,7 +1891,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 19,
-          "chapter_title": "Nitric Oxide, Donors, & Inhibitors (一氧化氮、供体及抑制剂)",
+          "chapter_title": "Chapter 19: Nitric Oxide, Donors, & Inhibitors",
           "page_range": "169-172",
           "unit_count": 1,
           "drill_count": 6
@@ -1901,7 +1901,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 20,
-          "chapter_title": "Drugs Used in Asthma & Chronic Obstructive Pulmonary Disease (支气管哮喘与 COPD 用药)",
+          "chapter_title": "Chapter 20: Drugs Used in Asthma & Chronic Obstructive Pulmonary Disease",
           "page_range": "173-182",
           "unit_count": 3,
           "drill_count": 8
@@ -1911,7 +1911,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 21,
-          "chapter_title": "Introduction to CNS Pharmacology (中枢神经系统药理学导论)",
+          "chapter_title": "Chapter 21: Introduction to CNS Pharmacology",
           "page_range": "183-189",
           "unit_count": 3,
           "drill_count": 7
@@ -1921,7 +1921,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 22,
-          "chapter_title": "Sedative-Hypnotic Drugs (镇静催眠药)",
+          "chapter_title": "Chapter 22: Sedative-Hypnotic Drugs",
           "page_range": "190-197",
           "unit_count": 3,
           "drill_count": 7
@@ -1931,7 +1931,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 23,
-          "chapter_title": "Alcohols (醇类药物与酒精中毒)",
+          "chapter_title": "Chapter 23: The Alcohols",
           "page_range": "198-204",
           "unit_count": 3,
           "drill_count": 6
@@ -1941,7 +1941,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 24,
-          "chapter_title": "Antiseizure Drugs (抗癫痫药)",
+          "chapter_title": "Chapter 24: Antiseizure Drugs",
           "page_range": "205-213",
           "unit_count": 3,
           "drill_count": 7
@@ -1951,7 +1951,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 25,
-          "chapter_title": "General Anesthetics (全身麻醉药)",
+          "chapter_title": "Chapter 25: General Anesthetics",
           "page_range": "214-221",
           "unit_count": 2,
           "drill_count": 7
@@ -1961,7 +1961,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 26,
-          "chapter_title": "Local Anesthetics (局部麻醉药)",
+          "chapter_title": "Chapter 26: Local Anesthetics",
           "page_range": "222-226",
           "unit_count": 2,
           "drill_count": 7
@@ -1971,7 +1971,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 27,
-          "chapter_title": "Skeletal Muscle Relaxants (骨骼肌松弛药)",
+          "chapter_title": "Chapter 27: Skeletal Muscle Relaxants",
           "page_range": "227-234",
           "unit_count": 2,
           "drill_count": 6
@@ -1981,7 +1981,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 28,
-          "chapter_title": "Drugs Used in Parkinsonism & Other Movement Disorders (帕金森病与运动障碍药物)",
+          "chapter_title": "Chapter 28: Drugs Used in Parkinsonism & Other Movement Disorders",
           "page_range": "235-242",
           "unit_count": 3,
           "drill_count": 7
@@ -1991,7 +1991,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 29,
-          "chapter_title": "Antipsychotic & Bipolar Disorder Agents (抗精神病药与双相障碍药物)",
+          "chapter_title": "Chapter 29: Antipsychotic & Bipolar Disorder Agents",
           "page_range": "243-251",
           "unit_count": 3,
           "drill_count": 7
@@ -2001,7 +2001,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 30,
-          "chapter_title": "Antidepressants (抗抑郁药)",
+          "chapter_title": "Chapter 30: Antidepressants",
           "page_range": "252-259",
           "unit_count": 3,
           "drill_count": 7
@@ -2011,7 +2011,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 31,
-          "chapter_title": "Opioid Analgesics & Antagonists (阿片类镇痛药与拮抗剂)",
+          "chapter_title": "Chapter 31: Opioid Analgesics & Antagonists",
           "page_range": "260-268",
           "unit_count": 3,
           "drill_count": 7
@@ -2021,7 +2021,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 32,
-          "chapter_title": "Drugs of Abuse (滥用药物与成瘾药理)",
+          "chapter_title": "Chapter 32: Drugs of Abuse",
           "page_range": "269-276",
           "unit_count": 4,
           "drill_count": 7
@@ -2031,7 +2031,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 33,
-          "chapter_title": "Agents Used in Cytopenias; Hematopoietic Growth Factors (抗贫血药与造血生长因子)",
+          "chapter_title": "Chapter 33: Agents Used in Cytopenias; Hematopoietic Growth Factors",
           "page_range": "277-285",
           "unit_count": 3,
           "drill_count": 7
@@ -2041,7 +2041,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 34,
-          "chapter_title": "Drugs Used in Coagulation Disorders (抗凝、溶栓、抗血小板与止血药)",
+          "chapter_title": "Chapter 34: Drugs Used in Coagulation Disorders",
           "page_range": "286-297",
           "unit_count": 3,
           "drill_count": 7
@@ -2051,7 +2051,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 35,
-          "chapter_title": "Agents Used in Dyslipidemia (调血脂药与抗动脉粥样硬化药)",
+          "chapter_title": "Chapter 35: Agents Used in Dyslipidemia",
           "page_range": "298-306",
           "unit_count": 2,
           "drill_count": 7
@@ -2061,7 +2061,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 36,
-          "chapter_title": "NSAIDs, Acetaminophen, & Drugs Used in Rheumatoid Arthritis & Gout (解热镇痛抗炎药、抗风湿药与抗痛风药)",
+          "chapter_title": "Chapter 36: NSAIDs, Acetaminophen, & Drugs Used in Rheumatoid Arthritis & Gout",
           "page_range": "307-317",
           "unit_count": 3,
           "drill_count": 7
@@ -2071,7 +2071,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 37,
-          "chapter_title": "Hypothalamic & Pituitary Hormones (下丘脑与垂体激素)",
+          "chapter_title": "Hypothalamic & Pituitary Hormones",
           "page_range": "319-327",
           "unit_count": 2,
           "drill_count": 7
@@ -2081,7 +2081,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 38,
-          "chapter_title": "Thyroid & Antithyroid Drugs (甲状腺激素与抗甲状腺药)",
+          "chapter_title": "Thyroid & Antithyroid Drugs",
           "page_range": "328-333",
           "unit_count": 2,
           "drill_count": 7
@@ -2091,7 +2091,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 39,
-          "chapter_title": "Adrenocorticosteroids & Adrenocortical Antagonists (肾上腺皮质激素与拮抗剂)",
+          "chapter_title": "Adrenocorticosteroids & Adrenocortical Antagonists",
           "page_range": "334-340",
           "unit_count": 2,
           "drill_count": 7
@@ -2101,7 +2101,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 40,
-          "chapter_title": "Gonadal Hormones & Inhibitors (性腺激素与抑制药)",
+          "chapter_title": "Gonadal Hormones & Inhibitors",
           "page_range": "341-351",
           "unit_count": 2,
           "drill_count": 7
@@ -2111,7 +2111,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 41,
-          "chapter_title": "Pancreatic Hormones, Antidiabetic Drugs, & Glucagon (胰腺激素、降糖药与胰高血糖素)",
+          "chapter_title": "Pancreatic Hormones, Antidiabetic Drugs, & Glucagon",
           "page_range": "352-361",
           "unit_count": 2,
           "drill_count": 7
@@ -2121,7 +2121,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 42,
-          "chapter_title": "Agents That Affect Bone Mineral Homeostasis (影响骨矿物质稳态的药物)",
+          "chapter_title": "Agents That Affect Bone Mineral Homeostasis",
           "page_range": "362-370",
           "unit_count": 2,
           "drill_count": 7
@@ -2131,7 +2131,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 43,
-          "chapter_title": "Chapter 43: Beta-Lactam Antibiotics & Other Cell Wall- & Membrane-Active Antibiotics (β-内酰胺类及其他作用于细胞壁/膜的抗生素)",
+          "chapter_title": "Chapter 43: Beta-Lactam Antibiotics & Other Cell Wall- & Membrane-Active Antibiotics",
           "page_range": "372-380",
           "unit_count": 3,
           "drill_count": 7
@@ -2141,7 +2141,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 44,
-          "chapter_title": "Chapter 44: Tetracyclines, Macrolides, Clindamycin, Chloramphenicol, Streptogramins, & Oxazolidinones (细菌蛋白质合成抑制剂)",
+          "chapter_title": "Chapter 44: Tetracyclines, Macrolides, Clindamycin, Chloramphenicol, Streptogramins, & Oxazolidinones",
           "page_range": "381-388",
           "unit_count": 3,
           "drill_count": 7
@@ -2151,7 +2151,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 45,
-          "chapter_title": "Chapter 45: Aminoglycosides & Spectinomycin (氨基糖苷类与大观霉素)",
+          "chapter_title": "Chapter 45: Aminoglycosides & Spectinomycin",
           "page_range": "389-393",
           "unit_count": 2,
           "drill_count": 7
@@ -2161,7 +2161,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 46,
-          "chapter_title": "磺胺类、甲氧苄啶与氟喹诺酮类 (Sulfonamides, Trimethoprim, & Fluoroquinolones)",
+          "chapter_title": "Chapter 46: Sulfonamides, Trimethoprim, & Fluoroquinolones",
           "page_range": "pp. 394-400",
           "unit_count": 2,
           "drill_count": 6
@@ -2171,7 +2171,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 47,
-          "chapter_title": "抗分枝杆菌药 (Antimycobacterial Drugs)",
+          "chapter_title": "Antimycobacterial Drugs",
           "page_range": "pp. 401-407",
           "unit_count": 2,
           "drill_count": 7
@@ -2181,7 +2181,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 48,
-          "chapter_title": "抗真菌药物 (Antifungal Agents)",
+          "chapter_title": "Antifungal Agents",
           "page_range": "pp. 408-414",
           "unit_count": 3,
           "drill_count": 7
@@ -2191,7 +2191,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 49,
-          "chapter_title": "抗病毒药物 (Antiviral Agents)",
+          "chapter_title": "Antiviral Agents",
           "page_range": "pp. 415-427",
           "unit_count": 3,
           "drill_count": 7
@@ -2201,7 +2201,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 50,
-          "chapter_title": "其他抗菌药、消毒剂、防腐剂与灭菌剂 (Miscellaneous Antimicrobials, Disinfectants, Antiseptics, & Sterilants)",
+          "chapter_title": "Miscellaneous Antimicrobials, Disinfectants, Antiseptics, & Sterilants",
           "page_range": "pp. 428-433",
           "unit_count": 3,
           "drill_count": 7
@@ -2211,7 +2211,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 51,
-          "chapter_title": "抗菌药物的临床合理应用 (Clinical Use of Antimicrobial Agents)",
+          "chapter_title": "Clinical Use of Antimicrobial Agents",
           "page_range": "pp. 434-439",
           "unit_count": 3,
           "drill_count": 7
@@ -2221,7 +2221,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 52,
-          "chapter_title": "抗原虫药物 (Antiprotozoal Drugs)",
+          "chapter_title": "Antiprotozoal Drugs",
           "page_range": "pp. 440-448",
           "unit_count": 3,
           "drill_count": 7
@@ -2231,7 +2231,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 53,
-          "chapter_title": "抗蠕虫药物临床药理学 (Antihelminthic Drugs)",
+          "chapter_title": "Antihelminthic Drugs",
           "page_range": "pp. 449-454",
           "unit_count": 2,
           "drill_count": 7
@@ -2241,7 +2241,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 54,
-          "chapter_title": "肿瘤化学治疗 (Cancer Chemotherapy)",
+          "chapter_title": "Cancer Chemotherapy",
           "page_range": "pp. 455-466",
           "unit_count": 3,
           "drill_count": 7
@@ -2251,7 +2251,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 55,
-          "chapter_title": "Chapter 55: Immunopharmacology（免疫药理学）",
+          "chapter_title": "Chapter 55: Immunopharmacology",
           "page_range": "467-480",
           "unit_count": 3,
           "drill_count": 6
@@ -2261,7 +2261,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 56,
-          "chapter_title": "Chapter 56: Environmental & Occupational Toxicology（环境与职业毒理学）",
+          "chapter_title": "Chapter 56: Environmental & Occupational Toxicology",
           "page_range": "481-486",
           "unit_count": 3,
           "drill_count": 6
@@ -2271,7 +2271,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 57,
-          "chapter_title": "Chapter 57: Heavy Metals & Chelators（重金属与螯合剂）",
+          "chapter_title": "Chapter 57: Heavy Metals & Chelators",
           "page_range": "487-492",
           "unit_count": 2,
           "drill_count": 7
@@ -2281,7 +2281,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 58,
-          "chapter_title": "Chapter 58: Management of the Poisoned Patient（中毒患者的处理）",
+          "chapter_title": "Chapter 58: Management of the Poisoned Patient",
           "page_range": "493-500",
           "unit_count": 3,
           "drill_count": 7
@@ -2291,7 +2291,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 59,
-          "chapter_title": "Chapter 59: Drugs Used in Gastrointestinal Disorders（消化系统疾病用药）",
+          "chapter_title": "Chapter 59: Drugs Used in Gastrointestinal Disorders",
           "page_range": "501-510",
           "unit_count": 3,
           "drill_count": 7
@@ -2301,7 +2301,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 60,
-          "chapter_title": "Chapter 60: Cannabinoid Drugs（大麻素类药物）",
+          "chapter_title": "Chapter 60: Cannabinoid Drugs",
           "page_range": "511-513",
           "unit_count": 1,
           "drill_count": 6
@@ -2311,7 +2311,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 61,
-          "chapter_title": "Chapter 61: Dietary Supplements & Herbal Medications（膳食补充剂与草药）",
+          "chapter_title": "Chapter 61: Dietary Supplements & Herbal Medications",
           "page_range": "514-518",
           "unit_count": 2,
           "drill_count": 7
@@ -2321,7 +2321,7 @@
           "book_id": "katzung_pharmacology_13e",
           "source_book": "Katzung & Trevor's Pharmacology Examination & Board Review (13th Ed) + Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 62,
-          "chapter_title": "Chapter 62: Important Drug Interactions & Their Mechanisms（重要药物相互作用及其机制）",
+          "chapter_title": "Chapter 62: Important Drug Interactions & Their Mechanisms",
           "page_range": "519-524",
           "unit_count": 2,
           "drill_count": 6
@@ -2331,7 +2331,7 @@
           "book_id": "katzung_pharmacology_13e_lippincott",
           "source_book": "Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 63,
-          "chapter_title": "Chapter 63: Drugs for Urologic Disorders（泌尿系统与勃起障碍/BPH/OAB 药物）",
+          "chapter_title": "Chapter 63: Drugs for Urologic Disorders",
           "page_range": "Lippincott P.937-946",
           "unit_count": 2,
           "drill_count": 2
@@ -2341,7 +2341,7 @@
           "book_id": "katzung_pharmacology_13e_lippincott",
           "source_book": "Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 64,
-          "chapter_title": "Chapter 64: Drugs for Dermatologic Disorders（皮肤科用药：痤疮、玫瑰痤疮与银屑病）",
+          "chapter_title": "Chapter 64: Drugs for Dermatologic Disorders",
           "page_range": "Lippincott P.947-962",
           "unit_count": 1,
           "drill_count": 1
@@ -2351,7 +2351,7 @@
           "book_id": "katzung_pharmacology_13e_lippincott",
           "source_book": "Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 65,
-          "chapter_title": "Chapter 65: Snake Bite Management & Antisnake Venom（蛇咬伤急救与抗蛇毒血清）",
+          "chapter_title": "Chapter 65: Snake Bite Management & Antisnake Venom",
           "page_range": "Lippincott P.983-993",
           "unit_count": 1,
           "drill_count": 1
@@ -2361,7 +2361,7 @@
           "book_id": "katzung_pharmacology_13e_lippincott",
           "source_book": "Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 66,
-          "chapter_title": "Chapter 66: Vaccines & Immunizing Agents（疫苗与免疫制剂）",
+          "chapter_title": "Chapter 66: Vaccines & Immunizing Agents",
           "page_range": "Lippincott P.997-1016",
           "unit_count": 1,
           "drill_count": 1
@@ -2371,7 +2371,7 @@
           "book_id": "katzung_pharmacology_13e_lippincott",
           "source_book": "Lippincott Illustrated Reviews: Pharmacology (2nd SAE)",
           "chapter_number": 67,
-          "chapter_title": "Chapter 67: Drugs Affecting Fluid & Electrolyte Imbalance（水电解质失衡与静脉补液治疗）",
+          "chapter_title": "Chapter 67: Drugs Affecting Fluid & Electrolyte Imbalance",
           "page_range": "Lippincott P.1018-1038",
           "unit_count": 1,
           "drill_count": 1
@@ -2380,14 +2380,14 @@
     },
     {
       "subject": "physiology",
-      "subject_name": "生理学",
+      "subject_name": "Physiology",
       "files": [
         {
           "path": "Physiology/costanzo_8e_ch01_02.jsonl",
           "book_id": "costanzo_physiology_8e",
           "source_book": "Costanzo Physiology (8th Ed) + BRS Supplement",
           "chapter_number": 1,
-          "chapter_title": "Cellular Physiology (细胞生理)",
+          "chapter_title": "Cellular Physiology",
           "page_range": "1-46",
           "unit_count": 5,
           "drill_count": 7
@@ -2397,7 +2397,7 @@
           "book_id": "costanzo_physiology_8e",
           "source_book": "Costanzo Physiology (8th Ed) + BRS Supplement",
           "chapter_number": 2,
-          "chapter_title": "Autonomic Nervous System (自主神经系统)",
+          "chapter_title": "Autonomic Nervous System",
           "page_range": "47-68",
           "unit_count": 3,
           "drill_count": 6
@@ -2407,7 +2407,7 @@
           "book_id": "costanzo_physiology_8e",
           "source_book": "Costanzo Physiology (8th Ed) + BRS Supplement",
           "chapter_number": 3,
-          "chapter_title": "Neurophysiology (神经生理)",
+          "chapter_title": "Neurophysiology",
           "page_range": "69-118",
           "unit_count": 6,
           "drill_count": 7
@@ -2417,7 +2417,7 @@
           "book_id": "costanzo_physiology_8e",
           "source_book": "Costanzo Physiology (8th Ed) + BRS Supplement",
           "chapter_number": 4,
-          "chapter_title": "Cardiovascular Physiology (心血管生理)",
+          "chapter_title": "Cardiovascular Physiology",
           "page_range": "119-196",
           "unit_count": 7,
           "drill_count": 7
@@ -2427,7 +2427,7 @@
           "book_id": "costanzo_physiology_8e",
           "source_book": "Costanzo Physiology (8th Ed) + BRS Supplement",
           "chapter_number": 5,
-          "chapter_title": "Respiratory Physiology (呼吸生理)",
+          "chapter_title": "Respiratory Physiology",
           "page_range": "197-252",
           "unit_count": 6,
           "drill_count": 6
@@ -2437,7 +2437,7 @@
           "book_id": "costanzo_physiology_8e",
           "source_book": "Costanzo Physiology (8th Ed) + BRS Supplement",
           "chapter_number": 6,
-          "chapter_title": "Renal Physiology (肾脏生理)",
+          "chapter_title": "Renal Physiology",
           "page_range": "253-320",
           "unit_count": 6,
           "drill_count": 5
@@ -2447,7 +2447,7 @@
           "book_id": "costanzo_physiology_8e",
           "source_book": "Costanzo Physiology (8th Ed) + BRS Supplement",
           "chapter_number": 7,
-          "chapter_title": "Acid-Base Physiology (酸碱平衡生理)",
+          "chapter_title": "Acid-Base Physiology",
           "page_range": "321-350",
           "unit_count": 4,
           "drill_count": 4
@@ -2457,7 +2457,7 @@
           "book_id": "costanzo_physiology_8e",
           "source_book": "Costanzo Physiology (8th Ed) + BRS Supplement",
           "chapter_number": 8,
-          "chapter_title": "Gastrointestinal Physiology (消化生理)",
+          "chapter_title": "Gastrointestinal Physiology",
           "page_range": "351-406",
           "unit_count": 6,
           "drill_count": 6
@@ -2467,7 +2467,7 @@
           "book_id": "costanzo_physiology_8e",
           "source_book": "Costanzo Physiology (8th Ed) + BRS Supplement",
           "chapter_number": 9,
-          "chapter_title": "内分泌生理学 (Endocrine Physiology)",
+          "chapter_title": "Endocrine Physiology",
           "page_range": "407-472",
           "unit_count": 6,
           "drill_count": 7
@@ -2477,7 +2477,7 @@
           "book_id": "costanzo_physiology_8e",
           "source_book": "Costanzo Physiology (8th Ed) + BRS Supplement",
           "chapter_number": 10,
-          "chapter_title": "生殖生理学 (Reproductive Physiology)",
+          "chapter_title": "Reproductive Physiology",
           "page_range": "473-496",
           "unit_count": 4,
           "drill_count": 5
@@ -2486,14 +2486,14 @@
     },
     {
       "subject": "psychiatry",
-      "subject_name": "精神病学",
+      "subject_name": "Psychiatry",
       "files": [
         {
           "path": "psychiatry/psychiatry_ch01_mse_psychosis.jsonl",
           "book_id": "psychiatry_first_aid_oxford",
           "source_book": "First Aid for the Psychiatry Clerkship + Oxford Handbook of Psychiatry",
           "chapter_number": 1,
-          "chapter_title": "Psychiatric Assessment & Psychotic Disorders (精神检查与精神病性障碍)",
+          "chapter_title": "Psychiatric Assessment & Psychotic Disorders",
           "page_range": "First Aid 20-43 | Oxford 107-191, 262-302",
           "unit_count": 3,
           "drill_count": 4
@@ -2503,7 +2503,7 @@
           "book_id": "psychiatry_first_aid_oxford",
           "source_book": "First Aid for the Psychiatry Clerkship + Oxford Handbook of Psychiatry",
           "chapter_number": 2,
-          "chapter_title": "Mood Disorders: Depression & Bipolar (心境障碍：抑郁与双相)",
+          "chapter_title": "Mood Disorders: Depression & Bipolar",
           "page_range": "First Aid 44-57 | Oxford 303-425",
           "unit_count": 3,
           "drill_count": 4
@@ -2513,7 +2513,7 @@
           "book_id": "psychiatry_first_aid_oxford",
           "source_book": "First Aid for the Psychiatry Clerkship + Oxford Handbook of Psychiatry",
           "chapter_number": 3,
-          "chapter_title": "Anxiety, OCD, Trauma & Somatic/Dissociative Disorders (焦虑、强迫、创伤与躯体/解离障碍)",
+          "chapter_title": "Anxiety, OCD, Trauma & Somatic/Dissociative Disorders",
           "page_range": "First Aid 58-71, 146-159 | Oxford 426-482, 909-961",
           "unit_count": 3,
           "drill_count": 3
@@ -2523,7 +2523,7 @@
           "book_id": "psychiatry_first_aid_oxford",
           "source_book": "First Aid for the Psychiatry Clerkship + Oxford Handbook of Psychiatry",
           "chapter_number": 4,
-          "chapter_title": "Personality, Eating, Sleep & Sexual Disorders (人格、进食、睡眠与性障碍)",
+          "chapter_title": "Personality, Eating, Sleep & Sexual Disorders",
           "page_range": "First Aid 72-85, 160-193 | Oxford 483-636",
           "unit_count": 3,
           "drill_count": 4
@@ -2533,7 +2533,7 @@
           "book_id": "psychiatry_first_aid_oxford",
           "source_book": "First Aid for the Psychiatry Clerkship + Oxford Handbook of Psychiatry",
           "chapter_number": 5,
-          "chapter_title": "Substance-Related & Addictive Disorders (物质使用与成瘾障碍)",
+          "chapter_title": "Substance-Related & Addictive Disorders",
           "page_range": "First Aid 86-105 | Oxford 651-742",
           "unit_count": 2,
           "drill_count": 4
@@ -2543,7 +2543,7 @@
           "book_id": "psychiatry_first_aid_oxford",
           "source_book": "First Aid for the Psychiatry Clerkship + Oxford Handbook of Psychiatry",
           "chapter_number": 6,
-          "chapter_title": "Neurocognitive & Geriatric Psychiatry (神经认知障碍与老年精神病学)",
+          "chapter_title": "Neurocognitive & Geriatric Psychiatry",
           "page_range": "First Aid 106-129 | Oxford 192-261, 637-650",
           "unit_count": 2,
           "drill_count": 3
@@ -2553,7 +2553,7 @@
           "book_id": "psychiatry_first_aid_oxford",
           "source_book": "First Aid for the Psychiatry Clerkship + Oxford Handbook of Psychiatry",
           "chapter_number": 7,
-          "chapter_title": "Child & Adolescent Psychiatry (儿童青少年与发育障碍)",
+          "chapter_title": "Child & Adolescent Psychiatry",
           "page_range": "First Aid 130-145 | Oxford 743-810, 851-908",
           "unit_count": 2,
           "drill_count": 3
@@ -2563,7 +2563,7 @@
           "book_id": "psychiatry_first_aid_oxford",
           "source_book": "First Aid for the Psychiatry Clerkship + Oxford Handbook of Psychiatry",
           "chapter_number": 8,
-          "chapter_title": "Psychotherapy, Forensic Law & Psychiatric Emergencies (心理治疗、精神卫生法与急症)",
+          "chapter_title": "Psychotherapy, Forensic Law & Psychiatric Emergencies",
           "page_range": "First Aid 194-243 | Oxford 962-1056, 1108-1142",
           "unit_count": 2,
           "drill_count": 4
@@ -2572,14 +2572,14 @@
     },
     {
       "subject": "public_health",
-      "subject_name": "公共卫生与预防",
+      "subject_name": "Public Health",
       "files": [
         {
           "path": "Public Health/public_health_integrated_ch01_07.jsonl",
           "book_id": "ph_int_ch01",
           "source_book": "Public Health Integrated (Oxford Handbook of Public Health Practice 3e + Toronto Notes 2023)",
           "chapter_number": 1,
-          "chapter_title": "第1章 公共卫生基础、法制架构与健康决定因素 (Public Health Foundations, Legislation & Determinants of Health)",
+          "chapter_title": "Chapter 1: Public Health Foundations, Legislation & Determinants of Health",
           "page_range": "TN PH2–PH9; OHPHP P.1–72",
           "unit_count": 4,
           "drill_count": 5
@@ -2589,7 +2589,7 @@
           "book_id": "ph_int_ch02",
           "source_book": "Public Health Integrated (Oxford Handbook of Public Health Practice 3e + Toronto Notes 2023)",
           "chapter_number": 2,
-          "chapter_title": "第2章 疾病预防、群体筛查与行为改变 (Disease Prevention, Screening Programmes & Behaviour Change)",
+          "chapter_title": "Chapter 2: Disease Prevention, Screening Programmes & Behaviour Change",
           "page_range": "TN PH9–PH12; OHPHP P.222–243, 256–265",
           "unit_count": 4,
           "drill_count": 5
@@ -2599,7 +2599,7 @@
           "book_id": "ph_int_ch03",
           "source_book": "Public Health Integrated (Oxford Handbook of Public Health Practice 3e + Toronto Notes 2023)",
           "chapter_number": 3,
-          "chapter_title": "第3章 人群健康指标、流行病学测量与研究设计 (Population Health Metrics, Epidemiology & Study Designs)",
+          "chapter_title": "Chapter 3: Population Health Metrics, Epidemiology & Study Designs",
           "page_range": "TN PH12–PH18; OHPHP P.74–119, 158–163",
           "unit_count": 4,
           "drill_count": 5
@@ -2609,7 +2609,7 @@
           "book_id": "ph_int_ch04",
           "source_book": "Public Health Integrated (Oxford Handbook of Public Health Practice 3e + Toronto Notes 2023)",
           "chapter_number": 4,
-          "chapter_title": "第4章 生物统计、因果推断、偏倚与循证评价 (Biostatistics, Causality, Bias & Evidence-Based Appraisal)",
+          "chapter_title": "Chapter 4: Biostatistics, Causality, Bias & Evidence-Based Appraisal",
           "page_range": "TN PH14, PH18–PH22; OHPHP P.110–139",
           "unit_count": 3,
           "drill_count": 5
@@ -2619,7 +2619,7 @@
           "book_id": "ph_int_ch05",
           "source_book": "Public Health Integrated (Oxford Handbook of Public Health Practice 3e + Toronto Notes 2023)",
           "chapter_number": 5,
-          "chapter_title": "第5章 公共卫生监测、暴发调查与全球卫生安全 (Surveillance, Outbreak Investigation & Global Health Protection)",
+          "chapter_title": "Chapter 5: Surveillance, Outbreak Investigation & Global Health Protection",
           "page_range": "TN PH9, PH24–PH25, PH31–PH32; OHPHP P.140–157, 166–177, 210–221",
           "unit_count": 3,
           "drill_count": 5
@@ -2629,7 +2629,7 @@
           "book_id": "ph_int_ch06",
           "source_book": "Public Health Integrated (Oxford Handbook of Public Health Practice 3e + Toronto Notes 2023)",
           "chapter_number": 6,
-          "chapter_title": "第6章 环境卫生与职业健康 (Environmental & Occupational Health)",
+          "chapter_title": "Chapter 6: Environmental & Occupational Health",
           "page_range": "TN PH26–PH31; OHPHP P.178–197, 558–571",
           "unit_count": 3,
           "drill_count": 5
@@ -2639,7 +2639,7 @@
           "book_id": "ph_int_ch07",
           "source_book": "Public Health Integrated (Oxford Handbook of Public Health Practice 3e + Toronto Notes 2023)",
           "chapter_number": 7,
-          "chapter_title": "第7章 医疗卫生体系、卫生经济学、政策与质量改进 (Health Care Systems, Economics, Policy & Quality Improvement)",
+          "chapter_title": "Chapter 7: Health Care Systems, Economics, Policy & Quality Improvement",
           "page_range": "TN PH22–PH23; OHPHP P.64–72, 267–438, 480–540",
           "unit_count": 4,
           "drill_count": 5
@@ -2648,14 +2648,14 @@
     },
     {
       "subject": "surgery",
-      "subject_name": "外科学",
+      "subject_name": "Surgery",
       "files": [
         {
           "path": "surgery/surgery_ch01_trauma_burns.jsonl",
           "book_id": "surgery_pestana_devirgilio",
           "source_book": "Dr. Pestana's Surgery Notes (4th Ed) + Surgery: A Case-Based Clinical Review (de Virgilio) + Oxford Handbook (11th Ed)",
           "chapter_number": 1,
-          "chapter_title": "Trauma, Burns & Bites (创伤外科、烧伤与咬伤)",
+          "chapter_title": "Trauma, Burns & Bites",
           "page_range": "Pestana 16-43 | de Virgilio 572-643 | Oxford 828-829",
           "unit_count": 4,
           "drill_count": 6
@@ -2665,7 +2665,7 @@
           "book_id": "surgery_pestana_devirgilio",
           "source_book": "Dr. Pestana's Surgery Notes (4th Ed) + Surgery: A Case-Based Clinical Review (de Virgilio) + Oxford Handbook Ch 13 (11th Ed)",
           "chapter_number": 2,
-          "chapter_title": "Pre-Op, Post-Op Care & Surgical Complications (围手术期管理与术后并发症)",
+          "chapter_title": "Pre-Op, Post-Op Care & Surgical Complications",
           "page_range": "Pestana 62-81 | de Virgilio 19-28, 52-58, 530-561 | Oxford 564-585",
           "unit_count": 4,
           "drill_count": 5
@@ -2675,7 +2675,7 @@
           "book_id": "surgery_pestana_devirgilio",
           "source_book": "Dr. Pestana's Surgery Notes (4th Ed) + Surgery: A Case-Based Clinical Review (de Virgilio) + Oxford Handbook Ch 13 (11th Ed)",
           "chapter_number": 3,
-          "chapter_title": "General Surgery: GI, Hepatobiliary & Hernias (普通外科：胃肠、肝胆胰与腹外疝)",
+          "chapter_title": "General Surgery: GI, Hepatobiliary & Hernias",
           "page_range": "Pestana 82-105 | de Virgilio 29-51, 254-383, 660-694 | Oxford 596-629",
           "unit_count": 5,
           "drill_count": 6
@@ -2685,7 +2685,7 @@
           "book_id": "surgery_pestana_devirgilio",
           "source_book": "Dr. Pestana's Surgery Notes (4th Ed) + Surgery: A Case-Based Clinical Review (de Virgilio) + Oxford Handbook Ch 13 (11th Ed)",
           "chapter_number": 4,
-          "chapter_title": "Breast, Skin & Endocrine Surgery (乳腺、皮肤与内分泌外科)",
+          "chapter_title": "Breast, Skin & Endocrine Surgery",
           "page_range": "Pestana 106-119, 142-143 | de Virgilio 66-102, 158-205 | Oxford 586-595",
           "unit_count": 4,
           "drill_count": 5
@@ -2695,7 +2695,7 @@
           "book_id": "surgery_pestana_devirgilio",
           "source_book": "Dr. Pestana's Surgery Notes (4th Ed) + Surgery: A Case-Based Clinical Review (de Virgilio) + Oxford Handbook Ch 19 (11th Ed)",
           "chapter_number": 5,
-          "chapter_title": "Orthopedics & Neurosurgery (骨科与神经外科)",
+          "chapter_title": "Orthopedics & Neurosurgery",
           "page_range": "Pestana 44-61, 155-162 | de Virgilio 396-470 | Oxford 812-814",
           "unit_count": 4,
           "drill_count": 5
@@ -2705,7 +2705,7 @@
           "book_id": "surgery_pestana_devirgilio",
           "source_book": "Dr. Pestana's Surgery Notes (4th Ed) + Surgery: A Case-Based Clinical Review (de Virgilio) + Oxford Handbook Ch 13 (11th Ed)",
           "chapter_number": 6,
-          "chapter_title": "Cardiothoracic, Vascular & Transplant Surgery (心胸、血管与移植外科)",
+          "chapter_title": "Cardiothoracic, Vascular & Transplant Surgery",
           "page_range": "Pestana 130-141, 178-179 | de Virgilio 116-146, 739-783 | Oxford 646-653",
           "unit_count": 4,
           "drill_count": 5
@@ -2715,7 +2715,7 @@
           "book_id": "surgery_pestana_devirgilio",
           "source_book": "Dr. Pestana's Surgery Notes (4th Ed) + Surgery: A Case-Based Clinical Review (de Virgilio) + Oxford Handbook Ch 13 (11th Ed)",
           "chapter_number": 7,
-          "chapter_title": "Pediatric, Urology, ENT/Eye & Bariatric Surgery (小儿、泌尿、五官与减重外科)",
+          "chapter_title": "Pediatric, Urology, ENT/Eye & Bariatric Surgery",
           "page_range": "Pestana 120-129, 144-154, 163-177 | de Virgilio 220-243, 484-519, 704-729 | Oxford 618, 630-645",
           "unit_count": 4,
           "drill_count": 5
